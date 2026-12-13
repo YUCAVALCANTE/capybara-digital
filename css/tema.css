@@ -1,0 +1,48 @@
+/* Capybara.digital · a comunidade de Igará, à beira do rio, sem pressa
+   Papel #f3efe4, sálvia #4f7a5c, terracota #b4532f, tinta #22251f (GDD: sálvia e terracota, leitura fácil). */
+:root {
+  --fundo: #f3efe4;
+  --painel: #fffcf4;
+  --painel-2: #e8e2d2;
+  --destaque: #a6492a;
+  --destaque-txt: #9a4224;
+  --sobre-destaque: #ffffff;
+  --segunda: #3f6b4c;
+  --segunda-txt: #355d41;
+  --tinta: #22251f;
+  --suave: #4b5046;
+  --linha: rgba(34, 37, 31, .15);
+  --alerta: #9e3a1e;
+  --titulo: "Fraunces", Georgia, serif;
+  --fonte: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+body { font-size: 1.04rem; }
+h1 { font-weight: 800; letter-spacing: -.02em; }
+.widget { background: rgba(255, 252, 244, .95); box-shadow: 0 18px 40px rgba(34, 37, 31, .14); }
+
+/* Capybara respira devagar no rio, pisca e confere o celular; o passarinho pula e a água faz ondas */
+.cp-corpo { animation: cp-respira 4.6s ease-in-out infinite; }
+@keyframes cp-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.cp-olho { transform-box: fill-box; transform-origin: center; animation: cp-pisca 6s infinite; }
+@keyframes cp-pisca { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+.cp-ave { animation: cp-pula 5s ease-in-out infinite; }
+@keyframes cp-pula { 0%, 60%, 100% { transform: translateY(0); } 66% { transform: translateY(-14px); } 72% { transform: translateY(0); } 78% { transform: translateY(-6px); } 84% { transform: translateY(0); } }
+.cp-onda { transform-box: fill-box; transform-origin: center; animation: cp-onda 4s ease-out infinite; }
+.cp-onda + .cp-onda { animation-delay: -2s; }
+@keyframes cp-onda { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+.cp-ok { transform-box: fill-box; transform-origin: center; animation: cp-ok 5s ease-in-out infinite; }
+@keyframes cp-ok { 0%, 40% { transform: scale(0); } 50% { transform: scale(1.15); } 56%, 100% { transform: scale(1); } }
+.cp-sol { transform-box: fill-box; transform-origin: center; animation: cp-gira 140s linear infinite; }
+@keyframes cp-gira { to { transform: rotate(360deg); } }
+
+/* missão de exemplo: a mensagem falsa ganha os alertas e o canal oficial aparece */
+.demo .cp-al { transform-box: fill-box; transform-origin: center; animation: cp-al 5s ease-in-out infinite; }
+.demo .cp-al:nth-of-type(2) { animation-delay: .4s; } .demo .cp-al:nth-of-type(3) { animation-delay: .8s; }
+@keyframes cp-al { 0%, 20% { transform: scale(0); } 30%, 100% { transform: scale(1); } }
+.demo .cp-oficial { animation: cp-of 5s ease-in-out infinite; }
+@keyframes cp-of { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
+
+.mundo details { border-radius: 20px; }
+.atos .num { border-radius: 50% 50% 46% 54%; }

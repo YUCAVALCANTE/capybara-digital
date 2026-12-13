@@ -1,0 +1,30 @@
+<svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cp-t"><title id="cp-t">Capybara, a capivara calma, relaxa no rio com um passarinho na cabeça e confere no celular que a mensagem é segura</title>
+<defs><clipPath id="cpc"><circle cx="220" cy="214" r="176"/></clipPath></defs>
+<circle cx="220" cy="214" r="176" fill="#e8e2d2" stroke="#22251f" stroke-width="3"/>
+<g clip-path="url(#cpc)">
+ <g class="cp-sol"><circle cx="330" cy="100" r="30" fill="#e9b06a"/><g stroke="#e9b06a" stroke-width="4" stroke-linecap="round"><path d="M330 56v-12M330 156v-12M286 100h-12M386 100h-12M299 69l-8-8M369 139l-8-8M361 69l8-8M291 139l8-8"/></g></g>
+ <path d="M30 210 C90 180 150 200 210 186 C270 172 340 190 420 176 V260 H30z" fill="#9db58f"/>
+ <path d="M30 236 C110 220 200 236 280 224 C340 216 390 226 420 220 V280 H30z" fill="#7d9c72"/>
+ <g fill="#4f7a5c"><path d="M70 230 c-6 -30 0 -50 6 -60 c6 10 10 30 4 60z"/><path d="M90 232 c-4 -20 2 -36 8 -44 c4 10 6 26 0 44z"/><path d="M360 222 c-6 -28 0 -46 6 -56 c6 10 10 28 4 56z"/></g>
+ <rect x="0" y="262" width="440" height="160" fill="#6fa3a8"/>
+ <path d="M0 262 C40 256 80 268 120 262 C160 256 200 268 240 262 C280 256 320 268 360 262 C400 256 420 266 440 262" fill="none" stroke="#fffcf4" stroke-opacity=".6" stroke-width="3"/>
+ <ellipse class="cp-onda" cx="190" cy="292" rx="130" ry="18" fill="none" stroke="#fffcf4" stroke-opacity=".7" stroke-width="2.5"/>
+ <ellipse class="cp-onda" cx="190" cy="292" rx="130" ry="18" fill="none" stroke="#fffcf4" stroke-opacity=".7" stroke-width="2.5"/>
+</g>
+<g class="cp-corpo">
+ <g clip-path="url(#cpc)"><path d="M70 340 C70 230 120 200 200 200 C262 200 296 230 300 270 L300 340z" fill="#a4683f" stroke="#22251f" stroke-width="4"/><rect x="0" y="286" width="440" height="80" fill="#6fa3a8"/></g>
+ <path d="M70 284 C110 290 260 290 300 284" fill="none" stroke="#fffcf4" stroke-opacity=".7" stroke-width="3"/>
+ <path d="M196 196 C196 150 226 126 270 128 C318 130 340 160 338 196 C336 222 318 240 290 244 L230 246 C208 244 196 224 196 196z" fill="#b5764a" stroke="#22251f" stroke-width="4"/>
+ <path d="M300 176 C330 172 346 186 344 206 C342 224 324 236 300 234z" fill="#9a5f39" stroke="#22251f" stroke-width="4"/>
+ <ellipse cx="330" cy="196" rx="4" ry="6" fill="#22251f"/>
+ <path d="M216 138 c-6 -14 4 -22 14 -18 c2 8 -4 14 -14 18z M252 128 c-2 -14 10 -20 18 -14 c0 8 -8 14 -18 14z" fill="#8a5232" stroke="#22251f" stroke-width="3"/>
+ <path class="cp-olho" d="M258 172 C264 166 274 166 278 172" fill="none" stroke="#22251f" stroke-width="4.5" stroke-linecap="round"/>
+ <path d="M314 220 C320 224 326 224 330 220" fill="none" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+ <g class="cp-ave" ><path d="M240 124 C240 106 256 98 268 104 C276 96 288 98 290 106 L278 110 C278 122 264 128 252 128z" fill="#4f7a5c" stroke="#22251f" stroke-width="3"/><circle cx="276" cy="106" r="2.5" fill="#22251f"/><path d="M290 106 l8 2 l-8 3z" fill="#e9b06a" stroke="#22251f" stroke-width="1.5"/><path d="M252 128 l-2 6 M262 128 l0 6" stroke="#22251f" stroke-width="2"/></g>
+ <g transform="rotate(-10 150 250)"><rect x="126" y="202" width="52" height="88" rx="9" fill="#22251f"/><rect x="131" y="210" width="42" height="70" rx="4" fill="#fffcf4"/>
+  <path d="M152 222 c10 4 16 4 16 4 c0 16 -6 24 -16 30 c-10 -6 -16 -14 -16 -30 c0 0 6 0 16 -4z" fill="#3f6b4c"/>
+  <g class="cp-ok"><path d="M145 238 l5 5 l10 -11" fill="none" stroke="#fffcf4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M138 266 h28 M138 272 h20" stroke="#22251f" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/></g>
+ <ellipse cx="170" cy="282" rx="16" ry="11" fill="#b5764a" stroke="#22251f" stroke-width="3.5"/>
+</g>
+</svg>
