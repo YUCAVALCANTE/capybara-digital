@@ -1,0 +1,608 @@
+{
+ "slug": "capybara-digital",
+ "nome": "Capybara.digital",
+ "base": "Capybara",
+ "sufixo": ".digital",
+ "slogan": "Everyone belongs in the digital world.",
+ "num": 31,
+ "linha": "Code Fauna Studio",
+ "versao_css": 1,
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f3efe4"
+ },
+ "fontes": {
+  "google": "family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de informática básica grátis, do zero · Capybara.digital",
+   "en": "Free basic computer skills course, from scratch · Capybara.digital"
+  },
+  "desc": {
+   "pt": "Curso grátis de inclusão digital e informática básica, jogando: 12 mundos de computador e celular, arquivos, internet, e-mail, documentos, planilhas, senhas, serviços públicos digitais, golpes e uso de IA. Em breve, em português e inglês.",
+   "en": "Free digital inclusion and basic computer skills course, played as a game: 12 worlds of computers and phones, files, the internet, email, documents, spreadsheets, passwords, digital public services, scams and using AI. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "informática básica",
+   "inclusão digital",
+   "e-mail e internet",
+   "segurança digital",
+   "golpes na internet",
+   "senhas seguras",
+   "serviços públicos digitais",
+   "desinformação"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Inclusão digital",
+   "en": "Digital inclusion"
+  },
+  "lead": {
+   "pt": "A comunidade de Igará precisa marcar consulta, mandar documento e conversar com a família sem cair em golpe. Com a capivara Capybara, sem pressa nenhuma, você resolve as situações digitais do dia a dia, um passo de cada vez.",
+   "en": "The Igará community needs to book appointments, send documents and talk to family without falling for scams. With Capybara the capybara, in no hurry at all, you sort out everyday digital situations, one step at a time."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Mensagem recebida · simulada",
+   "en": "Message received · simulated"
+  },
+  "linhas": [
+   {
+    "t": "10:02",
+    "rotulo": "MSG",
+    "nivel": "info",
+    "pt": "“Seu benefício será bloqueado hoje”",
+    "en": "“Your benefit will be blocked today”"
+   },
+   {
+    "t": "10:02",
+    "rotulo": "SINAL",
+    "nivel": "alerta",
+    "pt": "pressa, ameaça e link estranho",
+    "en": "urgency, threat and an odd link"
+   },
+   {
+    "t": "10:03",
+    "rotulo": "SINAL",
+    "nivel": "alerta",
+    "pt": "pede senha e foto do documento",
+    "en": "asks for password and an ID photo"
+   },
+   {
+    "t": "10:05",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "entrou pelo site oficial, digitado à mão",
+    "en": "went in through the official site, typed by hand"
+   },
+   {
+    "t": "10:06",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "benefício normal · golpe denunciado",
+    "en": "benefit is fine · scam reported"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Os outros jogos ensinam profissões de tecnologia. Capybara.digital vem antes de tudo: é para quem está começando a usar computador e celular e quer fazer as coisas do dia a dia com segurança e autonomia.",
+   "en": "The other games teach tech careers. Capybara.digital comes before all of that: it's for people starting to use computers and phones who want to handle everyday things safely and independently."
+  },
+  "publico": {
+   "pt": "Ninguém precisa saber nada antes. Foi pensado para os primeiros contatos com tecnologia, com passos curtos e leitura simples.",
+   "en": "Nobody needs to know anything beforehand. It's designed for first contact with technology, with short steps and plain reading."
+  },
+  "lugar": {
+   "pt": "Code Fauna Studio: experiência especial, fora das trilhas. Bom ponto de partida antes de qualquer outro jogo.",
+   "en": "Code Fauna Studio: a special experience, outside the tracks. A good starting point before any other game."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, do primeiro toque à vida digital segura",
+   "en": "Four acts, from the first tap to a safe digital life"
+  },
+  "texto": {
+   "pt": "A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.",
+   "en": "The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Descobrir",
+    "en": "Discover"
+   },
+   "desc": {
+    "pt": "Usar mouse, toque e teclado, organizar arquivos e procurar o que precisa na internet.",
+    "en": "Use a mouse, touch and a keyboard, organise files and find what you need online."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Fundamentar",
+    "en": "Lay foundations"
+   },
+   "desc": {
+    "pt": "Mandar e-mail com anexo, escrever documentos e fazer contas simples em planilhas.",
+    "en": "Send email with attachments, write documents and do simple sums in spreadsheets."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Investigar",
+    "en": "Investigate"
+   },
+   "desc": {
+    "pt": "Compartilhar com cuidado, criar senhas fortes e usar serviços públicos digitais.",
+    "en": "Share carefully, create strong passwords and use digital public services."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Entregar",
+    "en": "Deliver"
+   },
+   "desc": {
+    "pt": "Reconhecer golpes, checar notícias e usar IA de forma crítica.",
+    "en": "Recognise scams, check news and use AI critically."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Start",
+   "ato": 1,
+   "icone": "lampada",
+   "comp": {
+    "pt": "Dispositivos, mouse, toque e teclado",
+    "en": "Devices, mouse, touch and keyboard"
+   },
+   "missao": {
+    "pt": "Ligar o computador da biblioteca e abrir o primeiro programa.",
+    "en": "Turn on the library computer and open the first program."
+   },
+   "sabe": {
+    "pt": "Usar mouse, toque e teclado com confiança, inclusive os atalhos básicos.",
+    "en": "Use a mouse, touch and keyboard confidently, including basic shortcuts."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Files",
+   "ato": 1,
+   "icone": "documento",
+   "comp": {
+    "pt": "Arquivos, pastas e formatos",
+    "en": "Files, folders and formats"
+   },
+   "missao": {
+    "pt": "Salvar a foto da festa numa pasta que dê para achar depois.",
+    "en": "Save the party photo in a folder you can find later."
+   },
+   "sabe": {
+    "pt": "Organizar arquivos em pastas e reconhecer formatos comuns.",
+    "en": "Organise files into folders and recognise common formats."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Web",
+   "ato": 1,
+   "icone": "lupa",
+   "comp": {
+    "pt": "Navegador e pesquisas",
+    "en": "Browser and searches"
+   },
+   "missao": {
+    "pt": "Encontrar o horário do posto de saúde pela internet.",
+    "en": "Find the health centre's opening hours online."
+   },
+   "sabe": {
+    "pt": "Usar o navegador e pesquisar até achar a informação confiável.",
+    "en": "Use the browser and search until you find reliable information."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Mail",
+   "ato": 2,
+   "icone": "balao",
+   "comp": {
+    "pt": "E-mail e anexos",
+    "en": "Email and attachments"
+   },
+   "missao": {
+    "pt": "Mandar um currículo por e-mail com o arquivo certo anexado.",
+    "en": "Email a CV with the right file attached."
+   },
+   "sabe": {
+    "pt": "Escrever, responder e anexar arquivos em e-mails.",
+    "en": "Write, reply to and attach files in emails."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Docs",
+   "ato": 2,
+   "icone": "pincel",
+   "comp": {
+    "pt": "Documentos e apresentações",
+    "en": "Documents and presentations"
+   },
+   "missao": {
+    "pt": "Escrever o aviso da associação de moradores.",
+    "en": "Write the residents' association notice."
+   },
+   "sabe": {
+    "pt": "Criar documentos e apresentações simples e bem organizados.",
+    "en": "Create simple, well-organised documents and presentations."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Sheets",
+   "ato": 2,
+   "icone": "tabela",
+   "comp": {
+    "pt": "Planilhas básicas",
+    "en": "Basic spreadsheets"
+   },
+   "missao": {
+    "pt": "Somar as contas do mês numa planilha.",
+    "en": "Add up the month's bills in a spreadsheet."
+   },
+   "sabe": {
+    "pt": "Usar planilhas para listas e contas simples.",
+    "en": "Use spreadsheets for lists and simple sums."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Cloud",
+   "ato": 3,
+   "icone": "nuvem",
+   "comp": {
+    "pt": "Compartilhamento e permissões",
+    "en": "Sharing and permissions"
+   },
+   "missao": {
+    "pt": "Compartilhar o álbum só com a família.",
+    "en": "Share the album with family only."
+   },
+   "sabe": {
+    "pt": "Compartilhar arquivos na nuvem escolhendo quem pode ver e editar.",
+    "en": "Share files in the cloud choosing who can view and edit."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Identity",
+   "ato": 3,
+   "icone": "cadeado",
+   "comp": {
+    "pt": "Contas, senhas e autenticação",
+    "en": "Accounts, passwords and authentication"
+   },
+   "missao": {
+    "pt": "Criar uma senha forte e ligar a verificação em duas etapas.",
+    "en": "Create a strong password and turn on two-step verification."
+   },
+   "sabe": {
+    "pt": "Proteger contas com senhas fortes e verificação em duas etapas.",
+    "en": "Protect accounts with strong passwords and two-step verification."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Services",
+   "ato": 3,
+   "icone": "cracha",
+   "comp": {
+    "pt": "Serviços públicos digitais",
+    "en": "Digital public services"
+   },
+   "missao": {
+    "pt": "Agendar um atendimento num serviço público fictício.",
+    "en": "Book an appointment on a fictional public service."
+   },
+   "sabe": {
+    "pt": "Usar serviços públicos digitais pelo canal oficial.",
+    "en": "Use digital public services through the official channel."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Safe",
+   "ato": 4,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "Golpes e segurança",
+    "en": "Scams and safety"
+   },
+   "missao": {
+    "pt": "Reconhecer a mensagem falsa que imita o governo.",
+    "en": "Spot the fake message pretending to be the government."
+   },
+   "sabe": {
+    "pt": "Reconhecer sinais de golpe e saber o que fazer se cair em um.",
+    "en": "Recognise signs of a scam and know what to do if you fall for one."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Verify",
+   "ato": 4,
+   "icone": "olho",
+   "comp": {
+    "pt": "Desinformação e fontes",
+    "en": "Misinformation and sources"
+   },
+   "missao": {
+    "pt": "Checar a notícia que chegou no grupo da família.",
+    "en": "Check the news story that landed in the family group."
+   },
+   "sabe": {
+    "pt": "Checar notícias e fontes antes de acreditar ou compartilhar.",
+    "en": "Check news and sources before believing or sharing."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "AI",
+   "ato": 4,
+   "icone": "robo",
+   "comp": {
+    "pt": "Uso básico e crítico de IA",
+    "en": "Basic and critical use of AI"
+   },
+   "missao": {
+    "pt": "Pedir ajuda a uma IA para escrever uma carta e conferir o resultado.",
+    "en": "Ask an AI for help writing a letter and check the result."
+   },
+   "sabe": {
+    "pt": "Usar IA no dia a dia sabendo que ela pode errar.",
+    "en": "Use AI day to day knowing it can be wrong."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Observar",
+    "en": "Observe"
+   },
+   "desc": {
+    "pt": "Ler o caso e achar o problema.",
+    "en": "Read the case and spot the problem."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Dizer o que deve acontecer.",
+    "en": "Say what should happen."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Experimentar",
+    "en": "Experiment"
+   },
+   "desc": {
+    "pt": "Praticar no computador e no celular simulados.",
+    "en": "Practise on the simulated computer and phone."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Interpretar",
+    "en": "Interpret"
+   },
+   "desc": {
+    "pt": "Explicar o resultado e o limite.",
+    "en": "Explain the result and the limit."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "desc": {
+    "pt": "Resolver um caso novo com menos ajuda.",
+    "en": "Solve a new case with less help."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "A mensagem que parecia do governo",
+   "en": "The message that looked like the government"
+  },
+  "cena": {
+   "pt": "Chega uma mensagem dizendo que o seu benefício será bloqueado hoje, com um link para “regularizar”. Tem até o brasão.",
+   "en": "A message arrives saying your benefit will be blocked today, with a link to “sort it out”. It even has the coat of arms."
+  },
+  "acao": {
+   "pt": "Você identifica os sinais de fraude, procura o canal oficial por conta própria e protege os seus dados pessoais.",
+   "en": "You spot the signs of fraud, look up the official channel yourself and protect your personal data."
+  },
+  "criterio": {
+   "pt": "Você aponta pelo menos três sinais de golpe, não clica no link, entra pelo endereço oficial digitado à mão e não envia senha nem documento.",
+   "en": "You point out at least three scam signs, don't click the link, go in through the official address typed by hand and send no password or document."
+  },
+  "transferencia": {
+   "pt": "Agora a mensagem vem de um número com a foto da sua filha, pedindo dinheiro. O que muda, e o que continua igual?",
+   "en": "Now the message comes from a number with your daughter's photo, asking for money. What changes, and what stays the same?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você em Igará",
+  "en": "Who is with you in Igará"
+ },
+ "personagens": [
+  {
+   "nome": "Capybara",
+   "arte": "p-capybara",
+   "cor": "#5f8a6b",
+   "papel": {
+    "pt": "Guia · vizinha paciente",
+    "en": "Guide · patient neighbour"
+   },
+   "desc": {
+    "pt": "Calma como só uma capivara sabe ser. Explica de novo quantas vezes for preciso e deixa você apertar cada botão.",
+    "en": "As calm as only a capybara can be. She explains again as many times as needed and lets you press every button."
+   }
+  },
+  {
+   "nome": "Seu Tonho",
+   "arte": "p-aprendiz",
+   "cor": "#c46a4a",
+   "papel": {
+    "pt": "Aprendiz · aposentado curioso",
+    "en": "Apprentice · curious retiree"
+   },
+   "desc": {
+    "pt": "Ganhou um celular dos netos e quer aprender tudo, mas clica em qualquer link. As dúvidas dele são o ponto de partida das missões.",
+    "en": "Got a phone from his grandkids and wants to learn everything, but clicks any link. His questions are where missions start."
+   }
+  },
+  {
+   "nome": "Jaci",
+   "arte": "p-mentora",
+   "cor": "#3f7fbf",
+   "papel": {
+    "pt": "Mentora de campo · bibliotecária",
+    "en": "Field mentor · librarian"
+   },
+   "desc": {
+    "pt": "Atende a comunidade no telecentro há anos. Questiona cada passo: esse site é o oficial mesmo? Você guardou a senha num lugar seguro?",
+    "en": "Has helped the community at the telecentre for years. She questions every step: is this really the official site? Did you keep your password somewhere safe?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "Uma jornada digital completa",
+   "en": "A complete digital journey"
+  },
+  "texto": {
+   "pt": "Completar uma jornada de inclusão digital: encontrar uma informação, salvar um arquivo, enviar um e-mail simulado e configurar a segurança da conta.",
+   "en": "Complete a digital inclusion journey: find information, save a file, send a simulated email and set up account security."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Reconhecer",
+    "en": "Recognise"
+   },
+   "ev": {
+    "pt": "Identifica o conceito certo e separa exemplos de contraexemplos.",
+    "en": "Identifies the right concept and tells examples from counterexamples."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Aplicar",
+    "en": "Apply"
+   },
+   "ev": {
+    "pt": "Resolve um problema guiado e confere o resultado.",
+    "en": "Solves a guided problem and checks the result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "ev": {
+    "pt": "Resolve uma situação inédita com critérios explícitos.",
+    "en": "Solves a new situation with explicit criteria."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Avaliar",
+    "en": "Evaluate"
+   },
+   "ev": {
+    "pt": "Justifica escolhas, limites, evidências e alternativas.",
+    "en": "Justifies choices, limits, evidence and alternatives."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "O certificado depende das competências essenciais, e XP não substitui domínio. É um certificado de curso livre.",
+  "en": "The certificate depends on the essential competencies, and XP never replaces mastery. It is a free-course certificate."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz quatro mundos com tutoriais em passos curtos e modo de leitura simples, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
+   "en": "The first slice brings four worlds with short-step tutorials and a plain-reading mode, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+  },
+  "mundos": [
+   "Start",
+   "Files",
+   "Mail",
+   "Safe"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Ninguém fica para trás",
+  "en": "No one gets left behind"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Nenhum dado real",
+    "en": "No real data"
+   },
+   "d": {
+    "pt": "O jogo não pede documento, senha nem dado real. Telas de governo são fictícias e avisam que são.",
+    "en": "The game never asks for documents, passwords or real data. Government screens are fictional and say so."
+   }
+  },
+  {
+   "t": {
+    "pt": "Leitura simples",
+    "en": "Plain reading"
+   },
+   "d": {
+    "pt": "Passos curtos, letra que dá para aumentar, fonte pensada para leitura fácil e áudio opcional.",
+    "en": "Short steps, text you can enlarge, a font designed for easy reading and optional audio."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem pressa artificial",
+    "en": "No artificial rush"
+   },
+   "d": {
+    "pt": "Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.",
+    "en": "No mandatory timer, no ranking, no lost progress for being away for days."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível",
+    "en": "Accessible"
+   },
+   "d": {
+    "pt": "Teclado e foco visível, imagens com descrição em texto, movimento reduzido e feedback que não depende só de cor ou som.",
+    "en": "Keyboard and visible focus, images with text descriptions, reduced motion and feedback that never relies on colour or sound alone."
+   }
+  }
+ ]
+}
