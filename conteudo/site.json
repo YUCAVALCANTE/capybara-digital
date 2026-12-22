@@ -469,8 +469,8 @@
    "arte": "p-aprendiz",
    "cor": "#c46a4a",
    "papel": {
-    "pt": "Aprendiz · aposentado curioso",
-    "en": "Apprentice · curious retiree"
+    "pt": "Aprendiz · preguiça, aposentado curioso",
+    "en": "Apprentice · sloth, curious retiree"
    },
    "desc": {
     "pt": "Ganhou um celular dos netos e quer aprender tudo, mas clica em qualquer link. As dúvidas dele são o ponto de partida das missões.",
@@ -482,8 +482,8 @@
    "arte": "p-mentora",
    "cor": "#3f7fbf",
    "papel": {
-    "pt": "Mentora de campo · bibliotecária",
-    "en": "Field mentor · librarian"
+    "pt": "Mentora de campo · tamanduá-bandeira, bibliotecária",
+    "en": "Field mentor · giant anteater, librarian"
    },
    "desc": {
     "pt": "Atende a comunidade no telecentro há anos. Questiona cada passo: esse site é o oficial mesmo? Você guardou a senha num lugar seguro?",
