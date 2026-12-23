@@ -6,13 +6,13 @@
  "slogan": "Everyone belongs in the digital world.",
  "num": 31,
  "linha": "Code Fauna Studio",
- "versao_css": 2,
+ "versao_css": 3,
  "esquema": "light",
  "cores": {
   "fundo": "#f3efe4"
  },
  "fontes": {
-  "google": "family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600"
+  "google": "family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700"
  },
  "seo": {
   "titulo": {
@@ -42,6 +42,10 @@
   "lead": {
    "pt": "A comunidade de Igará precisa marcar consulta, mandar documento e conversar com a família sem cair em golpe. Com a capivara Capybara, sem pressa nenhuma, você resolve as situações digitais do dia a dia, um passo de cada vez.",
    "en": "The Igará community needs to book appointments, send documents and talk to family without falling for scams. With Capybara the capybara, in no hurry at all, you sort out everyday digital situations, one step at a time."
+  },
+  "botao": {
+   "pt": "Ver o que vou aprender",
+   "en": "See what I'll learn"
   }
  },
  "widget": {
@@ -110,12 +114,16 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro atos, do primeiro toque à vida digital segura",
-   "en": "Four acts, from the first tap to a safe digital life"
+   "pt": "Quatro partes, do primeiro toque à vida digital segura",
+   "en": "Four parts, from the first tap to a safe digital life"
   },
   "texto": {
-   "pt": "A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.",
-   "en": "The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning."
+   "pt": "A ordem é só uma sugestão. No começo, algumas perguntas mostram de onde você pode partir. No fim de cada parte, você resolve um desafio e conta como pensou.",
+   "en": "The order is only a suggestion. At the start, a few questions show where you can begin. At the end of each part you solve a challenge and say how you thought it through."
+  },
+  "toque": {
+   "pt": "Toque num lugar da vila",
+   "en": "Tap a place in the village"
   }
  },
  "atos": [
@@ -131,8 +139,8 @@
   },
   {
    "nome": {
-    "pt": "Fundamentar",
-    "en": "Lay foundations"
+    "pt": "Praticar",
+    "en": "Practise"
    },
    "desc": {
     "pt": "Mandar e-mail com anexo, escrever documentos e fazer contas simples em planilhas.",
@@ -177,7 +185,8 @@
    "sabe": {
     "pt": "Usar mouse, toque e teclado com confiança, inclusive os atalhos básicos.",
     "en": "Use a mouse, touch and keyboard confidently, including basic shortcuts."
-   }
+   },
+   "nome_pt": "Começar"
   },
   {
    "n": 2,
@@ -195,7 +204,8 @@
    "sabe": {
     "pt": "Organizar arquivos em pastas e reconhecer formatos comuns.",
     "en": "Organise files into folders and recognise common formats."
-   }
+   },
+   "nome_pt": "Arquivos"
   },
   {
    "n": 3,
@@ -213,7 +223,8 @@
    "sabe": {
     "pt": "Usar o navegador e pesquisar até achar a informação confiável.",
     "en": "Use the browser and search until you find reliable information."
-   }
+   },
+   "nome_pt": "Internet"
   },
   {
    "n": 4,
@@ -231,7 +242,8 @@
    "sabe": {
     "pt": "Escrever, responder e anexar arquivos em e-mails.",
     "en": "Write, reply to and attach files in emails."
-   }
+   },
+   "nome_pt": "E-mail"
   },
   {
    "n": 5,
@@ -249,7 +261,8 @@
    "sabe": {
     "pt": "Criar documentos e apresentações simples e bem organizados.",
     "en": "Create simple, well-organised documents and presentations."
-   }
+   },
+   "nome_pt": "Documentos"
   },
   {
    "n": 6,
@@ -267,7 +280,8 @@
    "sabe": {
     "pt": "Usar planilhas para listas e contas simples.",
     "en": "Use spreadsheets for lists and simple sums."
-   }
+   },
+   "nome_pt": "Planilhas"
   },
   {
    "n": 7,
@@ -285,7 +299,8 @@
    "sabe": {
     "pt": "Compartilhar arquivos na nuvem escolhendo quem pode ver e editar.",
     "en": "Share files in the cloud choosing who can view and edit."
-   }
+   },
+   "nome_pt": "Nuvem"
   },
   {
    "n": 8,
@@ -303,7 +318,8 @@
    "sabe": {
     "pt": "Proteger contas com senhas fortes e verificação em duas etapas.",
     "en": "Protect accounts with strong passwords and two-step verification."
-   }
+   },
+   "nome_pt": "Senhas"
   },
   {
    "n": 9,
@@ -321,7 +337,8 @@
    "sabe": {
     "pt": "Usar serviços públicos digitais pelo canal oficial.",
     "en": "Use digital public services through the official channel."
-   }
+   },
+   "nome_pt": "Serviços"
   },
   {
    "n": 10,
@@ -339,7 +356,8 @@
    "sabe": {
     "pt": "Reconhecer sinais de golpe e saber o que fazer se cair em um.",
     "en": "Recognise signs of a scam and know what to do if you fall for one."
-   }
+   },
+   "nome_pt": "Golpes"
   },
   {
    "n": 11,
@@ -357,7 +375,8 @@
    "sabe": {
     "pt": "Checar notícias e fontes antes de acreditar ou compartilhar.",
     "en": "Check news and sources before believing or sharing."
-   }
+   },
+   "nome_pt": "Checar"
   },
   {
    "n": 12,
@@ -375,7 +394,8 @@
    "sabe": {
     "pt": "Usar IA no dia a dia sabendo que ela pode errar.",
     "en": "Use AI day to day knowing it can be wrong."
-   }
+   },
+   "nome_pt": "IA"
   }
  ],
  "ciclo": [
@@ -460,7 +480,7 @@
   {
    "nome": "Capybara",
    "arte": "p-capybara",
-   "cor": "#5f8a6b",
+   "cor": "#355d41",
    "papel": {
     "pt": "Guia · vizinha paciente",
     "en": "Guide · patient neighbour"
@@ -473,7 +493,7 @@
   {
    "nome": "Seu Tonho",
    "arte": "p-aprendiz",
-   "cor": "#c46a4a",
+   "cor": "#9a4224",
    "papel": {
     "pt": "Aprendiz · preguiça, aposentado curioso",
     "en": "Apprentice · sloth, curious retiree"
@@ -486,7 +506,7 @@
   {
    "nome": "Jaci",
    "arte": "p-mentora",
-   "cor": "#3f7fbf",
+   "cor": "#6e4a1c",
    "papel": {
     "pt": "Mentora de campo · tamanduá-bandeira, bibliotecária",
     "en": "Field mentor · giant anteater, librarian"
@@ -619,5 +639,134 @@
    "en": "Penguin.money is already live and free: everyday personal finance."
   }
  },
- "nivel": "Iniciante"
+ "nivel": "Iniciante",
+ "slogan_par": {
+  "pt": "Todo mundo cabe no mundo digital.",
+  "en": "Everyone belongs in the digital world."
+ },
+ "pergunta": {
+  "amigo": "p-aprendiz",
+  "convite": {
+   "pt": "Seu Tonho recebeu esta mensagem no celular. Toque em tudo o que parece golpe.",
+   "en": "Seu Tonho got this message on his phone. Tap everything that looks like a scam."
+  },
+  "aviso": {
+   "pt": "Mensagem de mentira, feita para treinar",
+   "en": "Made-up message, for practice"
+  },
+  "rotulo": {
+   "pt": "Partes da mensagem",
+   "en": "Parts of the message"
+  },
+  "comeco": {
+   "pt": "Sem pressa. Leia a mensagem inteira e toque no que achar estranho.",
+   "en": "No hurry. Read the whole message and tap whatever looks odd."
+  },
+  "partes": [
+   {
+    "texto": {
+     "pt": "De: número desconhecido",
+     "en": "From: unknown number"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Isso mesmo. Aviso importante não costuma chegar de um número que você nunca viu.",
+     "en": "That's right. Important notices don't usually come from a number you've never seen."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Olá! Tudo bem?",
+     "en": "Hello! How are you?"
+    },
+    "sinal": false,
+    "porque": {
+     "pt": "Cumprimentar é normal, e golpista também cumprimenta. Procure o que a mensagem pede.",
+     "en": "Saying hello is normal, and scammers do it too. Look for what the message asks."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Seu benefício será bloqueado HOJE!",
+     "en": "Your benefit will be blocked TODAY!"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Achou! Pressa e ameaça servem para você agir sem pensar.",
+     "en": "Found it! Rush and threats are there to make you act without thinking."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Resolva aqui: beneficio-ja.example",
+     "en": "Fix it here: benefit-now.example"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Boa! O endereço é estranho, e o link leva para onde o golpista quiser.",
+     "en": "Good! The address is odd, and the link goes wherever the scammer wants."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Mande sua senha e a foto do documento.",
+     "en": "Send your password and a photo of your ID."
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Isso! Ninguém sério pede senha por mensagem.",
+     "en": "Yes! Nobody serious asks for a password by message."
+    }
+   }
+  ],
+  "decisao": {
+   "pt": "Você achou os quatro sinais. E agora, o que o Seu Tonho faz?",
+   "en": "You found all four signs. So what should Seu Tonho do now?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Toca no link para ver se é verdade",
+     "en": "Tap the link to see if it's true"
+    },
+    "certa": false,
+    "porque": {
+     "pt": "Ainda não. Só de abrir o link ele já pode cair numa página falsa. Tente outra saída.",
+     "en": "Not yet. Just opening the link can lead to a fake page. Try another way."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Responde perguntando quem é",
+     "en": "Reply asking who it is"
+    },
+    "certa": false,
+    "porque": {
+     "pt": "Ainda não. Responder mostra ao golpista que o número está ativo. Tente outra saída.",
+     "en": "Not yet. Replying shows the scammer the number is active. Try another way."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Não responde e procura o site oficial por conta própria",
+     "en": "Don't reply, and look up the official site himself"
+    },
+    "certa": true,
+    "porque": {
+     "pt": "É isso! Ele confere no canal oficial, com calma, e depois apaga e denuncia a mensagem.",
+     "en": "That's it! He checks the official channel calmly, then deletes and reports the message."
+    }
+   }
+  ],
+  "fim": {
+   "titulo": {
+    "pt": "Seu Tonho está seguro",
+    "en": "Seu Tonho is safe"
+   },
+   "texto": {
+    "pt": "E se a mensagem tivesse a foto da sua filha, pedindo dinheiro? Os sinais mudam pouco: pressa, número novo e pedido estranho. Ligue para ela no número que você já conhece.",
+    "en": "What if the message had your daughter's photo, asking for money? The signs barely change: rush, a new number and an odd request. Call her on the number you already know."
+   }
+  }
+ }
 }

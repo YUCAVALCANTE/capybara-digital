@@ -15,10 +15,11 @@
   --alerta: #9e3a1e;
   --titulo: "Fraunces", Georgia, serif;
   --fonte: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --mono: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
-body { font-size: 1.04rem; }
+/* leitura fácil: letra grande e a mesma fonte nas etiquetas (nada de letra miúda de máquina de escrever) */
+body { font-size: 1.15rem; }
 h1 { font-weight: 800; letter-spacing: -.02em; }
 .widget { background: rgba(255, 252, 244, .95); box-shadow: 0 18px 40px rgba(34, 37, 31, .14); }
 
@@ -53,5 +54,19 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 .st-flutua { animation: st-flutua 7s ease-in-out infinite; }
 @keyframes st-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) { .st-pisca, .st-flutua { animation: none; } }
-.no { box-shadow: 0 6px 0 #d8c8a8; } .placa { border-radius: 28px; }
+.placa { border-radius: 28px; }
 .pers li:nth-child(3) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */
+h2 small, .rotulo, .kicker, .m-ato, .m-num, .m-bloco b, .p-papel, .sobre dt, .status, .ato-rot, .demo-tag, .demo-linha h4 { font-size: 1rem; letter-spacing: .02em; text-transform: none; font-weight: 700; }
+.ato-nome { font-size: 1.12rem; }
+.stats span, .intro.dica, .m-bloco, .r-ev, .nota, .chips li, .princ span:last-child, .ciclo span:last-child, .links, .licenca, .rodape-in, .topo nav a { font-size: 1.05rem; }
+.placa-nav .btn { min-height: 48px; font-size: 1.05rem; }
+.p-rosto { width: 200px; height: 170px; } .pers li:nth-child(3) .p-rosto { width: min(270px, 100%); }
+.guia { width: 110px; height: 86px; }
+@media (min-width: 881px) { .hero-txt .lead { font-size: 1.2rem; } }
+/* personagens: cada um no seu tapete, sem faixa de chão atrás dos textos */
+.palco-arte { display: none; }
+.p-rosto { position: relative; } .p-rosto::before { content: ""; position: absolute; left: -14%; right: -14%; bottom: -6px; height: 40px; border-radius: 50%; background: var(--tapete, #8fb79a); box-shadow: 0 5px 0 #a9533b; }
+.p-rosto > svg { position: relative; } .pers li { padding-top: 10px; } .pers h3 { margin-top: 26px; font-size: 1.5rem; }
+.pers li:nth-child(2) { --tapete: #e2a98f; } .pers li:nth-child(3) { --tapete: #f0d79b; }
+.p-desc { background: none; }
+.pers li:nth-child(3) .p-rosto::before { left: -4%; right: -4%; bottom: 12px; }
