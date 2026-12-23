@@ -70,3 +70,8 @@ h2 small, .rotulo, .kicker, .m-ato, .m-num, .m-bloco b, .p-papel, .sobre dt, .st
 .pers li:nth-child(2) { --tapete: #e2a98f; } .pers li:nth-child(3) { --tapete: #f0d79b; }
 .p-desc { background: none; }
 .pers li:nth-child(3) .p-rosto::before { left: -4%; right: -4%; bottom: 12px; }
+
+/* o painel do topo não clareia o focinho nem o tapete */
+.hero-txt { box-shadow: 0 10px 26px rgba(58, 42, 28, .16); }
+/* a capivara olha para o balão */
+.guia > svg, .pg-guia > svg { transform: scaleX(-1); }
