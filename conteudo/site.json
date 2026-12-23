@@ -6,7 +6,7 @@
  "slogan": "Everyone belongs in the digital world.",
  "num": 31,
  "linha": "Code Fauna Studio",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "light",
  "cores": {
   "fundo": "#f3efe4"
@@ -60,14 +60,20 @@
    },
    {
     "t": "10:02",
-    "rotulo": "SINAL",
+    "rotulo": {
+     "pt": "SINAL",
+     "en": "SIGN"
+    },
     "nivel": "alerta",
     "pt": "pressa, ameaça e link estranho",
     "en": "urgency, threat and an odd link"
    },
    {
     "t": "10:03",
-    "rotulo": "SINAL",
+    "rotulo": {
+     "pt": "SINAL",
+     "en": "SIGN"
+    },
     "nivel": "alerta",
     "pt": "pede senha e foto do documento",
     "en": "asks for password and an ID photo"
@@ -604,5 +610,14 @@
     "en": "Keyboard and visible focus, images with text descriptions, reduced motion and feedback that never relies on colour or sound alone."
    }
   }
- ]
+ ],
+ "enquanto": {
+  "slug": "penguin-money",
+  "nome": "Penguin.money",
+  "texto": {
+   "pt": "O Penguin.money já está no ar e é gratuito: educação financeira para o dia a dia.",
+   "en": "Penguin.money is already live and free: everyday personal finance."
+  }
+ },
+ "nivel": "Iniciante"
 }
