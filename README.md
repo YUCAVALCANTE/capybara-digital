@@ -11,6 +11,9 @@ O jogo ainda está em desenho. Este repositório guarda, por enquanto, o site co
 ## Como mexer no site
 
 - Textos (PT e EN), mundos, atos e personagens: `conteudo/site.json`.
+- Pergunta para jogar na página: bloco `pergunta` do `conteudo/site.json` (partes da mensagem, opções e explicações, PT e EN).
+- Vila do mapa: `conteudo/arte/lugar-NN.svg`, `mapa.svg` (computador) e `mapa-celular.svg` (tela estreita).
+- Nomes dos mundos: `nome` é o oficial do GDD, em inglês; `nome_pt` é o que aparece na página em português.
 - Arte (mascote, fundo, personagens): `conteudo/arte/*.svg`; ícones dos mundos: `conteudo/icones.json`.
 - Cores, fontes e animações do jogo: `css/tema.css`. Estrutura comum: `css/estilo.css`.
 - Depois de mudar o conteúdo: `python3 scripts/gerar.py` (escreve o `index.html`; não edite o HTML à mão).

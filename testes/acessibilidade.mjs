@@ -17,6 +17,12 @@ for (const [nome, w, h] of [['computador', 1280, 900], ['celular', 390, 844], ['
       await p.goto(`${BASE}?lang=${lang}`); await p.waitForTimeout(400);
       await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       await p.evaluate(() => document.querySelectorAll('.revela').forEach((el) => el.classList.add('visivel')));
+      // pergunta para jogar: metade das rodadas audita o começo, a outra metade joga até o fim (parte por parte, com um erro)
+      if (movimento === 'reduce' && await p.locator('[data-pergunta]').count()) {
+        for (const x of await p.locator('.pg-parte').all()) await x.click();
+        for (const x of await p.locator('.pg-op').all()) await x.click();
+        if (!(await p.locator('[data-fim]').isVisible())) { problemas++; console.log(`✗ ${nome} ${lang}: a pergunta não chegou ao fim`); }
+      }
       await p.waitForTimeout(800);
       await p.addScriptTag({ content: axe });
       const r = await p.evaluate(() => axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
