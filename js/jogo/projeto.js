@@ -30,7 +30,7 @@ export function telaProjeto(C, raiz) {
       fala('jaci', rico(P.cenario)), h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), rico(P.como)));
     dizer(L('Dez passos e nenhuma dica: hoje quem ensina é você. A Capybara fica de fora; eu, a Jaci, só olho e, no fim, a Jaci dá o parecer.', 'Ten steps and no hints: today you are the one teaching. Capybara sits this one out; I, Jaci, just watch and, at the end, Jaci gives the assessment.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => { i = 0; decisao(); } }, L('Começar o dia', 'Start the day')));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   function decisao() {
     F.progresso((i + 1) / (P.decisoes.length + 1));
@@ -53,7 +53,7 @@ export function telaProjeto(C, raiz) {
       }
       i++; i < P.decisoes.length ? decisao() : parecer();
     } }, d.lab ? L('Registrar o que fiz', 'Record what I did') : L('Registrar a decisão', 'Record the decision')));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   function parecer() {
     F.progresso(1);
@@ -88,7 +88,7 @@ export function telaProjeto(C, raiz) {
       : L('Leia o parecer de cada decisão e tente de novo. A nota que vale é a melhor.', 'Read the feedback on each decision and try again. Your best score is the one that counts.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn couro', onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o dia', 'Redo the day')),
       aprovado ? h('a', { class: 'btn ouro', href: '#/certificado' }, t('certificado')) : null);
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
     anunciar(F.corpo.querySelector('h1').textContent);
   }
   abertura();

@@ -1,6 +1,6 @@
 // Capybara.digital: uma missão inteira em tela focada.
 // Abertura (o caso e a ideia) → etapas → caso novo (transferência) → regra para o diário → resultado.
-import { t, tx, L, nomeMundo } from './i18n.js';
+import { t, tx, L, nomeMundo, praToque } from './i18n.js';
 import { h, rico, ricoBlocos, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
@@ -191,12 +191,12 @@ export function telaMissao(C, raiz, id) {
     const bDica = botao(t('pedirDica'), 'couro', () => {
       if (pista < npistas) {
         pista++;
-        dizer(ex.pistas[pista - 1]);
+        dizer(ex.tipo === 'lab' ? praToque(ex.pistas[pista - 1]) : ex.pistas[pista - 1]);
         bDica.textContent = pista < npistas ? `${t('pedirDica')} (${pista + 1}/${npistas + 1})` : t('exemplo');
         reagir('pensa');
       } else {
         demo = true;
-        limpar(balao).append(h('p', { class: 'balao-tit' }, t('exemplo')), rico(ex.explica)); mostrarBalao();
+        limpar(balao).append(h('p', { class: 'balao-tit' }, t('exemplo')), rico(ex.tipo === 'lab' ? praToque(ex.explica) : ex.explica)); mostrarBalao();
         bDica.disabled = true;
       }
       anunciar(balao.textContent);
@@ -228,7 +228,7 @@ export function telaMissao(C, raiz, id) {
         limpar(retorno).append(
           h('p', { class: 'retorno-tit' }, ex.tipo === 'lab' ? L('Tudo feito no aparelho', 'All done on the device') : t('certo')),
           certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null,
-          r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica, { class: 'explica' }));
+          r.porque ? rico(r.porque) : null, ricoBlocos(ex.tipo === 'lab' ? praToque(ex.explica) : ex.explica, { class: 'explica' }));
         dizer(ex.falaOk || (ex.tipo === 'lab' ? L('Feito, e do jeito certo. Leia por que funciona e siga.', 'Done, and the right way. Read why it works and carry on.') : L('Isso! Mais um passo firme.', 'Yes! One more firm step.')));
         reagir('feliz'); som.certo();
         limpar(F.botoes).append(botao(t('seguir'), 'ouro', () => ir(passo + 1)));
@@ -245,7 +245,7 @@ export function telaMissao(C, raiz, id) {
         reagir('murcha'); som.erro();
         mostrarRetorno(retorno);
         if (!(pista === 0 && npistas)) dizer(L('Sem pressa. Releia o retorno e tente de novo.', 'No rush. Read the feedback and try again.'));
-        if (pista === 0 && npistas) dizer(ex.pistas[0]), pista = 1, bDica.textContent = pista < npistas ? `${t('pedirDica')} (${pista + 1}/${npistas + 1})` : t('exemplo');
+        if (pista === 0 && npistas) dizer(ex.tipo === 'lab' ? praToque(ex.pistas[0]) : ex.pistas[0]), pista = 1, bDica.textContent = pista < npistas ? `${t('pedirDica')} (${pista + 1}/${npistas + 1})` : t('exemplo');
       }
     }
   }
@@ -301,7 +301,8 @@ export function telaMissao(C, raiz, id) {
       avisoNovas(novas)));
     const falaFim = mundoFeito ? (prox ? (() => { const mp = C.mundos.find(w => w.missoes.includes(prox)); const np = String(mp.numero).padStart(2, '0'); return L(`Mundo ${nn} completo. A próxima parada é o Mundo ${np}, ${nomeMundo(mp.numero)}: “${tx(C.missoes[prox].titulo)}”.`, `World ${nn} complete. The next stop is World ${np}, ${nomeMundo(mp.numero)}: “${tx(C.missoes[prox].titulo)}”.`); })() : L('Os 12 lugares de Igará estão acesos. O projeto final está aberto.', 'All 12 places in Igará are lit. The final project is open.')) : L(`Mais ${faltamMundo === 1 ? 'uma missão' : `${faltamMundo} missões`} e este lugar acende no mapa.`, `${faltamMundo} more ${faltamMundo === 1 ? 'mission' : 'missions'} and this place lights up on the map.`);
     dizer(falaFim);
-    // no celular a Capybara não aparece no fim (a tela cabe inteira): a fala dela vira uma linha da própria folha
+    // no celular a fala do fim vira uma linha da própria folha e o balão some (uma fala só, não duas iguais)
+    base.classList.add('fala-na-folha');
     F.corpo.querySelector('.fim').append(h('p', { class: 'fim-prox' }, h('b', {}, 'Capybara: '), falaFim));
     reagir('feliz');
     limpar(F.botoes).append(

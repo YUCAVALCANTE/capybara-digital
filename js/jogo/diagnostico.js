@@ -1,6 +1,6 @@
 // Capybara.digital: "Já sei um pouco". Quatro fichas de um ato; com 3 certas, as missões do ato ficam liberadas
 // (não contam como concluídas: o certificado continua pedindo cada missão).
-import { t, tx, L } from './i18n.js';
+import { t, tx, L, nomeMundo } from './i18n.js';
 import { h, rico, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
@@ -18,9 +18,13 @@ export function telaDiagnostico(C, raiz, ato) {
   if (!ato) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('jaSei')), h('h1', { tabindex: '-1' }, L('Por qual parte você quer começar?', 'Which part do you want to start from?')),
       h('p', { class: 'sub' }, L('Quatro perguntas da parte. Com três certas, as missões dela ficam abertas para você ir direto ao que não sabe. O certificado continua pedindo cada missão.', 'Four questions from the act. Get three right and its missions open, so you can go straight to what you don\'t know. The certificate still asks for every mission.')),
-      h('ul', { class: 'lista-atos' }, C.atos.map((a, i) => h('li', {}, h('a', { class: 'btn couro largo', href: `#/diagnostico/${i + 1}` }, `${t('ato', { n: i + 1 })} · ${tx(a.nome)}`)))));
+      // cada parte como uma placa da vila: as vinhetas pintadas dos seus mundos, o nome da parte e os lugares que ela cobre
+      h('ul', { class: 'lista-atos' }, C.atos.map((a, i) => { const ms = C.mundos.filter(m => m.ato === i + 1); return h('li', {}, h('a', { class: 'ato-placa', href: `#/diagnostico/${i + 1}` },
+        h('span', { class: 'ato-vinhetas', 'aria-hidden': 'true' }, ms.map(m => h('img', { src: `img/mundo-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 72, height: 72 }))),
+        h('span', { class: 'ato-tx' }, h('b', {}, `${t('ato', { n: i + 1 })} · ${tx(a.nome)}`), h('small', {}, ms.map(m => nomeMundo(m.numero)).join(' · '))),
+        h('span', { class: 'ato-seta', 'aria-hidden': 'true' }, '›'))); })));
     dizer(L('Ninguém precisa recomeçar do zero.', 'Nobody needs to start from scratch.'));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
     return;
   }
   const mundos = C.mundos.filter(m => m.ato === ato);
@@ -39,7 +43,7 @@ export function telaDiagnostico(C, raiz, ato) {
       if (r.ok) certas++;
       i++; i < fila.length ? mostrar() : fim();
     } }, t('seguir')));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   function fim() {
     F.progresso(1);
@@ -53,7 +57,7 @@ export function telaDiagnostico(C, raiz, ato) {
         : L('Melhor fazer as missões desta parte na ordem; elas são curtas no começo.', 'Better to play this part\'s missions in order; they start short.')));
     dizer(passou ? L('Pode pular o que já sabe.', 'Skip what you already know.') : L('Sem problema. Vamos juntos.', 'No problem. We\'ll go together.'));
     limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   mostrar();
 }

@@ -235,9 +235,11 @@ function telaDiario() {
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'diario' }, h('h1', { tabindex: '-1' }, t('diario')),
       h('p', { class: 'sub' }, L('Cada missão concluída deixa a sua dica anotada aqui, para consultar quando precisar.', 'Each mission you complete leaves its tip written here, to look up whenever you need.')),
-      feitas.length ? h('div', { class: 'placas' }, C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', { class: 'placa folha' },
-        h('h2', {}, h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', nomeMundo(m.numero), h('small', {}, tx(m.tema))),
-        h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))))))
+      // sanfona por mundo: o título com a vinheta pintada do lugar; as dicas abrem ao tocar
+      feitas.length ? h('div', { class: 'placas sanfona' }, C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => { const nn = String(m.numero).padStart(2, '0'); const ds = m.missoes.filter(id => feitas.includes(id)); return h('details', { class: 'placa dica-mundo' },
+        h('summary', {}, h('img', { class: 'dica-vinheta', src: `img/mundo-${nn}.webp`, alt: '', width: 64, height: 64 }),
+          h('span', { class: 'dica-tit' }, h('b', {}, `${nn} · ${nomeMundo(m.numero)}`), h('small', {}, `${tx(m.tema)} · ${ds.length} ${ds.length === 1 ? L('dica', 'tip') : L('dicas', 'tips')}`))),
+        h('ul', {}, ds.map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span'))))); }))
         : h('div', { class: 'vazio folha' }, h('img', { src: 'img/retrato-jaci.webp', alt: '', width: 88, height: 88 }),
           h('p', {}, L('O caderno ainda está em branco. Cada missão concluída deixa aqui a sua dica.', 'The notebook is still blank. Each mission you complete leaves its tip here.')))),
     chaoComCapy(feitas.length ? 'feliz' : 'pensa'),

@@ -247,6 +247,20 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .placa ul { margin: 0; padding-left: 18px; }
 .placa li { margin-bottom: 10px; }
 .placa li b { display: block; }
+/* caderno de dicas: sanfona por mundo */
+.sanfona { gap: 10px; }
+.dica-mundo { padding: 0; border: 2px solid var(--lapis); border-radius: 14px 18px 14px 16px; background: var(--grao) 0 0 / 384px, var(--creme); box-shadow: 0 3px 0 var(--lapis); }
+.dica-mundo::before { display: none; }
+.dica-mundo > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 64px minmax(0, 1fr) 20px; gap: 14px; align-items: center; padding: 10px 16px 10px 12px; min-height: 48px; }
+.dica-mundo > summary::-webkit-details-marker { display: none; }
+.dica-mundo > summary::after { content: ""; width: 10px; height: 10px; margin-top: -6px; border-right: 2.5px solid var(--terra-txt); border-bottom: 2.5px solid var(--terra-txt); transform: rotate(45deg); transition: transform .2s; justify-self: center; }
+.dica-mundo[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+.dica-vinheta { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--lapis); background: var(--folha); object-fit: cover; }
+.dica-tit { display: grid; gap: 2px; }
+.dica-tit b { font: 800 1.1rem var(--titulo); }
+.dica-tit small { color: var(--suave); font-size: .92rem; }
+.dica-mundo > ul { margin: 0; padding: 4px 22px 14px 40px; border-top: 1px dashed var(--linha); }
+.dica-mundo > ul li:first-child { margin-top: 12px; }
 .vazio { display: flex; gap: 18px; align-items: center; padding: 22px 26px; margin-top: 18px; }
 .vazio img { border-radius: 50%; border: 2px solid var(--lapis); }
 .chao-capy { display: flex; justify-content: center; margin-top: 28px; }
@@ -261,7 +275,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .cad-carimbo { position: relative; width: 96px; height: 96px; transform: rotate(var(--g, -6deg)); }
 .cad-folha .cad-selo:nth-child(2) { --g: 5deg; } .cad-folha .cad-selo:nth-child(3) { --g: -3deg; } .cad-folha .cad-selo:nth-child(4) { --g: 8deg; } .cad-folha .cad-selo:nth-child(5) { --g: -9deg; }
 .cad-folha + .cad-folha .cad-selo:nth-child(odd) { --g: 4deg; }
-.cad-folha + .cad-folha { padding-top: 4%; }
+/* a fita marcadora pintada desce do alto da página direita (até ~20% da altura): o primeiro selo começa abaixo dela */
+.cad-folha + .cad-folha { padding-top: 12%; }
 .cad-selo.ganho .selo { mix-blend-mode: multiply; opacity: .92; }
 .cad-selo.falta .cad-carimbo::before { content: ""; position: absolute; inset: 4px; border: 2px dashed rgba(90, 58, 38, .55); border-radius: 50%; }
 .cad-selo.falta .selo { filter: grayscale(1) contrast(.6) opacity(.22); }
@@ -279,7 +294,23 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .selo { width: 96px; height: 96px; margin: 0 auto 8px; }
 .selo-nome { margin: 0; font: 800 1.02rem var(--titulo); }
 .selo-prog { margin: 6px 0 0; font-weight: 700; color: var(--salvia-txt); }
-.lista-atos { list-style: none; padding: 0; display: grid; gap: 12px; max-width: 520px; }
+.lista-atos { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 640px; }
+.ato-placa { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; min-height: 48px; text-decoration: none; color: var(--tinta);
+  background: var(--grao) 0 0 / 384px, var(--creme); border: 2px solid var(--lapis); border-radius: 14px 18px 14px 16px; box-shadow: 0 3px 0 var(--lapis); }
+.ato-placa:hover { background-color: var(--ocre-cl); }
+.ato-placa:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lapis); }
+.ato-vinhetas { display: flex; }
+.ato-vinhetas img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--lapis); background: var(--folha, #fbf3e4); object-fit: cover; }
+.ato-vinhetas img + img { margin-left: -14px; }
+.ato-tx { display: grid; gap: 2px; }
+.ato-tx b { font: 800 1.1rem var(--titulo); }
+.ato-tx small { color: var(--suave); font-size: .92rem; }
+.ato-seta { font: 800 1.6rem var(--titulo); color: var(--terra-txt); }
+/* sem botões embaixo (escolha da parte), a barra de baixo não aparece vazia */
+.piso:has(.piso-botoes:empty) { display: none; }
+/* no celular a Capybara mora na barra de baixo: sem barra, ela não fica boiando por cima das placas */
+@media (max-width: 760px) { .foco:has(.piso-botoes:empty) .lado-base { display: none; } }
+@media (max-width: 520px) { .ato-placa { grid-template-columns: minmax(0, 1fr) auto; } .ato-vinhetas { grid-column: 1 / -1; } }
 
 /* ---------- a Capybara viva: três poses empilhadas ---------- */
 .capy-vivo { position: relative; width: 100%; max-width: 240px; aspect-ratio: 615 / 450; }
@@ -321,6 +352,7 @@ body.em-foco .topo { display: none; }
   background: linear-gradient(90deg, transparent 38px, rgba(200, 102, 74, .45) 38px 40px, transparent 40px), var(--grao) 0 0 / 384px, var(--folha); }
 .foco-corpo h1 { font-size: clamp(1.35rem, 2.5vw, 1.85rem); max-width: 34ch; margin: 4px 0 18px; line-height: 1.25; }
 .foco-corpo h1:focus { outline: none; }
+.foco-corpo h1, .foco-corpo h2, .foco-corpo [tabindex="-1"] { scroll-margin-top: 96px; }
 .foco-corpo .sub { margin-top: -8px; }
 .foco-corpo h2 { font-size: 1.1rem; color: var(--terra-txt); margin-top: 24px; }
 .kicker-missao .kk-sep { color: var(--suave); }
@@ -478,11 +510,11 @@ body.em-foco .topo { display: none; }
 .vitoria-fig img { width: 92px; }
 .vitoria-fig figcaption { padding: 10px 14px; background: var(--terra-cl); border: 2px solid var(--lapis); border-radius: 16px 16px 16px 4px; font-size: .98rem; }
 .vitoria-tx { grid-column: 1 / -1; margin: 4px 0 0; font-weight: 700; }
-.fim-xp { font: 800 1.5rem var(--titulo); color: var(--salvia-txt); margin: 8px 0 4px; }
+.fim-xp { font: 800 1.5rem var(--titulo); color: var(--terra-txt); margin: 8px 0 4px; }
 .fim-nivel { margin: 0; font-weight: 700; }
 .fim-estrelas { color: var(--ocre); letter-spacing: 2px; font-size: 1.2rem; }
 .fim-prox { display: none; }
-.novas { margin-top: 14px; padding: 14px 18px; border: 2px dashed var(--salvia-esc); border-radius: 14px; background: var(--grao) 0 0 / 384px, var(--salvia-cl); }
+.novas { margin-top: 14px; padding: 14px 18px; border: 2px dashed var(--terra-esc); border-radius: 14px; background: var(--grao) 0 0 / 384px, var(--ocre-cl); }
 .novas-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
 .novas-lista li { display: flex; align-items: center; gap: 16px; }
 .novas-lista .carimbo { flex: none; width: 104px; height: 104px; display: grid; place-items: center; animation: carimba .55s cubic-bezier(.2, 1.4, .4, 1) both; }
@@ -592,11 +624,14 @@ dialog { color: var(--tinta); }
 .cert-campo { display: grid; gap: 6px; max-width: 520px; }
 .cert-campo label { font-weight: 700; }
 .cert-campo input { min-height: 46px; padding: 0 12px; border: 2px solid var(--lapis); border-radius: 10px; background: var(--creme); font: 400 1rem var(--sans); color: var(--tinta); }
-.cert-campo small { color: var(--suave); }
+.cert-campo small { color: var(--suave); font-size: .9rem; }
+.cert-nome-bloco { margin: 14px 0 0; }
+.cert-nome-bloco .cert-campo { margin: 0; max-width: 560px; }
+.pagina-cert .cert-emitir { margin: 0 0 22px; }
 .cert-codigo { font-family: var(--mono); font-weight: 700; }
 .cert-qr { width: 120px; height: 120px; }
 @media print {
-  .topo, .rodape, .voltar, .acoes, .cert-emitir, .cert-selos { display: none !important; }
+  .topo, .rodape, .voltar, .acoes, .cert-emitir, .cert-nome-bloco, .cert-selos { display: none !important; }
   body { background: #fff; }
   .certificado { box-shadow: none; }
 }
@@ -695,6 +730,7 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
   .vitoria, .vitoria.meio { grid-template-columns: 1fr; }
   .vitoria-fig img { width: 70px; }
   .fim-prox { display: block; }
+  .lado-base.fala-na-folha .balao { display: none; }
   .passo-dia { grid-template-columns: 34px minmax(0, 1fr); }
   .passo-dia .fp-mundo, .passo-dia .fp-estado { grid-column: 2; justify-self: start; }
   .feira-grande .feira-fig { width: 160px; }

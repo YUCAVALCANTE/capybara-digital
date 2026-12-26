@@ -217,7 +217,7 @@ export function abrirConta() {
       : L('Progresso sincronizado com a conta.', 'Progress synced with your account.'));
     const aviso = h('p', { class: 'small aviso-apagar', hidden: true }, L('Isto apaga a conta Code Fauna inteira, com o progresso de todos os jogos e os certificados. Não dá para desfazer.', 'This deletes the whole Code Fauna account, with progress in every game and the certificates. It cannot be undone.'));
     const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: async () => {
-      if (!confirmar) { confirmar = true; apagar.textContent = L('Tem certeza? Clique de novo para apagar', 'Are you sure? Click again to delete'); aviso.hidden = false; return; }
+      if (!confirmar) { confirmar = true; apagar.textContent = matchMedia('(pointer: coarse)').matches ? L('Tem certeza? Toque de novo para apagar', 'Are you sure? Tap again to delete') : L('Tem certeza? Clique de novo para apagar', 'Are you sure? Click again to delete'); aviso.hidden = false; return; }
       apagar.disabled = true;
       if (await apagarConta()) { anunciar(L('Conta apagada.', 'Account deleted.')); fechar(); aoMudar(); }
       else { apagar.disabled = false; estado.textContent = L('Não deu para apagar agora. Tente de novo.', 'Could not delete right now. Try again.'); }

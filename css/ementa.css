@@ -220,3 +220,9 @@ h1 span { color: var(--terra-esc); }
 .p-papel { font: 700 .95rem/1.35 var(--fonte) !important; letter-spacing: 0 !important; text-transform: none !important; white-space: pre-line; }
 .rodape .marca img { margin-right: 8px; }
 #jornada { padding-bottom: 150px; }
+/* nada abaixo de 16 px na ementa: rodapé de licença, pesos da rubrica, números dos lugares e rótulos da linha da missão */
+.licenca { font-size: .9rem; }
+.r-peso { font-size: .9rem; }
+.demo-linha h4 { font-size: .9rem; }
+.com-lugares .no-n { font-size: .9rem; }
+@media (max-width: 760px) { .mapa-celular .no-n { font-size: .9rem; width: 1.8em; height: 1.8em; } }

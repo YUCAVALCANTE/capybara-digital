@@ -1,6 +1,6 @@
 // Capybara.digital: o laboratório. Desenha cada aparelho simulado a partir do estado (lab-modelos.js), dispara as ações
 // e mostra as metas da missão se cumprindo ao vivo. Tudo funciona com mouse, toque e só teclado.
-import { tx, L } from './i18n.js';
+import { tx, L, praToque } from './i18n.js';
 import { h, rico, anunciar } from './ui.js';
 import * as M from './lab-modelos.js';
 
@@ -8,6 +8,8 @@ let serie = 0;
 const nid = p => `${p}-${++serie}`;
 const ico = (nome, extra = '') => h('span', { class: `lab-ico ico-${nome} ${extra}`, 'aria-hidden': 'true' });
 const btn = (rot, fn, attrs = {}) => h('button', { type: 'button', class: `lab-btn ${attrs.class || ''}`, onclick: fn, ...Object.fromEntries(Object.entries(attrs).filter(([k]) => k !== 'class')) }, rot);
+// no celular e no tablet as dicas falam em tocar; com mouse, em clicar (e só aí citam Enter e setas)
+const toque = () => matchMedia('(pointer: coarse)').matches; // (o mesmo critério de praToque, em i18n.js)
 const campo = (rot, input, ajuda) => { const id = input.id || nid('c'); input.id = id; return h('div', { class: 'lab-campo' }, h('label', { for: id }, rot), input, ajuda ? h('p', { class: 'lab-ajuda' }, ajuda) : null); };
 const numBR = v => (typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(2)).replace('.', L(',', '.')) : v);
 
@@ -57,34 +59,35 @@ export function laboratorio(ex) {
   const contagem = h('span', { class: 'lab-metas-n' });
   const metas = h('details', { class: 'lab-metas', open: !matchMedia('(max-width: 760px)').matches },
     h('summary', { class: 'lab-metas-tit' }, L('O que fazer', 'What to do'), contagem), lista);
-  const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); avisou = false; mexeu = false; for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
+  const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); avisou = false; for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
   const raiz = h('div', { class: 'lab' }, metas, tela, recado);
   let avisou = false;
 
-  // metas "não" (cuidados) não começam marcadas: ficam neutras, com o escudo, até haver ação;
-  // quebrou, ficam em terracota; com o resto todo feito e nada quebrado, viram "cumprido"
-  let mexeu = false;
+  // metas "não" (cuidados) nunca começam verdes: ficam neutras, com o escudo; quebrou, ficam em terracota;
+  // só viram "cumprido" quando o laboratório se confere (verificação final) com todas as metas boas feitas
+  // meta que já vem cumprida no cenário inicial ("manter as fotos", "não pôr o CPF") também é um cuidado: não nasce verde
+  const jaVemCumprida = M.situacao(ex.aparelho, M.criar(ex.aparelho, ex.cenario), ex.metas);
+  const cuidado = ex.metas.map((m, i) => !!m.nao || !!jaVemCumprida[i]);
   function pintarMetas(fim = false) {
     const sit = M.situacao(ex.aparelho, e, ex.metas);
-    const positivasOk = ex.metas.every((m, i) => m.nao || sit[i]);
-    const estado = (m, i) => !m.nao ? (sit[i] ? 'feita' : '') : !sit[i] ? 'cuidado quebrada' : (fim || (mexeu && positivasOk)) ? 'cuidado cumprida' : 'cuidado';
+    const positivasOk = ex.metas.every((m, i) => cuidado[i] || sit[i]);
+    const estado = (m, i) => !cuidado[i] ? (sit[i] ? 'feita' : '') : !sit[i] ? 'cuidado quebrada' : (fim && positivasOk) ? 'cuidado cumprida' : 'cuidado';
     lista.replaceChildren(...ex.metas.map((m, i) => { const c = estado(m, i); return h('li', { class: c },
-      h('span', { class: 'lab-check', 'aria-hidden': 'true' }), rico(m.t, 'span'),
-      h('span', { class: 'visualmente-oculto' }, c === 'feita' ? L(' (feito)', ' (done)') : c === 'cuidado cumprida' ? L(' (cuidado cumprido)', ' (care kept)') : c === 'cuidado quebrada' ? L(' (cuidado quebrado)', ' (care broken)') : m.nao ? L(' (cuidado)', ' (careful)') : L(' (a fazer)', ' (to do)'))); }));
-    const feitas = ex.metas.filter((m, i) => sit[i] && !m.nao).length, total = ex.metas.filter(m => !m.nao).length;
+      h('span', { class: 'lab-check', 'aria-hidden': 'true' }), rico(praToque(m.t), 'span'),
+      h('span', { class: 'visualmente-oculto' }, c === 'feita' ? L(' (feito)', ' (done)') : c === 'cuidado cumprida' ? L(' (cuidado cumprido)', ' (care kept)') : c === 'cuidado quebrada' ? L(' (cuidado quebrado)', ' (care broken)') : cuidado[i] ? L(' (cuidado)', ' (careful)') : L(' (a fazer)', ' (to do)'))); }));
+    const feitas = ex.metas.filter((m, i) => sit[i] && !cuidado[i]).length, total = cuidado.filter(c => !c).length;
     contagem.textContent = L(` · ${feitas} de ${total}`, ` · ${feitas} of ${total}`);
     return sit;
   }
   function disparar(acao, op = {}) {
     if (travado) return;
-    mexeu = true;
     const antes = ex.metas.map(m => M.cumpre(ex.aparelho, e, m));
     M.aplicar(ex.aparelho, e, acao);
     if (op.render !== false) desenhar(op.foco);
     else pintarMetas();
     const depois = pintarMetas();
     if (e.msg) recado.textContent = msgTx(e.msg);
-    const quebrou = ex.metas.findIndex((m, i) => m.nao && antes[i] && !depois[i]);
+    const quebrou = ex.metas.findIndex((m, i) => cuidado[i] && antes[i] && !depois[i]);
     if (quebrou >= 0) {
       recado.textContent = `${L('Opa: ', 'Oops: ')}${tx(ex.metas[quebrou].alerta || ex.metas[quebrou].t)} ${L('Use Recomeçar para tentar de novo.', 'Use Start over to try again.')}`;
       raiz.dispatchEvent(new CustomEvent('lab-alerta', { bubbles: true, detail: { meta: quebrou } }));
@@ -92,7 +95,7 @@ export function laboratorio(ex) {
       avisou = true;
       raiz.dispatchEvent(new CustomEvent('lab-pronto', { bubbles: true }));
     } else {
-      const nova = depois.findIndex((v, i) => v && !antes[i] && !ex.metas[i].nao);
+      const nova = depois.findIndex((v, i) => v && !antes[i] && !cuidado[i]);
       if (nova >= 0) anunciar(`${L('Meta cumprida: ', 'Goal met: ')}${tx(ex.metas[nova].t).replace(/\*\*|`/g, '')}`);
     }
   }
@@ -112,7 +115,7 @@ export function laboratorio(ex) {
     conferir() {
       const sit = pintarMetas(true);
       if (sit.every(Boolean)) return { ok: true, detalhe: 'lab ok' };
-      const q = ex.metas.findIndex((m, i) => m.nao && !sit[i]);
+      const q = ex.metas.findIndex((m, i) => cuidado[i] && !sit[i]);
       if (q >= 0) return { ok: false, msg: `${tx(ex.metas[q].alerta || ex.metas[q].t)} ${L('Recomece e tente sem isso.', 'Start over and try without that.')}`, detalhe: `lab nao ${q}` };
       const falta = ex.metas.filter((m, i) => !sit[i]);
       return { ok: false, quase: falta.length === 1, msg: L(`Falta: ${tx(falta[0].t).replace(/\*\*|`/g, '')}`, `Still to do: ${tx(falta[0].t).replace(/\*\*|`/g, '')}`), detalhe: `lab falta ${falta.length}` };
@@ -125,6 +128,12 @@ export function laboratorio(ex) {
 // moldura de computador (janela com barra de título) ou de celular
 const janela = (titulo, ...corpo) => h('div', { class: 'lab-tela-pc' }, h('div', { class: 'lab-janela' },
   h('div', { class: 'lab-barra-tit' }, h('span', { class: 'lab-tit-tx' }, titulo), h('span', { class: 'lab-controles', 'aria-hidden': 'true' }, h('i', { class: 'c-min' }), h('i', { class: 'c-max' }), h('i', { class: 'c-fechar' }))), ...corpo));
+// serviço web (e-mail, nuvem, conta, assistente): a mesma janela de navegador do laboratório do navegador, com a aba e o endereço
+const janelaWeb = (aba, host, caminho, ...corpo) => janela(L('Navegador', 'Browser'),
+  h('div', { class: 'nav-abas', 'aria-hidden': 'true' }, h('span', { class: 'nav-aba atual' }, h('i', { class: 'aba-fav' }), h('span', { class: 'aba-tx' }, aba), h('b', {}, '×')), h('span', { class: 'nav-aba-mais' }, '+')),
+  h('div', { class: 'nav-barra web-barra', 'aria-hidden': 'true' }, h('span', { class: 'web-seta' }, '←'), h('span', { class: 'nav-recarregar' }, '⟳'),
+    h('span', { class: 'lab-url' }, h('span', { class: 'lab-cadeado' }), h('span', { class: 'url-tx' }, `https://${host}`, h('span', { class: 'url-caminho' }, caminho))), h('span', { class: 'nav-perfil' }, h('i'))),
+  ...corpo);
 const fone = (...corpo) => h('div', { class: 'lab-fone' }, h('div', { class: 'lab-fone-topo', 'aria-hidden': 'true' }, h('span', {}, '9:41'), h('span', { class: 'lab-fone-camera' }), h('span', {}, '▮▮▮ 78%')), h('div', { class: 'lab-fone-tela', tabindex: '0', role: 'region', 'aria-label': L('Tela do celular', 'Phone screen') }, ...corpo));
 
 // =================================================================== arquivos
@@ -254,7 +263,7 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
     painel, lixeira || h('ul', { class: 'arq-lista', 'data-k': 'lista', tabindex: '-1', 'aria-label': L('Conteúdo da pasta', 'Folder contents'),
       ondragover: ev => ev.preventDefault() }, itens.length ? itens.map(linha) : h('li', { class: 'arq-vazio' }, e.busca ? L('Nada com esse nome.', 'Nothing with that name.') : L('Pasta vazia.', 'Empty folder.'))),
     visor)),
-    e.area ? h('p', { class: 'lab-ajuda arq-area' }, L(`Na área de transferência: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'recortado' : 'copiado'}). Ctrl+V cola na pasta aberta.`, `On the clipboard: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'cut' : 'copied'}). Ctrl+V pastes into the open folder.`)) : null,
+    e.area ? h('p', { class: 'lab-ajuda arq-area' }, L(`Na área de transferência: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'recortado' : 'copiado'}). ${toque() ? '“Colar aqui” põe na pasta aberta.' : 'Ctrl+V (ou “Colar aqui”) cola na pasta aberta.'}`, `On the clipboard: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'cut' : 'copied'}). ${toque() ? '“Paste here” puts it in the open folder.' : 'Ctrl+V (or “Paste here”) pastes into the open folder.'}`)) : null,
     e.area && permite.has('colar') ? btn(L('Colar aqui', 'Paste here'), () => disparar({ a: 'colar', via: 'botao' }), { 'data-k': 'b-colar' }) : null,
     h('div', { class: 'lab-tarefas', 'aria-hidden': 'true' }, h('span', { class: 'tf-iniciar' }, h('i'), h('i'), h('i'), h('i')), h('span', { class: 'tf-busca' }, L('Pesquisar', 'Search')), h('span', { class: 'tf-app atual' }, ico('pasta')), h('span', { class: 'tf-hora' }, '9:41')));
 }
@@ -283,7 +292,7 @@ function APARELHO_NAV(e, disparar, ex, ui) {
         h('p', { class: 'busca-url' }, M.dominio(r.url) + (new URL(`https://${r.url.replace(/^https?:\/\//, '')}`).pathname.replace(/\/$/, '').replace(/\//g, ' › '))),
         h('button', { type: 'button', class: 'lab-link busca-tit', 'data-k': `r-${r.url}`, onclick: () => disparar({ a: 'clicar', url: r.url, via: r.patrocinado ? 'anuncio' : 'resultado' }, { foco: 'endereco' }) }, tx(r.titulo)),
         h('p', { class: 'busca-desc' }, tx(r.desc))))
-        : h('li', { class: 'busca-nada' }, L('Nenhum resultado. Tente outras palavras.', 'No results. Try other words.'))) : h('p', { class: 'lab-ajuda' }, L('Digite o que procura e aperte Pesquisar.', 'Type what you\'re looking for and press Search.')));
+        : h('li', { class: 'busca-nada' }, L('Nenhum resultado. Tente outras palavras.', 'No results. Try other words.'))) : h('p', { class: 'lab-ajuda' }, (toque() ? L('Digite o que procura e toque em Pesquisar.', 'Type what you\'re looking for and tap Search.') : L('Digite o que procura e clique em Pesquisar (ou aperte Enter).', 'Type what you\'re looking for and click Search (or press Enter).'))));
   } else if (!pag) {
     corpo = h('div', { class: 'nav-pagina erro' }, h('p', { class: 'nav-erro' }, L('Não foi possível encontrar este site.', 'This site can\'t be reached.')), h('p', { class: 'lab-ajuda' }, L('Confira se o endereço foi digitado certinho.', 'Check the address was typed correctly.')));
   } else {
@@ -376,7 +385,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         btn(L('Responder a todos', 'Reply all'), () => disparar({ a: 'responderTodos', id: aberta.id }, { foco: 'corpo' }), { 'data-k': 'respT' }),
         btn(L('Encaminhar', 'Forward'), () => disparar({ a: 'encaminhar', id: aberta.id }, { foco: 'para' }), { 'data-k': 'enc' }),
         pasta === 'spam' ? btn(L('Não é spam', 'Not spam'), () => disparar({ a: 'naoSpam', id: aberta.id }), { 'data-k': 'nspam' }) : btn(L('Marcar como spam', 'Mark as spam'), () => disparar({ a: 'spam', id: aberta.id }), { 'data-k': 'spam' }),
-        btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : (msgs.length ? h('div', { class: 'mail-vazio' }, h('span', { class: 'ico ico-balao', 'aria-hidden': 'true' }), h('p', {}, (matchMedia('(pointer: coarse)').matches ? L('Toque numa mensagem da lista para ler aqui.', 'Tap a message in the list to read it here.') : L('Clique numa mensagem da lista para ler aqui.', 'Click a message in the list to read it here.')))) : null);
+        btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : (msgs.length ? h('div', { class: 'mail-vazio' }, h('span', { class: 'ico ico-balao', 'aria-hidden': 'true' }), h('p', {}, (toque() ? L('Toque numa mensagem da lista para ler aqui.', 'Tap a message in the list to read it here.') : L('Clique numa mensagem da lista para ler aqui.', 'Click a message in the list to read it here.')))) : null);
     centro = h('div', { class: 'mail-centro' },
       h('ul', { class: 'mail-lista', 'aria-label': L('Mensagens', 'Messages') }, msgs.length ? msgs.map(m => h('li', {}, h('button', { type: 'button', class: `mail-item${m.lida ? '' : ' nova'}${e.aberta === m.id ? ' sel' : ''}`, 'data-k': `m-${m.id}`, 'aria-pressed': String(e.aberta === m.id), onclick: () => disparar({ a: 'abrir', id: m.id }, { foco: 'rem' }) },
         h('span', { class: 'mail-avatar', 'aria-hidden': 'true' }, (tx(m.de.nome).trim()[0] || '?').toUpperCase()), h('b', {}, tx(m.de.nome)), h('span', { class: 'mail-ass' }, tx(m.assunto)),
@@ -385,7 +394,8 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
       leitura);
   }
   const dominioMail = (String(e.eu).split('@')[1] || 'correio.igara.net');
-  return janela([L('E-mail', 'Email'), h('span', { class: 'tit-extra' }, ` · ${e.eu}`)], h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', { class: 'url-tx' }, `https://${dominioMail}`, h('span', { class: 'url-caminho' }, L('/entrada', '/inbox')))), h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
+  const nomePasta = (PASTAS.find(([k]) => k === pasta) || PASTAS[0])[1];
+  return janelaWeb(`${nomePasta} · ${e.eu}`, dominioMail, `/${M.norm(nomePasta).replace(/[^a-z]+/g, '-')}`, h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
 }
 
 // =================================================================== documento
@@ -414,8 +424,13 @@ function APARELHO_DOC(e, disparar, ex, ui) {
   const nome = h('input', { type: 'text', 'data-k': 'nomeExp', value: ui.nome ?? e.nome.replace(/\.\w+$/, ''), oninput: ev => { ui.nome = ev.target.value; } });
   const fmt = h('select', { 'data-k': 'fmt', onchange: ev => { ui.fmt = ev.target.value; } }, [['pdf', L('PDF (para enviar e imprimir; ninguém mexe sem querer)', 'PDF (to send and print; nobody edits it by accident)')], ['docx', L('DOCX (editável, do Word)', 'DOCX (editable, Word)')], ['odt', L('ODT (editável, do LibreOffice)', 'ODT (editable, LibreOffice)')]].map(([v, r]) => h('option', { value: v, selected: (ui.fmt || 'docx') === v }, r)));
   return janela(`${L('Documento', 'Document')} · ${e.nome}`,
-    h('div', { class: 'doc-barra', role: 'toolbar', 'aria-label': L('Estilo do parágrafo escolhido', 'Style of the chosen paragraph') }, h('p', { class: 'doc-dica' }, bloco ? L('Toque num parágrafo da página e escolha o estilo aqui.', 'Tap a paragraph on the page and pick its style here.') : L('Toque num parágrafo da página primeiro.', 'Tap a paragraph on the page first.')),
-      h('div', { class: 'doc-ferrs', tabindex: '0', role: 'group', 'aria-label': L('Estilos e imagem', 'Styles and image') }, ...estilos, h('span', { class: 'doc-sep', 'aria-hidden': 'true' }), botImagem)),
+    h('div', { class: 'doc-barra', role: 'toolbar', 'aria-label': L('Estilo do parágrafo escolhido', 'Style of the chosen paragraph') }, h('p', { class: 'doc-dica' }, bloco ? (toque() ? L('Toque num parágrafo da página e escolha o estilo aqui.', 'Tap a paragraph on the page and pick its style here.') : L('Clique num parágrafo da página e escolha o estilo aqui.', 'Click a paragraph on the page and pick its style here.')) : (toque() ? L('Toque num parágrafo da página primeiro.', 'Tap a paragraph on the page first.') : L('Clique num parágrafo da página primeiro.', 'Click a paragraph on the page first.'))),
+      // no celular a faixa rola de lado: o degradê e a seta à direita mostram que tem mais; somem quando chega ao fim
+      h('div', { class: 'doc-ferrs-caixa' }, h('div', { class: 'doc-ferrs', tabindex: '0', role: 'group', 'aria-label': L('Estilos e imagem', 'Styles and image'),
+        onscroll: ev => { const d = ev.currentTarget; d.parentNode.classList.toggle('no-fim', d.scrollLeft + d.clientWidth >= d.scrollWidth - 4); } }, ...estilos, h('span', { class: 'doc-sep', 'aria-hidden': 'true' }), botImagem),
+        h('span', { class: 'doc-ferrs-seta', 'aria-hidden': 'true' }, '›'))),
+    // a régua do editor de texto, com as margens da folha
+    h('div', { class: 'doc-regua', 'aria-hidden': 'true' }, h('span', { class: 'regua-faixa' }, h('i', { class: 'regua-marg e' }), h('i', { class: 'regua-marg d' }))),
     pagina,
     erros.length || ex.corretor ? h('section', { class: 'doc-corretor', 'aria-label': L('Corretor', 'Spellcheck') }, h('p', { class: 'arq-painel-tit' }, L(`Corretor · ${erros.length} sugest${erros.length === 1 ? 'ão' : 'ões'}`, `Spellcheck · ${erros.length} suggestion${erros.length === 1 ? '' : 's'}`)),
       h('ul', {}, erros.map(x => h('li', {}, h('s', {}, x.er.errado), ' → ', h('b', {}, x.er.certo), ' ', btn(L('Aceitar', 'Accept'), () => disparar({ a: 'aceitar', id: x.b.id, i: x.i }), { 'data-k': `ac-${x.b.id}-${x.i}` }))))) : null,
@@ -431,11 +446,13 @@ function APARELHO_PLAN(e, disparar, ex, ui) {
   const P = M.helpers.PLAN;
   const sel = e.sel || 'A1';
   const barra = h('input', { type: 'text', class: 'plan-formula', 'data-k': 'fx', value: String(P.bruto(e, sel)), autocomplete: 'off', spellcheck: 'false', 'aria-label': L(`Conteúdo da célula ${sel}`, `Contents of cell ${sel}`),
-    onkeydown: ev => { if (ev.key === 'Enter') { ev.preventDefault(); const p = M.parteRef(sel); disparar({ a: 'editar', ref: sel, v: ev.target.value }); if (p && p.l + 1 < e.linhas) disparar({ a: 'selecionar', ref: M.ref(p.c, p.l + 1) }, { foco: `c-${M.ref(p.c, p.l + 1)}` }); } } });
+    onkeydown: ev => { if (ev.key === 'Enter') { ev.preventDefault(); confirmar(); } } });
+  function confirmar() { const p = M.parteRef(sel); disparar({ a: 'editar', ref: sel, v: barra.value }); if (p && p.l + 1 < e.linhas) disparar({ a: 'selecionar', ref: M.ref(p.c, p.l + 1) }, { foco: `c-${M.ref(p.c, p.l + 1)}` }); }
+  const okFx = h('button', { type: 'button', class: 'plan-ok', 'data-k': 'fx-ok', 'aria-label': L(`Confirmar o conteúdo de ${sel}`, `Confirm the contents of ${sel}`), onclick: confirmar }, '✓');
   const mover = (r, dc, dl) => { const p = M.parteRef(r); const c = Math.max(0, Math.min(e.cols - 1, p.c + dc)), l = Math.max(0, Math.min(e.linhas - 1, p.l + dl)); const n = M.ref(c, l); disparar({ a: 'selecionar', ref: n }, { foco: `c-${n}` }); };
   const grade = h('table', { class: 'plan-grade', role: 'grid', 'aria-label': L('Planilha', 'Spreadsheet') },
-    h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'plan-canto' }, h('span', { class: 'visualmente-oculto' }, L('Linha', 'Row'))), Array.from({ length: e.cols }, (_, c) => h('th', { scope: 'col' }, 'ABCDEFGHIJ'[c])))),
-    h('tbody', {}, Array.from({ length: e.linhas }, (_, l) => h('tr', {}, h('th', { scope: 'row' }, String(l + 1)), Array.from({ length: e.cols }, (_, c) => {
+    h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'plan-canto' }, h('span', { class: 'visualmente-oculto' }, L('Linha', 'Row'))), Array.from({ length: e.cols }, (_, c) => h('th', { scope: 'col', class: M.parteRef(sel)?.c === c ? 'ativo' : null }, 'ABCDEFGHIJ'[c])))),
+    h('tbody', {}, Array.from({ length: e.linhas }, (_, l) => h('tr', {}, h('th', { scope: 'row', class: M.parteRef(sel)?.l === l ? 'ativo' : null }, String(l + 1)), Array.from({ length: e.cols }, (_, c) => {
       const r = M.ref(c, l); const v = P.valor(e, r); const b = String(P.bruto(e, r));
       const erro = v && typeof v === 'object' && v.erro; const txtNum = b.startsWith("'") && M.numeroBRparse(b.slice(1)) != null;
       const mostra = erro ? v.erro : typeof v === 'number' ? numBR(v) : v;
@@ -461,8 +478,9 @@ function APARELHO_PLAN(e, disparar, ex, ui) {
       e.grafico ? h('div', { class: `plan-grafico g-${e.grafico}`, 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')) : null));
   }
   return janela(L('Planilha', 'Spreadsheet'),
-    h('div', { class: 'plan-topo' }, h('span', { class: 'plan-ref', 'aria-hidden': 'true' }, sel), h('span', { class: 'plan-fx', 'aria-hidden': 'true' }, 'fx'), barra),
-    h('p', { class: 'lab-ajuda' }, L('Clique numa célula, escreva na barra de cima e aperte Enter. Fórmula começa com = (ex.: =SOMA(B2:B5)). Setas andam pela grade.', 'Click a cell, type in the bar above and press Enter. A formula starts with = (e.g. =SOMA(B2:B5)). Arrow keys move around the grid.')),
+    h('div', { class: 'plan-topo' }, h('span', { class: 'plan-ref', 'aria-hidden': 'true' }, sel), h('span', { class: 'plan-fx', 'aria-hidden': 'true' }, 'fx'), barra, okFx),
+    h('p', { class: 'lab-ajuda' }, toque() ? L('Toque numa célula, escreva na barra de cima e toque em ✓. Fórmula começa com = (ex.: =SOMA(B2:B5)).', 'Tap a cell, type in the bar above and tap ✓. A formula starts with = (e.g. =SOMA(B2:B5)).')
+      : L('Clique numa célula, escreva na barra de cima e aperte Enter (ou ✓). Fórmula começa com = (ex.: =SOMA(B2:B5)). Setas andam pela grade.', 'Click a cell, type in the bar above and press Enter (or ✓). A formula starts with = (e.g. =SOMA(B2:B5)). Arrow keys move around the grid.')),
     h('div', { class: 'plan-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Células da planilha', 'Spreadsheet cells') }, grade), ferr);
 }
 
@@ -473,8 +491,12 @@ function APARELHO_NUV(e, disparar, ex, ui) {
   const lista = h('ul', { class: 'nuv-lista', 'aria-label': L('Seus arquivos na nuvem', 'Your files in the cloud') }, e.arquivos.map(x => h('li', { class: `nuv-item${f === x ? ' aberto' : ''}` },
     (() => { const tp = x.filhos || !/\.\w{2,5}$/.test(tx(x.nome)) ? 'pasta' : M.tipoArq(x); return h('span', { class: `nuv-mini mini-${tp}`, 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), ico(tp)); })(), h('span', { class: 'nuv-nome' }, tx(x.nome)),
     h('span', { class: `nuv-acesso ${x.link?.acesso === 'qualquer' ? 'aberto' : ''}` }, x.link?.acesso === 'qualquer' ? L('Qualquer pessoa com o link', 'Anyone with the link') : x.pessoas.length ? L(`Compartilhado com ${x.pessoas.length}`, `Shared with ${x.pessoas.length}`) : L('Só você', 'Only you')),
-    btn(L('Compartilhar', 'Share'), () => disparar({ a: 'abrir', id: x.id }, { foco: 'convite' }), { 'data-k': `sh-${x.id}`, 'aria-label': `${L('Compartilhar', 'Share')} ${tx(x.nome)}` }),
-    ex.permite?.includes('apagar') ? btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: x.id }), { 'aria-label': `${L('Apagar', 'Delete')} ${tx(x.nome)}` }) : null)));
+    // as ações de cada arquivo moram no menu "⋮" da linha, como nos serviços de nuvem de verdade
+    btn(h('span', { 'aria-hidden': 'true' }, '⋮'), () => { ui.nuvMenu = ui.nuvMenu === x.id ? null : x.id; ui.redesenhar(ui.nuvMenu ? `sh-${x.id}` : `mn-${x.id}`); },
+      { class: 'nuv-mais', 'data-k': `mn-${x.id}`, 'aria-label': `${L('Mais ações para', 'More actions for')} ${tx(x.nome)}`, 'aria-expanded': String(ui.nuvMenu === x.id) }),
+    ui.nuvMenu === x.id ? h('div', { class: 'nuv-menu' },
+      btn(h('span', {}, ico('pessoa'), L('Compartilhar', 'Share')), () => { ui.nuvMenu = null; disparar({ a: 'abrir', id: x.id }, { foco: 'convite' }); }, { 'data-k': `sh-${x.id}`, 'aria-label': `${L('Compartilhar', 'Share')} ${tx(x.nome)}` }),
+      ex.permite?.includes('apagar') ? btn(h('span', {}, ico('lixeira'), L('Apagar', 'Delete')), () => { ui.nuvMenu = null; disparar({ a: 'apagar', id: x.id }); }, { 'data-k': `ap-${x.id}`, 'aria-label': `${L('Apagar', 'Delete')} ${tx(x.nome)}` }) : null) : null)));
   let dialogo = null;
   if (f) {
     const em = h('input', { type: 'email', 'data-k': 'convite', autocomplete: 'off', placeholder: 'nome@exemplo.com' });
@@ -495,7 +517,7 @@ function APARELHO_NUV(e, disparar, ex, ui) {
       btn(L('Concluído', 'Done'), () => disparar({ a: 'fechar' }), { 'data-k': 'fechar-sh' }));
   }
   const bk = nid('bk');
-  return janela(L('Nuvem · Meus arquivos', 'Cloud · My files'),
+  return janelaWeb(L('Nuvem · Meus arquivos', 'Cloud · My files'), 'nuvem.igara.net', L('/meus-arquivos', '/my-files'),
     ex.permite?.includes('backup') ? h('div', { class: 'nuv-backup' }, h('button', { type: 'button', class: `interruptor${e.backup ? ' ligado' : ''}`, role: 'switch', 'aria-checked': String(!!e.backup), 'aria-labelledby': bk, 'data-k': 'backup', onclick: () => disparar({ a: 'backup', v: !e.backup }, { foco: 'backup' }) },
         h('span', { class: 'int-trilho', 'aria-hidden': 'true' }, h('span', { class: 'int-bola' })), h('span', { class: 'int-tx', 'aria-hidden': 'true' }, e.backup ? L('Ligada', 'On') : L('Desligada', 'Off'))), h('span', { id: bk, class: 'nuv-backup-tx' }, L('Cópia de segurança automática das fotos e conversas do celular', 'Automatic backup of the phone\'s photos and chats'))) : null,
     e.aparelhos.length ? h('p', { class: 'lab-ajuda' }, L('Sincronizando com: ', 'Syncing with: '), e.aparelhos.map(tx).join(', ')) : null,
@@ -520,8 +542,7 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
   const metodo = (m, rot, desc) => btn(h('span', {}, h('b', {}, rot), h('small', {}, desc)), () => disparar({ a: 'duasEtapas', metodo: m }, { foco: 'codigo' }), { class: `conta-metodo${e.duasEtapas === m ? ' atual' : ''}`, 'data-k': `m-${m}`, 'aria-pressed': String(e.duasEtapas === m || e.pendente === m) });
   const cod = h('input', { type: 'text', inputmode: 'numeric', 'data-k': 'codigo', autocomplete: 'one-time-code' });
   const dominio = M.norm(tx(e.servico).replace(/\(.*?\)/g, '')).replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '') || 'conta';
-  return janela([L('Segurança da conta', 'Account security'), h('span', { class: 'tit-extra' }, ` · ${tx(e.servico)}`)],
-    h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', { class: 'url-tx' }, `https://${dominio}.net`, h('span', { class: 'url-caminho' }, L('/conta/seguranca', '/account/security')))),
+  return janelaWeb(`${L('Segurança da conta', 'Account security')} · ${tx(e.servico)}`, `${dominio}.net`, L('/conta/seguranca', '/account/security'),
     h('p', { class: 'conta-trilha' }, L('Conta', 'Account'), h('span', { 'aria-hidden': 'true' }, ' › '), h('b', {}, L('Segurança', 'Security'))),
     h('div', { class: 'conta-app' },
     e.alertas.length ? sec(L('Alertas', 'Alerts'), e.alertas.map(a => h('div', { class: `nav-aviso ${a.resposta ? '' : 'perigo'}` }, rico(a.t, 'p'),
@@ -643,14 +664,14 @@ function APARELHO_IA(e, disparar, ex, ui) {
         h('div', { class: 'mail-acoes' }, btn(L('A resposta acertou', 'The answer was right'), () => disparar({ a: 'julgar', af: p.af, v: 'certa' }), { 'aria-pressed': String(e.julgadas[p.af] === 'certa'), 'data-k': `jc-${p.af}` }), btn(L('A resposta errou', 'The answer was wrong'), () => disparar({ a: 'julgar', af: p.af, v: 'errada' }), { 'aria-pressed': String(e.julgadas[p.af] === 'errada'), 'data-k': `je-${p.af}` })))
         : btn(L('Conferir na fonte', 'Check the source'), () => disparar({ a: 'fonte', af: p.af }, { foco: `jc-${p.af}` }), { class: 'mini', 'data-k': `ft-${p.af}` }))
       : rico(p.t, 'p')))) : null;
-  return janela(L('Assistente de IA (simulado)', 'AI assistant (simulated)'), h('div', { class: 'ia' },
+  return janelaWeb(L('Assistente de IA (simulado)', 'AI assistant (simulated)'), 'assistente.exemplo', L('/conversa', '/chat'), h('div', { class: 'ia' },
     h('div', { class: 'ia-conversa', role: 'log', 'aria-label': L('Conversa', 'Conversation') },
       h('div', { class: 'ia-msg ia-dele' }, h('p', { class: 'ia-quem' }, L('Assistente', 'Assistant')), h('p', {}, L('Olá! Em que posso ajudar? Quanto mais claro o pedido, melhor a resposta.', 'Hi! How can I help? The clearer the request, the better the answer.'))),
       ui.ultimo && resp ? h('div', { class: 'ia-msg ia-meu' }, h('p', { class: 'ia-quem' }, L('Você', 'You')), h('p', {}, ui.ultimo)) : null,
       balaoResp,
       e.rodadas > 1 ? h('p', { class: 'ia-nota' }, L(`Pedidos feitos: ${e.rodadas}. Refazer o pedido é normal: é assim que se usa.`, `Requests made: ${e.rodadas}. Redoing the request is normal: that's how it's used.`)) : null),
     h('div', { class: 'ia-compor' },
-      h('p', { class: 'ia-dica', id: 'ia-fichas-rot' }, L('Monte o pedido: toque nas fichas que entram na mensagem', 'Build the request: tap the cards that go in the message')),
+      h('p', { class: 'ia-dica', id: 'ia-fichas-rot' }, (toque() ? L('Monte o pedido: toque nas fichas que entram na mensagem', 'Build the request: tap the cards that go in the message') : L('Monte o pedido: clique nas fichas que entram na mensagem', 'Build the request: click the cards that go in the message'))),
       h('div', { class: 'ia-fichas', role: 'group', 'aria-labelledby': 'ia-fichas-rot' }, e.pecas.map(p => h('button', { type: 'button', class: `ia-ficha${p.dado ? ' dado' : ''}${e.ligadas[p.id] ? ' dentro' : ''}`, 'aria-pressed': String(!!e.ligadas[p.id]), 'data-k': `pc-${p.id}`,
         onclick: () => disparar({ a: 'peca', id: p.id, v: !e.ligadas[p.id] }, { foco: `pc-${p.id}` }) }, h('small', {}, tx(p.tipo)), h('span', {}, tx(p.t))))),
       h('div', { class: 'ia-campo' },

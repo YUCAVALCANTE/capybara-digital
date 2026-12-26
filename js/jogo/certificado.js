@@ -93,19 +93,19 @@ export function telaCertificado(C, raiz) {
     } finally { emitir.disabled = false; }
   } }, st.certificado?.codigo ? L('Emitir de novo (o código continua o mesmo)', 'Issue again (same code)') : L('Emitir com código', 'Issue with code'));
 
+  // o nome vem primeiro e sozinho: o que se digita aparece no papel na hora; a conta é um convite à parte, depois do certificado
+  const blocoNome = h('section', { class: 'cartao cert-nome-bloco' },
+    h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Seu nome aparece assim', 'Your name appears like this')), campo,
+      h('small', {}, L('O certificado logo abaixo muda enquanto você digita.', 'The certificate below changes as you type.'))));
   const blocoEmitir = usuario()
     ? h('section', { class: 'cartao cert-emitir' },
         h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
-        h('p', {}, L(`O banco confere no progresso salvo na sua conta se as ${total} missões${C.projeto ? ' e o projeto final' : ''} foram concluídos e gera um código único, com QR code.`, `The database checks the progress saved in your account for all ${total} missions${C.projeto ? ' and the final project' : ''} and generates a unique code, with a QR code.`)),
-        h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo,
-          h('small', {}, L('Pode ser diferente do nome da conta. Emitir de novo corrige o nome e mantém o código.', 'It can differ from the account name. Issuing again fixes the name and keeps the code.'))),
+        h('p', {}, L(`O banco confere no progresso salvo na sua conta se as ${total} missões${C.projeto ? ' e o projeto final' : ''} foram concluídos e gera um código único, com QR code. Sai com o nome escrito acima; emitir de novo corrige o nome e mantém o código.`, `The database checks the progress saved in your account for all ${total} missions${C.projeto ? ' and the final project' : ''} and generates a unique code, with a QR code. It uses the name typed above; issuing again fixes the name and keeps the code.`)),
         h('div', { class: 'acoes esq' }, emitir), status)
-    : h('section', { class: 'cartao cert-emitir' },
-        h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
-        h('p', {}, MOTIVOS.precisa_entrar()),
-        h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo),
-        h('div', { class: 'acoes esq' }, h('button', { class: 'btn ouro', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in'))),
-        h('p', { class: 'small' }, L('Sem conta, o certificado abaixo pode ser impresso, mas não tem código: só o emitido pela conta pode ser validado.', 'Without an account, the certificate below can be printed but has no code: only one issued by the account can be verified.')));
+    : h('section', { class: 'cartao cert-emitir cert-convite' },
+        h('h2', {}, L('Quer um código de validação?', 'Want a verification code?')),
+        h('p', {}, L('Entre na sua conta Code Fauna e o certificado ganha um código e um QR code que qualquer pessoa pode conferir. É opcional: sem conta, ele pode ser impresso do mesmo jeito, só não tem código.', 'Sign in to your Code Fauna account and the certificate gets a code and a QR code anyone can verify. It is optional: without an account it can be printed just the same, only without a code.')),
+        h('div', { class: 'acoes esq' }, h('button', { class: 'btn couro', type: 'button', onclick: () => abrirConta() }, L('Entrar na conta Code Fauna', 'Sign in to Code Fauna'))));
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
@@ -130,8 +130,9 @@ export function telaCertificado(C, raiz) {
 
   limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
     h('p', { class: 'sobre' }, 'Capybara.digital'), h('h1', { tabindex: '-1' }, titulo),
-    blocoEmitir, certificado,
+    blocoNome, certificado,
     h('p', { class: 'cert-nota' }, L('Capybara.digital é um jogo gratuito e de código aberto da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Capybara.digital is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
+    blocoEmitir,
     conquistas.length ? h('div', { class: 'cert-selos' }, h('p', { class: 'kicker' }, L('Selos da caderneta', 'Notebook stamps')), conquistas.map(c => h('span', { class: 'cert-selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('div', { class: 'acoes esq' }, h('button', { class: 'btn couro', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))));
 }

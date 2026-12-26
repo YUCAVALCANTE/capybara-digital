@@ -45,7 +45,7 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'sub' }, L('As perguntas de revisão aparecem no dia seguinte ao fim de cada missão.', 'Review questions show up the day after you finish each mission.')));
     dizer(L('Conclua uma missão e volte amanhã.', 'Finish a mission and come back tomorrow.'));
     limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
     return;
   }
   let i = 0, acertos = 0;
@@ -55,7 +55,10 @@ export function telaRevisao(C, raiz) {
     const x = montarExercicio(it.ex);
     const ret = h('div', { class: 'retorno', hidden: true });
     let tentou = false;
+    // a faixa pintada do lugar de onde a pergunta vem, como nas missões
+    const mw = C.mundos.find(m => m.missoes.includes(it.mid));
     limpar(F.corpo).append(
+      mw ? h('img', { class: 'faixa-lugar', src: `img/lugar-${String(mw.numero).padStart(2, '0')}.webp`, alt: '', width: 1200, height: 480 }) : null,
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
       rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
@@ -82,7 +85,7 @@ export function telaRevisao(C, raiz) {
       anunciar(ret.textContent);
     } }, t('verificar'));
     limpar(F.botoes).append(b);
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   function fim() {
     F.progresso(1);
@@ -94,7 +97,7 @@ export function telaRevisao(C, raiz) {
     vivo.reagir('feliz');
     dizer(L('Memória é como pasta bem arrumada: quem volta nela de vez em quando acha tudo rapidinho.', 'Memory is like a tidy folder: visit it now and then and you find everything quickly.'));
     limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
-    F.corpo.querySelector('h1').focus();
+    { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   mostrar();
 }
