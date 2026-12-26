@@ -1,9 +1,9 @@
-// Gecko.test: abertura do jogo, rotas e telas do Instituto (início, mural de investigação, mundo, diário, carimbos).
+// Capybara.digital: abertura do jogo, rotas e telas da vila de Igará (início no telecentro, mapa da vila, mundo, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo } from './i18n.js';
 import { h, rico, anunciar, limpar, rodape } from './ui.js';
 import * as E from './estado.js';
-import { geckoVivo } from './mascote.js';
+import { capyVivo } from './mascote.js';
 import { icone } from './icones.js';
 import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
@@ -66,7 +66,7 @@ function trocarIdioma(l) {
 function montarTopo() {
   limpar(topo).append(h('div', { class: 'topo-in' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': t('voltarCf') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-    h('a', { class: 'marca', href: '#/' }, 'Gecko', h('b', {}, '.test')),
+    h('a', { class: 'marca', href: '#/' }, 'Capybara', h('b', {}, '.digital')),
     h('nav', { class: 'topo-acoes', 'aria-label': L('Atalhos', 'Shortcuts') },
       h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) trocarIdioma(l); } }, l.toUpperCase()))),
       (() => { const o = getLang() === 'pt' ? 'en' : 'pt'; return h('button', { type: 'button', class: 'lang-troca', lang: o, 'aria-label': o === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => trocarIdioma(o) }, o === 'pt' ? 'Português' : 'English'); })(),
@@ -74,27 +74,31 @@ function montarTopo() {
       botaoConta())));
 }
 
-// ---------- início: a ficha de entrada, o placar, o mural de investigação e o arquivo ----------
+// ---------- início: o telecentro com a Capybara, o placar, o mapa de Igará e a estante ----------
 function telaInicio() {
   const st = E.estado();
   const prox = proximaMissao(C);
   const nv = E.nivel();
   const novo = !Object.keys(st.missoes).length;
   const proxDef = prox && C.missoes[prox];
-  // entrada curta: o mural (o mapa do jogo) aparece logo abaixo, sem rolar
-  const entrada = h('section', { class: 'entrada folha', 'aria-labelledby': 'titulo' },
-    h('div', { class: 'entrada-marca' },
-      h('p', { class: 'kicker' }, L('Qualidade e testes de software', 'Software quality and testing')),
-      h('h1', { id: 'titulo', tabindex: '-1' }, 'Gecko', h('span', {}, '.test')),
-      h('p', { class: 'slogan' }, L('Encontre. Corrija. Prove.', 'Find it. Fix it. Prove it.'))),
-    h('div', { class: 'entrada-acao' },
-    h('p', { class: 'lead' }, t('lead')),
-    h('p', { class: 'lead-curto' }, t('leadCurto')),
-    proxDef && !novo ? h('p', { class: 'proxima-missao' }, h('span', {}, t('proximaMissao')), ' ', tx(proxDef.titulo)) : null,
-    proxDef ? h('a', { class: 'btn ouro grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuar'))
-      : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn ouro grande', href: '#/projeto' }, t('projeto'))
-        : h('a', { class: 'btn ouro grande', href: '#/certificado' }, t('certificado')),
-    null));
+  // a entrada é o próprio telecentro: o bilhete com o título fica no quadro, a Capybara no tapete; o mapa vem logo abaixo
+  const vivo = capyVivo({ classe: 'no-tapete' });
+  setTimeout(() => vivo.reagir(novo ? null : 'feliz'), 600);
+  const entrada = h('section', { class: 'entrada', 'aria-labelledby': 'titulo' },
+    h('picture', { class: 'entrada-cena' }, h('source', { media: '(max-width: 760px)', srcset: 'img/cena-fundo-cel.webp', width: 800, height: 1400 }),
+      h('img', { src: 'img/cena-fundo.webp', width: 1600, height: 1000, alt: '', fetchpriority: 'high' })),
+    vivo.el,
+    h('div', { class: 'entrada-bilhete' },
+      h('p', { class: 'kicker' }, L('Informática básica e vida digital segura', 'Basic computer skills and safe digital life')),
+      h('h1', { id: 'titulo', tabindex: '-1' }, 'Capybara', h('span', {}, '.digital')),
+      h('p', { class: 'slogan' }, L('Todo mundo cabe no mundo digital.', 'Everyone fits in the digital world.')),
+      h('p', { class: 'lead' }, t('lead')),
+      h('p', { class: 'lead-curto' }, t('leadCurto')),
+      proxDef && !novo ? h('p', { class: 'proxima-missao' }, h('span', {}, t('proximaMissao')), ' ', tx(proxDef.titulo)) : null,
+      proxDef ? h('a', { class: 'btn ouro grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuar'))
+        : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn ouro grande', href: '#/projeto' }, t('projeto'))
+          : h('a', { class: 'btn ouro grande', href: '#/certificado' }, t('certificado')),
+      novo ? h('p', { class: 'small' }, t('primeiraVez'), ' ', h('a', { href: '#/diagnostico' }, t('jaSei'))) : null));
   const meta = st.meta?.porSemana || 0;
   const nivelFrac = nv.prox ? Math.max(0, Math.min(1, ((st.xp || 0) - nv.atual) / (nv.prox - nv.atual))) : 1;
   const nivelBarra = h('i');
@@ -113,7 +117,7 @@ function telaInicio() {
       h('p', { class: 'small' }, meta ? t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }) : L('Nenhuma meta escolhida ainda.', 'No goal chosen yet.'))));
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
-  // o arquivo do Instituto: pastas com etiqueta, cada uma um atalho
+  // a estante do telecentro: lombadas de caderno, cada uma um atalho
   const pasta = (href, ic, rot, sub) => h('li', {}, h('a', { class: 'pasta', href }, icone(ic), h('span', { class: 'pasta-tx' }, h('b', {}, rot), h('small', {}, sub))));
   const arquivo = h('nav', { class: 'arquivo', 'aria-label': t('gavetas') }, h('ul', {},
     pasta('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
@@ -121,61 +125,58 @@ function telaInicio() {
     pasta('#/conquistas', 'escudo', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     pasta('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
     pasta('#/certificado', 'folha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
-  limpar(raiz).append(h('div', { class: 'casa' }, entrada, mural(), placar, arquivo, rodape()));
+  limpar(raiz).append(h('div', { class: 'casa' }, entrada, placar, mapaVila(), arquivo, rodape()));
 }
 
-// ---------- o mural: cada mundo é uma ficha presa na cortiça, ligada à próxima pelo fio ----------
-// posições em % da cena (as mesmas do desenho): computador 1600 × 900, celular 900 × 2040
-const FICHAS = {
-  pc: [[38.76, 19.56, 0.6], [54.14, 19.56, -0.3], [69.25, 19.56, 0.6], [85.07, 19.56, -0.3], [84.53, 44.22, 0.3], [69.2, 44.22, -0.6],
-    [54.28, 44.22, 0.6], [39.28, 44.22, -0.3], [38.94, 68.89, -0.6], [53.75, 68.89, -0.3], [69.94, 68.89, -0.6], [85.22, 68.89, 0.3]],
-  cel: [[26.08, 23.43, 0.3], [74.2, 23.43, -0.5], [74.23, 35.98, -0.3], [26.1, 35.98, -0.3], [25.74, 48.53, 0.5], [74.25, 48.53, 0.5],
-    [74.03, 61.08, -0.3], [25.68, 61.08, -0.3], [25.94, 73.63, -0.3], [74.28, 73.63, 0.5], [73.77, 86.18, -0.5], [25.76, 86.18, 0.5]],
+// ---------- o mapa de Igará: cada mundo é um lugar da vila, ligado ao próximo pela trilha ----------
+// posições em % da pintura (ferramentas/arte/posicoes.json): computador 940 × 760, celular 390 × 912
+const LUGARES = {
+  pc: [[12.77, 28.16], [12.77, 55.13], [12.77, 82.11], [34.26, 82.11], [34.26, 55.13], [34.26, 28.16], [64.26, 28.16], [64.26, 55.13], [64.26, 82.11], [87.23, 82.11], [87.23, 55.13], [87.23, 28.16]],
+  cel: [[17.44, 15.13], [50.0, 15.13], [82.56, 15.13], [82.56, 37.72], [50.0, 37.72], [17.44, 37.72], [17.44, 67.76], [50.0, 67.76], [82.56, 67.76], [82.56, 90.79], [50.0, 90.79], [17.44, 90.79]],
 };
 
-
-function mural() {
+function mapaVila() {
   const projetoFeito = C.projeto && E.estado().missoes[C.projeto.id]?.concluida;
   const tudo = totalFeitas(C) >= C.ordem.length;
-  const fichas = C.mundos.map((m, i) => {
+  const prox = proximaMissao(C);
+  const lugares = C.mundos.map((m, i) => {
     const lib = mundoLiberado(C, m);
     const f = feitasNoMundo(m), n = m.missoes.length;
-    const estado = !lib ? 'fita' : f === n ? 'carimbo-ok' : 'lupa';
-    const li = h('li', { class: `ficha-mural ${estado}`, 'data-mundo': m.numero });
-    const [x, y, a] = FICHAS.pc[i], [xc, yc, ac] = FICHAS.cel[i];
-    for (const [k, v] of Object.entries({ '--x': `${x}%`, '--y': `${y}%`, '--a': `${a}deg`, '--xc': `${xc}%`, '--yc': `${yc}%`, '--ac': `${ac}deg` })) li.style.setProperty(k, v);
+    const estado = !lib ? 'fechado' : f === n ? 'aceso' : prox && m.missoes.includes(prox) ? 'agora' : 'aberto';
+    const li = h('li', { class: `lugar ${estado}`, 'data-mundo': m.numero });
+    const [x, y] = LUGARES.pc[i], [xc, yc] = LUGARES.cel[i];
+    for (const [k, v] of Object.entries({ '--x': `${x}%`, '--y': `${y}%`, '--xc': `${xc}%`, '--yc': `${yc}%` })) li.style.setProperty(k, v);
     const oculto = lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') });
-    const corpo = [h('img', { class: 'fm-estado', src: `img/ficha-${estado}.webp`, alt: '', width: 220, height: 160 }),
-      h('span', { class: 'fm-nome' }, nomeMundo(m.numero)),
-      lib && f < n ? h('span', { class: 'fm-conta', 'aria-hidden': 'true' }, `${f}/${n}`) : null,
-      i % 3 === 0 ? h('span', { class: `fm-ato${FICHAS.cel[i][0] > 50 ? ' dir-cel' : ''}`, 'aria-hidden': 'true' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)}`) : null,
+    const corpo = [
+      h('span', { class: 'lg-placa' }, h('span', { class: 'lg-n', 'aria-hidden': 'true' }, String(m.numero).padStart(2, '0')), h('span', { class: 'lg-nome' }, nomeMundo(m.numero))),
+      h('span', { class: 'lg-bolinhas', 'aria-hidden': 'true' }, m.missoes.map((_, k) => h('i', { class: k < f ? 'cheia' : '' }))),
+      estado === 'agora' ? h('span', { class: 'lg-aqui', 'aria-hidden': 'true' }, L('você está aqui', 'you are here')) : null,
       h('span', { class: 'visualmente-oculto' }, `${i % 3 === 0 ? `${t('ato', { n: m.ato })}, ${tx(C.atos[m.ato - 1].nome)}. ` : ''}${t('mundo', { n: String(m.numero).padStart(2, '0') })}: ${tx(m.tema)}. ${oculto}`)];
-    li.append(lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('span', { class: 'fm-in', 'aria-disabled': 'true' }, corpo));
+    li.append(lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('span', { class: 'lg-in', 'aria-disabled': 'true' }, corpo));
     return li;
   });
-  // o projeto final é a pasta do dossiê presa embaixo do mural: o fio que sai da ficha 12 desce até ela
+  const partes = C.atos.map((a, k) => h('li', { class: `parte parte-${k + 1}` }, h('b', {}, t('ato', { n: k + 1 })), ' ', tx(a.nome)));
+  // o projeto final é a feira na praça: aparece embaixo do mapa, com a trilha que sai do lugar 12
   const faltam = C.ordem.length - totalFeitas(C);
-  const projeto = C.projeto ? h('div', { class: `dossie${tudo ? '' : ' travado'}${projetoFeito ? ' completo' : ''}` },
-    h('span', { class: 'dossie-fio', 'aria-hidden': 'true' }),
-    h('span', { class: 'dossie-aba', 'aria-hidden': 'true' }, L('Dossiê', 'Case file')),
-    tudo ? null : h('span', { class: 'dossie-fita', 'aria-hidden': 'true' }),
-    tudo ? null : h('span', { class: 'dossie-carimbo', 'aria-hidden': 'true' }, L('Fechado', 'Closed')),
-    h('div', { class: 'dossie-tx' },
-      h('p', { class: 'kicker' }, t('projeto')), h('p', { class: 'dossie-tit' }, tx(C.projeto.titulo)),
-      h('p', { class: 'small' }, tudo ? L('As 12 fichas estão carimbadas: o dossiê está aberto.', 'All 12 cards are stamped: the case file is open.')
-        : L(`Abre quando as 24 missões estiverem concluídas. Faltam ${faltam}.`, `Opens when all 24 missions are complete. ${faltam} to go.`))),
+  const projeto = C.projeto ? h('div', { class: `feira${tudo ? '' : ' travado'}${projetoFeito ? ' completo' : ''}` },
+    h('img', { class: 'feira-fig', src: 'img/tonho-feliz.webp', alt: '', width: 255, height: 364 }),
+    h('div', { class: 'feira-tx' },
+      h('p', { class: 'kicker' }, t('projeto')), h('p', { class: 'feira-tit' }, tx(C.projeto.titulo)),
+      h('p', { class: 'small' }, tudo ? L('Os 12 lugares estão acesos: o Seu Tonho já pode ajudar a Dona Cida na feira.', 'All 12 places are lit: Seu Tonho can now help Dona Cida at the fair.')
+        : L(`Abre quando as ${C.ordem.length} missões estiverem concluídas. Faltam ${faltam}.`, `Opens when all ${C.ordem.length} missions are complete. ${faltam} to go.`))),
     tudo ? h('a', { class: 'btn ouro', href: '#/projeto' }, projetoFeito ? t('jogarDeNovo') : t('comecarMissao'))
       : h('a', { class: 'link-seta', href: '#/projeto' }, L('Ver o que vem', 'See what\'s coming'), h('span', { 'aria-hidden': 'true' }, ' →'))) : null;
-  return h('section', { class: 'mural-sec', 'aria-labelledby': 'mural-t' },
-    h('h2', { id: 'mural-t' }, t('estante')), h('p', { class: 'sub' }, t('estanteTx')), h('p', { class: 'sub-curto' }, t('estanteCurto')),
-    h('div', { class: 'mural' },
-      h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/cena-fundo-cel.webp', width: 900, height: 2040 }),
-        h('img', { class: 'mural-fundo', src: 'img/cena-fundo.webp', width: 1600, height: 900, alt: L('O mural de investigação do Instituto Prisma: doze fichas presas na cortiça, ligadas por um fio vermelho com setas, de cima para baixo; ao lado, a lagartixa Gecko segura uma lupa sobre um recibo em que o desconto saiu 0,00.', 'The Prisma Institute investigation board: twelve cards pinned to the cork, tied by a red thread with arrows, top to bottom; beside it, Gecko the lizard holds a magnifying glass over a receipt where the discount came out as 0.00.') })),
-      h('ol', { class: 'mural-fichas' }, fichas)),
+  return h('section', { class: 'mapa-sec', 'aria-labelledby': 'mapa-t' },
+    h('h2', { id: 'mapa-t' }, t('estante')), h('p', { class: 'sub' }, t('estanteTx')), h('p', { class: 'sub-curto' }, t('estanteCurto')),
+    h('div', { class: 'mapa' },
+      h('ol', { class: 'partes', 'aria-hidden': 'true' }, partes),
+      h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-vila-cel.webp', width: 800, height: 1871 }),
+        h('img', { class: 'mapa-fundo', src: 'img/mapa-vila.webp', width: 1600, height: 1294, alt: L('Mapa pintado da vila de Igará: doze lugares ligados por uma trilha de terra, com o rio no meio e uma ponte de madeira.', 'Painted map of Igará village: twelve places linked by a dirt path, with the river in the middle and a wooden bridge.') })),
+      h('ol', { class: 'mapa-lugares' }, lugares)),
     projeto);
 }
 
-// ---------- um mundo: a ficha aberta em cima da mesa, com as missões como etiquetas ----------
+// ---------- um mundo: o lugar da vila, com as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
   if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
@@ -184,15 +185,14 @@ function telaMundo(n) {
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'mundo-aberto' },
       h('section', { class: 'mundo-cab folha' },
-        h('img', { class: 'mundo-icone', src: `img/mundo-${String(m.numero).padStart(2, '0')}.svg`, alt: '', width: 64, height: 64 }),
+        h('img', { class: 'mundo-icone', src: `img/mundo-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 80, height: 80 }),
         h('div', { class: 'mundo-tit' },
           h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${t('mundo', { n: String(m.numero).padStart(2, '0') })}`),
           h('h1', { tabindex: '-1' }, nomeMundo(m.numero), h('small', {}, tx(m.tema))),
           (() => { const ld = rico(m.missao, 'p', { class: 'lead' }); ld.prepend(h('b', {}, L('Objetivo: ', 'Goal: '))); return ld; })()),
-        // quem acompanha o mundo: o Juno com a prancheta quando a missão é dele; senão a Gecko com a lupa, subindo pela ficha
-        m.missoes.some(id => /Juno/.test(C.missoes[id].titulo.pt))
-          ? h('img', { class: 'mundo-fig juno', src: 'img/juno-corpo.webp', alt: '', width: 280, height: 150 })
-          : h('img', { class: 'mundo-fig gecko', src: 'img/gecko-corpo.webp', alt: '', width: 140, height: 190 })),
+        // quem acompanha o mundo: quem conduz a primeira missão dele (Capybara, Seu Tonho ou Jaci)
+        (() => { const q = C.missoes[m.missoes[0]].quem || 'capybara'; const [w, ht] = { capybara: [615, 450], tonho: [510, 729], jaci: [1035, 372] }[q] || [615, 450];
+          return h('img', { class: `mundo-fig ${q}`, src: `img/${q}-corpo.webp`, alt: '', width: w, height: ht }); })()),
       h('section', { class: 'mundo-missoes', 'aria-labelledby': 'sum-t' },
         h('h2', { id: 'sum-t', class: 'visualmente-oculto' }, t('sumario')),
         h('ol', { class: 'sumario' }, m.missoes.map((id, i) => {
@@ -213,34 +213,34 @@ function telaMundo(n) {
   raiz.querySelector('h1').focus();
 }
 
-// ---------- diário: as regras das missões concluídas, uma ficha pautada por mundo ----------
+// ---------- caderno: as dicas das missões concluídas, uma página por mundo ----------
 function telaDiario() {
   const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida);
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'diario' }, h('h1', { tabindex: '-1' }, t('diario')),
-      h('p', { class: 'sub' }, L('Cada missão concluída deixa a sua regra numa ficha do mundo.', 'Each mission you complete leaves its rule on the world\'s card.')),
+      h('p', { class: 'sub' }, L('Cada missão concluída deixa a sua dica anotada aqui, para consultar quando precisar.', 'Each mission you complete leaves its tip written here, to look up whenever you need.')),
       feitas.length ? h('div', { class: 'placas' }, C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', { class: 'placa folha' },
         h('h2', {}, h('span', { class: 'placa-n' }, String(m.numero).padStart(2, '0')), ' ', nomeMundo(m.numero), h('small', {}, tx(m.tema))),
         h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))))))
-        : h('div', { class: 'vazio folha' }, h('img', { src: 'img/retrato-gecko.webp', alt: '', width: 88, height: 88 }),
-          h('p', {}, L('O diário ainda está vazio. Cada missão concluída deixa aqui a sua regra.', 'The journal is still empty. Each mission you complete leaves its rule here.')))),
-    chaoComGecko(feitas.length ? 'feliz' : 'pensa'),
+        : h('div', { class: 'vazio folha' }, h('img', { src: 'img/retrato-jaci.webp', alt: '', width: 88, height: 88 }),
+          h('p', {}, L('O caderno ainda está em branco. Cada missão concluída deixa aqui a sua dica.', 'The notebook is still blank. Each mission you complete leaves its tip here.')))),
+    chaoComCapy(feitas.length ? 'feliz' : 'pensa'),
     rodape()));
   raiz.querySelector('h1').focus();
 }
 
-// a Gecko na parede do fim da página (diário e conquistas); reage quando você chega até ela
-function chaoComGecko(estado) {
-  const vivo = geckoVivo({ classe: 'no-chao' });
+// a Capybara no pé da página (caderno); reage quando você chega até ela
+function chaoComCapy(estado) {
+  const vivo = capyVivo({ classe: 'no-chao' });
   if (estado && 'IntersectionObserver' in window) {
     const ob = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); setTimeout(() => vivo.reagir(estado), 300); } }, { threshold: .6 });
     ob.observe(vivo.el);
   }
-  return h('div', { class: 'chao-gecko' }, vivo.el);
+  return h('div', { class: 'chao-capy' }, vivo.el);
 }
 
-// ---------- conquistas: carimbos no papel; ficam fortes quando você ganha ----------
+// ---------- selos: pintados no papel; ganham cor quando você conquista ----------
 function telaConquistas() {
   const lista = calcularConquistas(C, E.estado());
   const n = lista.filter(c => c.ganha).length;

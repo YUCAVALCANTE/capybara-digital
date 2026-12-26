@@ -1,5 +1,5 @@
-// Gecko.test: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
-// (docs/certificados.md da Code Fauna: sigla GKT, emissão só para quem entrou e concluiu, conferida no banco).
+// Capybara.digital: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
+// (docs/certificados.md da Code Fauna: sigla CAP, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang, nomeMundo } from './i18n.js';
 import { h, anunciar, limpar } from './ui.js';
@@ -28,14 +28,14 @@ export function telaCertificado(C, raiz) {
   const projetoFalta = C.projeto && !st.missoes[C.projeto.id]?.concluida;
   if (feitas === total && projetoFalta) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
-      h('p', { class: 'sobre' }, 'Gecko.test'), h('h1', { tabindex: '-1' }, titulo),
+      h('p', { class: 'sobre' }, 'Capybara.digital'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)),
       h('div', { class: 'acoes esq' }, h('a', { class: 'btn ouro', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
     return;
   }
   if (feitas < total) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
-      h('p', { class: 'sobre' }, 'Gecko.test'), h('h1', { tabindex: '-1' }, titulo),
+      h('p', { class: 'sobre' }, 'Capybara.digital'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
       h('div', { class: 'acoes esq' }, h('a', { class: 'btn ouro', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
@@ -102,29 +102,29 @@ export function telaCertificado(C, raiz) {
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
-    h('img', { class: 'cert-ave', src: 'img/retrato-gecko.webp', alt: '', width: 110, height: 110 }),
-    h('p', { class: 'cert-marca' }, 'Code Fauna · Gecko.test'),
+    h('img', { class: 'cert-ave', src: 'img/retrato-capybara.webp', alt: '', width: 110, height: 110 }),
+    h('p', { class: 'cert-marca' }, 'Code Fauna · Capybara.digital'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Gecko.test · Qualidade e testes de software: reproduzir e relatar defeitos, transformar regras em critérios verificáveis, valores-limite e classes, testes de unidade com oráculos exatos, dublês, contratos e integração, jornadas e acessibilidade, TDD e BDD, regressão e mutação, desempenho e SLO, testes instáveis e estratégia baseada em risco, escrevendo testes que rodam de verdade contra o código${C.projeto ? ', e teve aprovado o projeto final, um plano de testes completo' : ''}.`,
-        `completed all ${total} missions across the ${C.mundos.length} worlds of Gecko.test · Software quality and testing: reproducing and reporting defects, turning rules into verifiable criteria, boundary values and partitions, unit tests with exact oracles, test doubles, contracts and integration, journeys and accessibility, TDD and BDD, regression and mutation, performance and SLOs, flaky tests and risk-based strategy, writing tests that really run against the code${C.projeto ? ', and had the final project, a complete test plan, approved' : ''}.`)),
+      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Capybara.digital · Informática básica e vida digital segura: mouse, toque e teclado, arquivos e pastas, navegador e pesquisa, e-mail e anexos, documentos e PDF, planilhas, nuvem e compartilhamento, senhas e verificação em duas etapas, serviços públicos digitais e Pix, golpes digitais, checagem de informação e uso responsável de IA, com o projeto final Um dia digital em Igará.`,
+        `completed all ${total} missions across the ${C.mundos.length} worlds of Capybara.digital · Basic computer skills and safe digital life: mouse, touch and keyboard, files and folders, browser and search, email and attachments, documents and PDF, spreadsheets, cloud and sharing, passwords and two-step verification, digital public services and Pix, digital scams, fact-checking and responsible use of AI, with the final project A digital day in Igará.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${String(m.numero).padStart(2, "0")}`, `World ${String(m.numero).padStart(2, "0")}`)), ` · ${nomeMundo(m.numero)} · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),
     validacao,
-    h('p', { class: 'cert-nota' }, L('Gecko.test é um jogo gratuito e de código aberto da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Gecko.test is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
+    h('p', { class: 'cert-nota' }, L('Capybara.digital é um jogo gratuito e de código aberto da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Capybara.digital is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
 
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);
   // carga horária: a mesma tabela de todos os jogos, no ajudante do hub (só aparece se ele responder)
   carregarAjudanteCert().then(CF => {
-    const hrs = CF?.cargaHoraria?.('test');
+    const hrs = CF?.cargaHoraria?.('digital');
     if (hrs) { carga.textContent = L(`Carga horária: ${hrs} h`, `Workload: ${hrs} h`); carga.hidden = false; }
   }).catch(() => {});
 
   limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
-    h('p', { class: 'sobre' }, 'Gecko.test'), h('h1', { tabindex: '-1' }, titulo),
+    h('p', { class: 'sobre' }, 'Capybara.digital'), h('h1', { tabindex: '-1' }, titulo),
     blocoEmitir, certificado,
     h('div', { class: 'acoes esq' }, h('button', { class: 'btn couro', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))));
 }

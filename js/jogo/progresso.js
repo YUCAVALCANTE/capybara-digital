@@ -1,4 +1,4 @@
-// Gecko.test: regras de liberação e de domínio, num lugar só (a rede, o sumário e a missão usam as mesmas).
+// Capybara.digital: regras de liberação e de domínio, num lugar só (a rede, o sumário e a missão usam as mesmas).
 import * as E from './estado.js';
 
 export const feita = id => !!E.estado().missoes[id]?.concluida;

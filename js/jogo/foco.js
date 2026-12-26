@@ -1,5 +1,5 @@
-// Gecko.test: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
-// topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos na bancada azul, embaixo.
+// Capybara.digital: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
+// topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos na barra de baixo.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 
@@ -11,7 +11,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const trilho = h('span', { class: 'fb-trilho' }, barra);
   const caixa = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da missão', 'Mission progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, rotulo, trilho);
   const corpo = h('div', { class: 'foco-corpo' });
-  const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Gecko e as palavras do caso', 'Gecko and the words of the case') });
+  const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Capybara e as palavras novas', 'Capybara and the new words') });
   const botoes = h('div', { class: 'piso-botoes' });
   const piso = h('div', { class: 'piso-dentro' }, botoes);
   // sair no meio da missão pede confirmação num diálogo próprio (nada de window.confirm); o progresso fica salvo
@@ -33,13 +33,13 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
     ficar.focus();
   };
   const cf = h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna'));
-  const x = h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar ao mural', 'Close and go back to the board') }, h('span', { 'aria-hidden': 'true' }, '✕'));
+  const x = h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar ao mapa', 'Close and go back to the map') }, h('span', { 'aria-hidden': 'true' }, '✕'));
   cf.addEventListener('click', confirmar(L('Sair para a Code Fauna', 'Go to Code Fauna')));
-  x.addEventListener('click', confirmar(L('Sair para o mural', 'Go to the board')));
+  x.addEventListener('click', confirmar(L('Sair para o mapa', 'Go to the map')));
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       cf,
-      h('span', { class: 'marca' }, 'Gecko', h('b', {}, '.test')),
+      h('span', { class: 'marca' }, 'Capybara', h('b', {}, '.digital')),
       caixa,
       x),
     h('div', { class: 'palco' }, h('div', { class: 'caderno' }, h('span', { class: 'fita-canto e', 'aria-hidden': 'true' }), h('span', { class: 'fita-canto d', 'aria-hidden': 'true' }), corpo), lado),

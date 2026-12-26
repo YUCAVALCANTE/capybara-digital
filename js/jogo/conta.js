@@ -1,4 +1,4 @@
-// Gecko.test: conta opcional da Code Fauna (a mesma dos outros jogos), pelo Supabase.
+// Capybara.digital: conta opcional da Code Fauna (a mesma dos outros jogos), pelo Supabase.
 // Ninguém precisa entrar para jogar. Quem entra com Google, GitHub ou Microsoft tem o progresso salvo na nuvem,
 // continua em outro aparelho e pode emitir o certificado com código de validação.
 //
@@ -8,6 +8,7 @@
 // A chave abaixo é a "publishable", feita para ficar no navegador; quem protege os dados são as regras de acesso
 // do banco (supabase/esquema.sql): cada pessoa só lê e grava a própria linha.
 import { t, L } from './i18n.js';
+import { icone } from './icones.js';
 import { h, anunciar } from './ui.js';
 import * as E from './estado.js';
 
@@ -129,11 +130,11 @@ async function sair() {
 
 function baixarDados() {
   const dados = {
-    jogo: 'Gecko.test', exportado: new Date().toISOString(),
+    jogo: 'Capybara.digital', exportado: new Date().toISOString(),
     conta: U ? { id: U.id, email: U.email || null, nome: nomeUsuario() || null, provedor: U.app_metadata?.provider || null, criada: U.created_at || null } : null,
     progresso: E.progresso(),
   };
-  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' })), download: 'gecko-test-meus-dados.json' });
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' })), download: 'capybara-digital-meus-dados.json' });
   document.body.append(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -166,7 +167,7 @@ export async function emitirCertificado(nome) {
   await enviar();
   let C;
   try { C = await carregarAjudanteCert(); } catch { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
-  const cert = await C.emitir(sb, 'test', nome);
+  const cert = await C.emitir(sb, 'digital', nome);
   return { ...cert, qr: C.qrSvg(cert.codigo, { alt: L(`QR code para validar o certificado ${cert.codigo}`, `QR code to verify certificate ${cert.codigo}`) }) };
 }
 
@@ -194,7 +195,7 @@ export function botaoConta() {
   const nome = nomeUsuario();
   const rot = U ? L(`Conta de ${nome}`, `${nome}'s account`) : L('Entrar', 'Sign in');
   return h('button', { class: `botao-icone conta-btn${U ? ' dentro' : ''}`, type: 'button', 'aria-label': rot, title: rot, onclick: () => abrirConta() },
-    U ? h('span', { class: 'inicial', 'aria-hidden': 'true' }, (nome.trim()[0] || '?').toUpperCase()) : L('Entrar', 'Sign in'));
+    U ? h('span', { class: 'inicial', 'aria-hidden': 'true' }, (nome.trim()[0] || '?').toUpperCase()) : [icone('cracha'), h('span', { class: 'cb-tx', 'aria-hidden': 'true' }, L('Entrar', 'Sign in'))]);
 }
 
 export function abrirConta() {

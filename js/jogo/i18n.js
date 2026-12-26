@@ -1,4 +1,4 @@
-// Gecko.test: textos fixos da interface em PT e EN. tx() lê os textos {pt, en} do conteúdo.
+// Capybara.digital: textos fixos da interface em PT e EN. tx() lê os textos {pt, en} do conteúdo.
 const CHAVE_IDIOMA = 'code-fauna-idioma';
 let lang = 'pt';
 export const getLang = () => lang;
@@ -19,62 +19,66 @@ export const L = (pt, en) => lang === 'en' ? en : pt;
 
 const T = {
   pt: {
-    titulo: 'Curso de testes de software grátis, jogando · Gecko.test',
+    titulo: 'Curso de informática básica grátis, jogando · Capybara.digital',
     voltarCf: 'Voltar para a Code Fauna', ajustes: 'Ajustes', fechar: 'Fechar', idioma: 'Idioma', inicio: 'Início',
-    lead: 'Produtos chegam ao Instituto Prisma com sintomas vagos: “às vezes o desconto some”. Com a lagartixa Gecko, você reproduz a falha, encontra a causa, escreve testes que rodam de verdade contra o código e prova que a correção resolve, do primeiro chamado até a decisão de lançar.',
+    lead: 'Em Igará, todo mundo precisa marcar consulta, mandar documento e conversar com a família sem cair em golpe. Com a capivara Capybara, sem pressa nenhuma, você resolve as situações digitais do dia a dia em aparelhos de mentirinha, onde errar não custa nada, um passo de cada vez.',
     comecar: 'Começar a jornada', continuar: 'Continuar', continuarMissao: 'Continuar: {m}', proximaMissao: 'Próxima missão:', primeiraVez: 'A primeira missão leva um minuto.',
     xp: 'XP', nivel: 'Nível', sequencia: 'Dias seguidos', meta: 'Meta da semana', metaDias: '{a} de {b} dias', semMeta: 'Definir meta',
-    estante: 'O mural de investigação', estanteTx: 'Cada mundo é uma ficha presa no mural, ligada à próxima pelo fio. As 12 fichas formam 4 atos de 3 mundos, marcados na cortiça; a última missão de cada ato é um desafio. Ao concluir as duas missões, a ficha ganha o carimbo.', leadCurto: 'Reproduza a falha, ache a causa e prove a correção com testes que rodam de verdade.', estanteCurto: 'Cada ficha é um mundo com duas missões. Siga o fio de cima para baixo.',
-    ato: 'Ato {n}', mundo: 'Mundo {n}', missoesDe: '{a} de {b} missões', travado: 'Conclua o mundo {n} para abrir', aberto: 'Aberto', completo: 'Completo',
-    gavetas: 'Arquivo do Instituto', revisao: 'Revisão', revisaoTx: '{n} perguntas para hoje', revisaoNada: 'Nada para hoje', diario: 'Diário de regras', diarioTx: '{n} regras anotadas',
-    conquistas: 'Selos', conquistasTx: '{a} de {b} selos', certificado: 'Certificado', certificadoTx: '{a}/{b} missões + projeto final', jaSei: 'Já sei um pouco', jaSeiTx: 'Teste rápido por ato',
-    projeto: 'Projeto final', projetoTx: 'O plano de testes',
-    sumario: 'Sumário', vaiSaber: 'Ao fim deste mundo você sabe', desafioAto: 'Desafio do ato', nova: 'Nova', emAndamento: 'Em andamento', concluida: 'Concluída', pulada: 'Liberada pelo teste',
-    jogar: 'Jogar', jogarDeNovo: 'Jogar de novo', retomar: 'Retomar', voltarEstante: 'Voltar ao mural',
+    estante: 'O mapa de Igará', estanteTx: 'Cada lugar da vila é um mundo com três missões. São 12 lugares em 4 partes de 3; a última missão de cada parte é um desafio. Termine as três missões e o lugar acende no mapa.', leadCurto: 'Situações digitais do dia a dia, em aparelhos simulados, sem pressa e sem medo de errar.', estanteCurto: 'Cada lugar é um mundo com três missões. Siga a trilha da vila.',
+    ato: 'Parte {n}', mundo: 'Mundo {n}', missoesDe: '{a} de {b} missões', travado: 'Conclua o mundo {n} para abrir', aberto: 'Aberto', completo: 'Completo',
+    gavetas: 'Na estante do telecentro', revisao: 'Revisão', revisaoTx: '{n} perguntas para hoje', revisaoNada: 'Nada para hoje', diario: 'Caderno de dicas', diarioTx: '{n} dicas anotadas',
+    conquistas: 'Selos', conquistasTx: '{a} de {b} selos', certificado: 'Certificado', certificadoTx: '{a}/{b} missões + projeto final', jaSei: 'Já sei um pouco', jaSeiTx: 'Teste rápido por parte',
+    projeto: 'Projeto final', projetoTx: 'Um dia digital em Igará',
+    sumario: 'Sumário', vaiSaber: 'Ao fim deste mundo você sabe', desafioAto: 'Desafio da parte', nova: 'Nova', emAndamento: 'Em andamento', concluida: 'Concluída', pulada: 'Liberada pelo teste',
+    jogar: 'Jogar', jogarDeNovo: 'Jogar de novo', retomar: 'Retomar', voltarEstante: 'Voltar ao mapa',
     passo: 'Passo {a} de {b}', verificar: 'Verificar', seguir: 'Seguir', pedirDica: 'Pedir dica', dicaN: 'Dica {a} de {b}', exemplo: 'Ver o raciocínio', comecarMissao: 'Começar a missão',
-    certo: 'Isso!', quase: 'Quase', ainda: 'Ainda não', escolhaUma: 'Escolha uma opção antes de verificar.', escolhaAlgo: 'Marque pelo menos uma opção.', classifiqueTodos: 'Escolha um grupo para cada item.', preenchaTudo: 'Preencha todas as células.', digiteNumero: 'Escreva um número, como 12 ou 12,5.', treineAntes: 'Rode os testes antes de verificar.', treineDeNovo: 'Você mudou os testes: rode de novo antes de verificar.',
+    certo: 'Isso!', quase: 'Quase', ainda: 'Ainda não', escolhaUma: 'Escolha uma opção antes de verificar.', escolhaAlgo: 'Marque pelo menos uma opção.', classifiqueTodos: 'Escolha um grupo para cada item.', preenchaTudo: 'Preencha todas as células.', digiteNumero: 'Escreva um número, como 12 ou 12,5.', treineAntes: 'Faça no aparelho antes de verificar.', treineDeNovo: 'Faça no aparelho antes de verificar.',
     certeza: 'Antes de verificar: quanta certeza você tem?', certeza1: 'Chute', certeza2: 'Acho que sim', certeza3: 'Tenho certeza',
     calibrou: 'Você tinha certeza e acertou: confiança bem calibrada.', surpresa: 'Você tinha certeza e não era isso. Ótimo: é a surpresa que mais ensina.',
-    casoNovo: 'Caso novo', casoNovoTx: 'Agora sem a lição: use o que a missão mostrou.', regraDiario: 'Para o diário', ideia: 'A ideia', termos: 'Palavras do caso',
-    fimTitulo: 'Missão concluída', fimXp: '+{n} XP', fimNivel: 'Marca da missão: {n}', nivel1: 'Com o raciocínio pronto', nivel2: 'Sem ajuda nas etapas', nivel3: 'Levou para um caso novo',
-    nivelExp1: 'Você usou o raciocínio pronto em alguma etapa. Volte depois e resolva sem ele para subir a marca (1 de 3).', nivelExp2: 'Resolveu as etapas sem ajuda. Acerte o caso novo sem ajuda para chegar a “Levou para um caso novo” (2 de 3).', nivelExp3: 'Marca 3 de 3: resolveu tudo e usou o que aprendeu num caso novo, sem ajuda.',
-    proxima: 'Próxima missão', paraEstante: 'Voltar ao mural', retomando: 'Você parou aqui da última vez.',
+    casoNovo: 'Situação nova', casoNovoTx: 'Agora sem a explicação: use o que a missão mostrou.', regraDiario: 'Para o caderno', ideia: 'A ideia', termos: 'Palavras novas',
+    fimTitulo: 'Missão concluída', fimXp: '+{n} XP', fimNivel: 'Marca da missão: {n}', nivel1: 'Com o passo a passo pronto', nivel2: 'Sem ajuda nas etapas', nivel3: 'Usou numa situação nova',
+    nivelExp1: 'Você usou o passo a passo pronto em alguma etapa. Volte depois e faça sem ele para subir a marca (1 de 3).', nivelExp2: 'Fez as etapas sem ajuda. Acerte a situação nova sem ajuda para chegar a “Usou numa situação nova” (2 de 3).', nivelExp3: 'Marca 3 de 3: fez tudo e usou o que aprendeu numa situação nova, sem ajuda.',
+    proxima: 'Próxima missão', paraEstante: 'Voltar ao mapa', retomando: 'Você parou aqui da última vez.',
     ordemCima: 'Subir', ordemBaixo: 'Descer', posicao: 'posição {a} de {b}',
     textoMaior: 'Texto maior', contraste: 'Mais contraste', animacoes: 'Animações', sons: 'Sons', metricas: 'Métricas anônimas', metricasTx: 'Ajudam a descobrir onde as pessoas travam. Nada que você digita sai do aparelho.',
     apagar: 'Apagar meu progresso neste aparelho', apagarQ: 'Tem certeza? Clique de novo para apagar.', apagado: 'Progresso apagado.', sim: 'Ligado', nao: 'Desligado', auto: 'Seguir o sistema',
-    quemGecko: 'Gecko, investigadora de defeitos', quemJuno: 'Juno, aprendiz', quemIris: 'Dra. Iris, mentora de qualidade',
-    rodape: 'Gecko.test faz parte da Code Fauna. Gratuito e de código aberto.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
+    quemCapybara: 'Capybara, vizinha paciente',
+    quemTonho: 'Seu Tonho, aprendiz aposentado',
+    quemJaci: 'Jaci, bibliotecária do telecentro',
+    rodape: 'Capybara.digital faz parte da Code Fauna. Gratuito e de código aberto.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
-    nivelNome1: 'Ovo na parede', nivelNome2: 'Filhote no rodapé', nivelNome3: 'Filhote na janela', nivelNome4: 'Lagartixa da lâmpada', nivelNome5: 'Lagartixa do teto', nivelNome6: 'Lagartixa do forro', nivelNome7: 'Lagartixa do Prisma',
+    nivelNome1: 'Capivara no capim', nivelNome2: 'Capivara na beira do rio', nivelNome3: 'Capivara da praça', nivelNome4: 'Capivara do telecentro', nivelNome5: 'Capivara da feira', nivelNome6: 'Capivara monitora', nivelNome7: 'Capivara de Igará',
   },
   en: {
-    titulo: 'Free software testing course, as a game · Gecko.test',
+    titulo: 'Free basic computer skills course, as a game · Capybara.digital',
     voltarCf: 'Back to Code Fauna', ajustes: 'Settings', fechar: 'Close', idioma: 'Language', inicio: 'Home',
-    lead: 'Products reach the Prisma Institute with vague symptoms: “sometimes the discount disappears”. With Gecko the lizard, you reproduce the failure, find the cause, write tests that really run against the code and prove the fix works, from the first ticket to the decision to ship.',
+    lead: 'In Igará, everyone needs to book appointments, send documents and talk to family without falling for scams. With Capybara, an unhurried capybara, you handle everyday digital situations on pretend devices where mistakes cost nothing, one step at a time.',
     comecar: 'Start the journey', continuar: 'Continue', continuarMissao: 'Continue: {m}', proximaMissao: 'Next mission:', primeiraVez: 'The first mission takes one minute.',
     xp: 'XP', nivel: 'Level', sequencia: 'Day streak', meta: 'Weekly goal', metaDias: '{a} of {b} days', semMeta: 'Set a goal',
-    estante: 'The investigation board', estanteTx: 'Each world is a card pinned to the board, tied to the next by thread. The 12 cards form 4 acts of 3 worlds, marked on the cork; the last mission of each act is a challenge. Finish both missions and the card gets the stamp.', leadCurto: 'Reproduce the failure, find the cause and prove the fix with tests that really run.', estanteCurto: 'Each card is a world with two missions. Follow the thread from top to bottom.',
-    ato: 'Act {n}', mundo: 'World {n}', missoesDe: '{a} of {b} missions', travado: 'Finish world {n} to open', aberto: 'Open', completo: 'Complete',
-    gavetas: 'Institute files', revisao: 'Review', revisaoTx: '{n} questions for today', revisaoNada: 'Nothing for today', diario: 'Rule journal', diarioTx: '{n} rules written down',
-    conquistas: 'Badges', conquistasTx: '{a} of {b} badges', certificado: 'Certificate', certificadoTx: '{a}/{b} missions + final project', jaSei: 'I know a bit', jaSeiTx: 'Quick test per act',
-    projeto: 'Final project', projetoTx: 'The test plan',
-    sumario: 'Contents', vaiSaber: 'By the end of this world you can', desafioAto: 'Act challenge', nova: 'New', emAndamento: 'In progress', concluida: 'Completed', pulada: 'Unlocked by the test',
-    jogar: 'Play', jogarDeNovo: 'Play again', retomar: 'Resume', voltarEstante: 'Back to the board',
+    estante: 'The Igará map', estanteTx: 'Each place in the village is a world with three missions. There are 12 places in 4 parts of 3; the last mission of each part is a challenge. Finish all three missions and the place lights up on the map.', leadCurto: 'Everyday digital situations, on simulated devices, with no rush and no fear of mistakes.', estanteCurto: 'Each place is a world with three missions. Follow the village path.',
+    ato: 'Part {n}', mundo: 'World {n}', missoesDe: '{a} of {b} missions', travado: 'Finish world {n} to open', aberto: 'Open', completo: 'Complete',
+    gavetas: 'On the telecentre shelf', revisao: 'Review', revisaoTx: '{n} questions for today', revisaoNada: 'Nothing for today', diario: 'Tips notebook', diarioTx: '{n} tips written down',
+    conquistas: 'Badges', conquistasTx: '{a} of {b} badges', certificado: 'Certificate', certificadoTx: '{a}/{b} missions + final project', jaSei: 'I know a bit', jaSeiTx: 'Quick test per part',
+    projeto: 'Final project', projetoTx: 'A digital day in Igará',
+    sumario: 'Contents', vaiSaber: 'By the end of this world you can', desafioAto: 'Part challenge', nova: 'New', emAndamento: 'In progress', concluida: 'Completed', pulada: 'Unlocked by the test',
+    jogar: 'Play', jogarDeNovo: 'Play again', retomar: 'Resume', voltarEstante: 'Back to the map',
     passo: 'Step {a} of {b}', verificar: 'Check', seguir: 'Continue', pedirDica: 'Get a hint', dicaN: 'Hint {a} of {b}', exemplo: 'See the reasoning', comecarMissao: 'Start the mission',
-    certo: 'That\'s it!', quase: 'Almost', ainda: 'Not yet', escolhaUma: 'Pick an option before checking.', escolhaAlgo: 'Mark at least one option.', classifiqueTodos: 'Pick a group for each item.', preenchaTudo: 'Fill in every cell.', digiteNumero: 'Type a number, such as 12 or 12.5.', treineAntes: 'Run the tests before checking.', treineDeNovo: 'You changed the tests: run them again before checking.',
+    certo: 'That\'s it!', quase: 'Almost', ainda: 'Not yet', escolhaUma: 'Pick an option before checking.', escolhaAlgo: 'Mark at least one option.', classifiqueTodos: 'Pick a group for each item.', preenchaTudo: 'Fill in every cell.', digiteNumero: 'Type a number, such as 12 or 12.5.', treineAntes: 'Do it on the device before checking.', treineDeNovo: 'Do it on the device before checking.',
     certeza: 'Before checking: how sure are you?', certeza1: 'Guess', certeza2: 'I think so', certeza3: 'I\'m sure',
     calibrou: 'You were sure and you were right: well-calibrated confidence.', surpresa: 'You were sure and it wasn\'t that. Great: this is the surprise that teaches most.',
-    casoNovo: 'New case', casoNovoTx: 'Now without the lesson: use what the mission showed.', regraDiario: 'For the journal', ideia: 'The idea', termos: 'Words in this case',
-    fimTitulo: 'Mission complete', fimXp: '+{n} XP', fimNivel: 'Mission mark: {n}', nivel1: 'With the ready-made reasoning', nivel2: 'No help on the steps', nivel3: 'Took it to a new case',
-    nivelExp1: 'You used the ready-made reasoning in some step. Come back later and solve it without it to raise the mark (1 of 3).', nivelExp2: 'You solved the steps on your own. Get the new case right without help to reach “Took it to a new case” (2 of 3).', nivelExp3: 'Mark 3 of 3: you solved everything and used what you learned in a new case, without help.',
-    proxima: 'Next mission', paraEstante: 'Back to the board', retomando: 'You stopped here last time.',
+    casoNovo: 'New situation', casoNovoTx: 'Now without the explanation: use what the mission showed.', regraDiario: 'For the notebook', ideia: 'The idea', termos: 'New words',
+    fimTitulo: 'Mission complete', fimXp: '+{n} XP', fimNivel: 'Mission mark: {n}', nivel1: 'With the ready-made walkthrough', nivel2: 'No help on the steps', nivel3: 'Used it in a new situation',
+    nivelExp1: 'You used the ready-made walkthrough in some step. Come back later and do it without it to raise the mark (1 of 3).', nivelExp2: 'You did the steps without help. Get the new situation right without help to reach “Used it in a new situation” (2 of 3).', nivelExp3: 'Mark 3 of 3: you did everything and used what you learned in a new situation, without help.',
+    proxima: 'Next mission', paraEstante: 'Back to the map', retomando: 'You stopped here last time.',
     ordemCima: 'Move up', ordemBaixo: 'Move down', posicao: 'position {a} of {b}',
     textoMaior: 'Larger text', contraste: 'More contrast', animacoes: 'Animations', sons: 'Sounds', metricas: 'Anonymous metrics', metricasTx: 'They help find where people get stuck. Nothing you type leaves your device.',
     apagar: 'Delete my progress on this device', apagarQ: 'Are you sure? Click again to delete.', apagado: 'Progress deleted.', sim: 'On', nao: 'Off', auto: 'Follow the system',
-    quemGecko: 'Gecko, defect investigator', quemJuno: 'Juno, apprentice', quemIris: 'Dr. Iris, quality mentor',
-    rodape: 'Gecko.test is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
+    quemCapybara: 'Capybara, patient neighbour',
+    quemTonho: 'Seu Tonho, retired learner',
+    quemJaci: 'Jaci, telecentre librarian',
+    rodape: 'Capybara.digital is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'Could not open the game. Try reloading the page.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
-    nivelNome1: 'Egg on the wall', nivelNome2: 'Hatchling by the baseboard', nivelNome3: 'Hatchling at the window', nivelNome4: 'Gecko by the lamp', nivelNome5: 'Ceiling gecko', nivelNome6: 'Rafter gecko', nivelNome7: 'Prisma wall gecko',
+    nivelNome1: 'Capybara in the grass', nivelNome2: 'Capybara by the river', nivelNome3: 'Square capybara', nivelNome4: 'Telecentre capybara', nivelNome5: 'Market capybara', nivelNome6: 'Monitor capybara', nivelNome7: 'Capybara of Igará',
   },
 };
 
@@ -84,8 +88,8 @@ export function t(chave, vars) {
   return s;
 }
 
-// nomes dos mundos em português (os do GDD seguem em inglês, mostrados como subtítulo)
+// nomes dos mundos (os mesmos lugares da ementa e do mapa de Igará)
 export const NOME_MUNDO = [
-  ['Observar', 'Observe'], ['Especificar', 'Specify'], ['Limites', 'Boundaries'], ['Unidade', 'Unit'], ['Dublês', 'Doubles'], ['Integração', 'Integration'],
-  ['Jornada', 'Journey'], ['Design', 'Design'], ['Regressão', 'Regression'], ['Desempenho', 'Performance'], ['Confiabilidade', 'Reliability'], ['Liberação', 'Release']];
+  ['Começar', 'Getting started'], ['Arquivos', 'Files'], ['Internet', 'Web'], ['E-mail', 'Email'], ['Documentos', 'Documents'], ['Planilhas', 'Spreadsheets'],
+  ['Nuvem', 'Cloud'], ['Senhas', 'Passwords'], ['Serviços', 'Services'], ['Golpes', 'Scams'], ['Checar', 'Fact-check'], ['IA', 'AI']];
 export const nomeMundo = n => L(...NOME_MUNDO[n - 1]);

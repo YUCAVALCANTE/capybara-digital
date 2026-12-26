@@ -1,5 +1,5 @@
-// Gecko.test: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
-const CHAVE = 'gecko-test:v1';
+// Capybara.digital: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
+const CHAVE = 'capybara-digital:v1';
 const VERSAO = 1;
 
 const novo = () => ({

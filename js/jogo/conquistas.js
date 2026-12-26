@@ -1,4 +1,4 @@
-// Gecko.test: carimbos. Celebram o que o próprio jogo consegue observar (fechar um ato, resolver casos novos
+// Capybara.digital: selos. Celebram o que o próprio jogo consegue observar (fechar uma parte, resolver situações novas
 // sem ajuda, revisar, ter certeza e acertar). Não liberam nada: XP não substitui domínio (GDD).
 import { L } from './i18n.js';
 import { h } from './ui.js';
@@ -6,17 +6,17 @@ import { h } from './ui.js';
 const feitas = (st, ids) => ids.filter(id => st.missoes[id]?.concluida).length;
 const doAto = (n, nome, icon) => ({
   id: `ato-${n}`, icone: icon, nome,
-  desc: { pt: `Concluir todas as missões do ato ${n}.`, en: `Complete every mission in act ${n}.` },
+  desc: { pt: `Concluir todas as missões da parte ${n}.`, en: `Complete every mission in part ${n}.` },
   medir: (C, st) => { const ids = C.mundos.filter(m => m.ato === n).flatMap(m => m.missoes); return [feitas(st, ids), ids.length]; },
 });
 export const CONQUISTAS = [
-  { id: 'primeira', icone: 'lupa', nome: { pt: 'Primeira pista', en: 'First clue' }, desc: { pt: 'Concluir a primeira missão.', en: 'Complete the first mission.' },
+  { id: 'primeira', icone: 'lupa', nome: { pt: 'Primeiro passo', en: 'First step' }, desc: { pt: 'Concluir a primeira missão.', en: 'Complete the first mission.' },
     medir: (C, st) => [Math.min(1, feitas(st, C.ordem)), 1] },
-  doAto(1, { pt: 'Reconhecer', en: 'Recognise' }, 'olho'),
-  doAto(2, { pt: 'Construir', en: 'Build' }, 'blocos'),
-  doAto(3, { pt: 'Diagnosticar', en: 'Diagnose' }, 'alvo'),
-  doAto(4, { pt: 'Defender', en: 'Defend' }, 'escudo'),
-  { id: 'transferir', icone: 'pena', nome: { pt: 'Caso novo, sem ajuda', en: 'New case, no help' }, desc: { pt: 'Resolver 6 casos novos sem pedir dica.', en: 'Solve 6 new cases without a hint.' },
+  doAto(1, { pt: 'Descobrir', en: 'Discover' }, 'olho'),
+  doAto(2, { pt: 'Praticar', en: 'Practise' }, 'blocos'),
+  doAto(3, { pt: 'Investigar', en: 'Investigate' }, 'alvo'),
+  doAto(4, { pt: 'Entregar', en: 'Deliver' }, 'escudo'),
+  { id: 'transferir', icone: 'pena', nome: { pt: 'Situação nova, sem ajuda', en: 'New situation, no help' }, desc: { pt: 'Resolver 6 situações novas sem pedir dica.', en: 'Solve 6 new situations without a hint.' },
     medir: (C, st) => [Math.min(6, Object.values(st.missoes).filter(m => m.transf && !m.transf.demo && !m.transf.pista).length), 6] },
   { id: 'calibrado', icone: 'alvo', nome: { pt: 'Certeza calibrada', en: 'Calibrated confidence' }, desc: { pt: 'Marcar “Tenho certeza” e acertar 5 vezes.', en: 'Pick “I\'m sure” and be right 5 times.' },
     medir: (C, st) => [Math.min(5, Object.values(st.missoes).flatMap(m => Object.values(m.previsoes || {})).filter(p => p?.certeza === 3 && p.acertou).length), 5] },
@@ -24,7 +24,7 @@ export const CONQUISTAS = [
     medir: (C, st) => [Math.min(5, (st.revisoes || []).length), 5] },
   { id: 'sequencia', icone: 'fogo', nome: { pt: 'Três dias seguidos', en: 'Three days in a row' }, desc: { pt: 'Jogar em 3 dias seguidos.', en: 'Play on 3 days in a row.' },
     medir: (C, st) => { let m = 0, run = 0, ant = null; for (const d of st.dias) { run = ant === d - 1 ? run + 1 : 1; ant = d; m = Math.max(m, run); } return [Math.min(3, m), 3]; } },
-  { id: 'projeto', icone: 'balanca', nome: { pt: 'Plano aprovado', en: 'Plan approved' }, desc: { pt: 'Ter o plano de testes da Agenda Prisma aprovado.', en: 'Get the Prisma Diary test plan approved.' },
+  { id: 'projeto', icone: 'balanca', nome: { pt: 'Dia digital completo', en: 'Digital day complete' }, desc: { pt: 'Passar no projeto final, Um dia digital em Igará.', en: 'Pass the final project, A digital day in Igará.' },
     medir: (C, st) => [st.missoes['projeto-final']?.concluida ? 1 : 0, 1] },
 ];
 

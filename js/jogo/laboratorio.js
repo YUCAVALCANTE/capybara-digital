@@ -55,7 +55,7 @@ export function laboratorio(ex) {
   const lista = h('ul', { class: 'lab-metas-lista' });
   const metas = h('div', { class: 'lab-metas', role: 'group', 'aria-label': L('Metas do laboratório', 'Lab goals') },
     h('p', { class: 'lab-metas-tit' }, L('O que fazer', 'What to do')), lista);
-  const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
+  const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); avisou = false; for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
   const raiz = h('div', { class: 'lab' }, metas, tela, recado);
   let avisou = false;
 
@@ -333,7 +333,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         h('ul', { class: 'mail-disp' }, e.arquivos.map(x => h('li', {}, btn(h('span', {}, ico(M.tipoArq(x)), `${x.nome} · ${M.tamanhoTx(x.tam || 0)}`), () => disparar({ a: 'anexar', nome: x.nome }), { 'data-k': `ax-${x.nome}`, disabled: r.anexos.some(y => y.nome === x.nome), 'aria-label': `${L('Anexar', 'Attach')} ${x.nome}, ${M.tamanhoTx(x.tam || 0)}` }))))),
       h('div', { class: 'mail-acoes' }, h('button', { type: 'submit', class: 'lab-btn forte', 'data-k': 'enviar' }, L('Enviar', 'Send')), btn(L('Descartar', 'Discard'), () => disparar({ a: 'descartar' }))));
   } else if (pasta === 'enviados') {
-    centro = h('div', { class: 'mail-lista' }, e.enviados.length ? h('ul', {}, e.enviados.map(r => h('li', { class: 'mail-item' }, h('b', {}, L('Para: ', 'To: '), r.para || '—'), r.cc ? ` · Cc: ${r.cc}` : '', r.cco ? L(` · Cco: ${M.listaEmails(r.cco).length} pessoas`, ` · Bcc: ${M.listaEmails(r.cco).length} people`) : '', h('span', {}, ` · ${r.assunto}`), r.anexos.length ? ` · 📎 ${r.anexos.map(x => x.nome).join(', ')}` : ''))) : h('p', { class: 'lab-ajuda' }, L('Nada enviado ainda.', 'Nothing sent yet.')));
+    centro = h('div', { class: 'mail-lista' }, e.enviados.length ? h('ul', {}, e.enviados.map(r => h('li', { class: 'mail-item' }, h('b', {}, L('Para: ', 'To: '), r.para || '—'), r.cc ? ` · Cc: ${r.cc}` : '', r.cco ? L(` · Cco: ${M.listaEmails(r.cco).length} pessoas`, ` · Bcc: ${M.listaEmails(r.cco).length} people`) : '', h('span', {}, ` · ${r.assunto}`), r.anexos.length ? L(` · anexo: ${r.anexos.map(x => x.nome).join(', ')}`, ` · attached: ${r.anexos.map(x => x.nome).join(', ')}`) : ''))) : h('p', { class: 'lab-ajuda' }, L('Nada enviado ainda.', 'Nothing sent yet.')));
   } else {
     const leitura = aberta ? h('article', { class: 'mail-ler', 'aria-label': tx(aberta.assunto) },
       h('h3', {}, tx(aberta.assunto)),

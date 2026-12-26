@@ -1,18 +1,18 @@
-// Gecko.test: a Gecko viva, impressa em riso. Três poses do mesmo desenho (corpo, feliz e pensa) empilhadas;
-// o CSS troca a pose com um esmaecido curto e faz a respiração e o piscar da cauda. Com "reduzir movimento" só troca a pose.
-// feliz: cabeça erguida, lupa no alto. pensa: cabeça inclinada, lupa baixa, cauda em interrogação (passa sozinha).
-// murcha (erro): volta para a pose pensativa, sem festa.
+// Capybara.digital: a Capybara viva, pintada em guache. Três poses do mesmo desenho (corpo, feliz e pensa) empilhadas;
+// o CSS troca a pose com um esmaecido curto e faz a respiração e a mexerica balançar. Com "reduzir movimento" só troca a pose.
+// feliz: cabeça erguida, olhos fechados de contente. pensa: cabeça inclinada (passa sozinha).
+// murcha (erro): volta para a pose pensativa, sem festa e sem bronca.
 import { h } from './ui.js';
 
 const ESTADOS = ['feliz', 'pensa', 'murcha'];
 
-export function geckoVivo({ classe = '' } = {}) {
-  const pose = n => h('img', { class: `gk-${n}`, src: `img/gecko-${n}.webp`, alt: '', width: 560, height: 760, decoding: 'async' });
-  const el = h('div', { class: `gecko-vivo ${classe}`, 'aria-hidden': 'true' }, h('div', { class: 'gk-respira' }, ['corpo', 'feliz', 'pensa'].map(pose)));
+export function capyVivo({ classe = '' } = {}) {
+  const pose = n => h('img', { class: `cp-${n}`, src: `img/capybara-${n}.webp`, alt: '', width: 615, height: 450, decoding: 'async' });
+  const el = h('div', { class: `capy-vivo ${classe}`, 'aria-hidden': 'true' }, h('div', { class: 'cp-respira' }, ['corpo', 'feliz', 'pensa'].map(pose)));
   let tempo = null, vez = 0;
   // só aparece quando as três poses carregaram: nunca um quadro vazio no meio da troca
-  el.classList.add('gk-esperando');
-  Promise.all([...el.querySelectorAll('img')].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => el.classList.remove('gk-esperando'));
+  el.classList.add('cp-esperando');
+  Promise.all([...el.querySelectorAll('img')].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => el.classList.remove('cp-esperando'));
   return {
     el,
     reagir(tipo) {

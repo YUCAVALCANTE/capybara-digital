@@ -1,11 +1,11 @@
-// Gecko.test: revisão espaçada (caixas de Leitner) com os cartões das missões já concluídas.
+// Capybara.digital: revisão espaçada (caixas de Leitner) com os cartões das missões já concluídas.
 // Acertar de primeira empurra o cartão para mais longe (1, 3, 7, 16 e 35 dias); errar a traz de volta para amanhã.
 import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
-import { geckoVivo } from './mascote.js';
+import { capyVivo } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 
@@ -36,7 +36,7 @@ export function telaRevisao(C, raiz) {
   const treino = !dev.length;
   const fila = (treino ? itensDisponiveis(C).sort(() => Math.random() - 0.5) : dev).slice(0, POR_SESSAO);
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar a revisão', 'Close the review') });
-  const vivo = geckoVivo({ classe: 'no-palco' });
+  const vivo = capyVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
@@ -92,7 +92,7 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'fim-xp' }, L(`${acertos} de ${fila.length} de primeira`, `${acertos} of ${fila.length} on the first try`)),
       h('p', { class: 'small' }, L('As que você errou voltam amanhã; as certas, daqui a mais tempo.', 'The ones you missed come back tomorrow; the right ones, later on.')));
     vivo.reagir('feliz');
-    dizer(L('Teste de regressão vale para a memória também: revisar é rodar a suíte de novo.', 'Regression testing works for memory too: reviewing is running the suite again.'));
+    dizer(L('Memória é como pasta bem arrumada: quem volta nela de vez em quando acha tudo rapidinho.', 'Memory is like a tidy folder: visit it now and then and you find everything quickly.'));
     limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();
   }

@@ -1,4 +1,4 @@
-// Gecko.test: peças de tela (HTML e SVG sem innerHTML; o texto do conteúdo nunca vira HTML).
+// Capybara.digital: peças de tela (HTML e SVG sem innerHTML; o texto do conteúdo nunca vira HTML).
 import { t, tx, L } from './i18n.js';
 
 export function h(tag, attrs = {}, ...filhos) {
@@ -61,15 +61,14 @@ export function ricoBlocos(o, attrs = {}) {
   return el;
 }
 
-const QUEM = { gecko: 'quemGecko', juno: 'quemJuno', iris: 'quemIris' };
-export const nomeQuem = q => t(QUEM[q] || 'quemGecko');
-export const retrato = (quem, classe = '') => h('img', { class: `retrato ${classe}`, src: `img/retrato-${quem}.webp`, alt: '', width: 72, height: 72 });
+const QUEM = { capybara: 'quemCapybara', tonho: 'quemTonho', jaci: 'quemJaci' };
+export const nomeQuem = q => t(QUEM[q] || 'quemCapybara');
+export const retrato = (quem, classe = '') => h('img', { class: `retrato ${classe}`, src: `img/retrato-${QUEM[quem] ? quem : 'capybara'}.webp`, alt: '', width: 72, height: 72 });
 
-// Fala de um personagem: o retrato impresso em riso e uma ficha de papel ao lado
-export const CORPO = { gecko: ['gecko-corpo.webp', 560, 760], juno: ['juno-corpo.webp', 560, 300], iris: ['iris-corpo.webp', 1060, 320] };
+// Fala de um personagem: o retrato redondo pintado e um bilhete de papel ao lado
 export function fala(quem, ...conteudo) {
-  const src = `retrato-${CORPO[quem] ? quem : 'gecko'}.webp`, w = 110, ht = 110;
-  return h('div', { class: `fala fala-${quem}` }, h('img', { class: 'fala-corpo', src: `img/${src}`, alt: '', width: w, height: ht }), h('div', { class: 'fala-lamina' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
+  const q = QUEM[quem] ? quem : 'capybara';
+  return h('div', { class: `fala fala-${q}` }, h('img', { class: 'fala-corpo', src: `img/retrato-${q}.webp`, alt: '', width: 96, height: 96 }), h('div', { class: 'fala-lamina' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
 }
 
 export const numeroBR = n => String(n).replace('.', L(',', '.'));
@@ -79,5 +78,5 @@ export const rodape = () => h('footer', { class: 'rodape' },
   h('p', {}, t('rodape')),
   // o mesmo rodapé do jogo, da ementa, das aulas e da 404
   h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos da Code Fauna', 'All Code Fauna games')), h('a', { href: 'ementa/' }, t('ementa')),
-    h('a', { href: 'https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md' }, L('Documento de design (GDD)', 'Design document (GDD)')), h('a', { href: 'https://github.com/YUCAVALCANTE/gecko-test' }, t('codigo')),
+    h('a', { href: 'https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/capybara-digital.md' }, L('Documento de design (GDD)', 'Design document (GDD)')), h('a', { href: 'https://github.com/YUCAVALCANTE/capybara-digital' }, t('codigo')),
     h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso'))));
