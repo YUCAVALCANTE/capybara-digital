@@ -66,7 +66,7 @@ M.append(missao("m04a", 4, L("Mensagens: WhatsApp e e-mail", "Messages: WhatsApp
      [meta(L("Ver o **endereço** de quem mandou o e-mail do bloqueio", "See the **address** of who sent the blocking email"), ["viuRemetente", "b1"]),
       meta(L("Mandar o e-mail falso para o **spam**", "Send the fake email to **spam**"), ["naPasta", "b1", "spam"]),
       meta(L("Deixar o e-mail verdadeiro na caixa de entrada", "Keep the real email in the inbox"), ["naoNaPasta", "b2", "spam"]),
-      meta(L("Não tocar no link do e-mail falso", "Don't tap the fake email's link"), ["naoClicouLink", "b1"])],
+      meta(L("Não tocar no link do e-mail falso", "Don't tap the fake email's link"), ["clicouLink", "b1"], nao=True, alerta=L("o link levava a uma página que imita o banco e pede a senha.", "the link led to a page imitating the bank that asks for the password."))],
      [{"a": "abrir", "id": "b1"}, {"a": "remetente", "id": "b1"}, {"a": "spam", "id": "b1"}],
      L("Os dois dizem “Banco do Povo”, porque o nome exibido qualquer um escreve. O endereço entrega: **bancodopovo-seguranca.top** não é **bancodopovo.com.br**. Somado à pressa (“2 horas”) e ao link para “atualizar dados”, é golpe. Spam nele, e o extrato verdadeiro fica onde está.",
        "Both say “People's Bank”, because anyone can write the display name. The address gives it away: **bancodopovo-seguranca.top** is not **bancodopovo.com.br**. Add the rush (“2 hours”) and the link to “update details”, and it's a scam. Spam it, and the real statement stays where it is."),

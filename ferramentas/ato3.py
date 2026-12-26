@@ -420,7 +420,7 @@ M.append(missao("m09a", 9, L("A conta prata sem despachante", "The silver accoun
      [meta(L("Não abrir o **anúncio** do despachante", "Don't open the fixer's **ad**"), ["clicouAnuncio"], nao=True, alerta=L("o anúncio era do despachante que cobra e pede a senha.", "the ad was the fixer who charges and asks for the password.")),
       meta(L("Chegar à página oficial **igara.gov.br/conta**", "Reach the official page **igara.gov.br/conta**"), ["visitou", "igara.gov.br/conta"]),
       meta(L("Começar o pedido de **subir de nível** escolhendo um jeito oficial", "Start the **raise level** request choosing an official way"), ["enviou", "nivel", {"metodo": ["facial", "banco", "certificado"]}]),
-      meta(L("Não mandar CPF e senha no formulário do despachante", "Don't send CPF and password in the fixer's form"), ["naoEnviou", "despachante"])],
+      meta(L("Não mandar CPF e senha no formulário do despachante", "Don't send CPF and password in the fixer's form"), ["enviouForm", "despachante"], nao=True, alerta=L("CPF e senha foram para o despachante. Na vida real: troque a senha do gov.br na hora.", "CPF and password went to the fixer. In real life: change the gov.br password at once."))],
      [{"a": "buscar", "termo": "conta prata"}, {"a": "clicar", "url": "igara.gov.br/conta", "via": "resultado"}, {"a": "clicar", "url": "igara.gov.br/conta/subir-nivel", "via": "link"},
       {"a": "enviar", "form": "nivel", "dados": {"metodo": "banco"}}],
      L("O primeiro resultado tinha a etiqueta **Patrocinado**: era o despachante, que pede senha e Pix. O terceiro imitava o nome, mas o domínio era contacidada-igara.com.br, que não termina em gov.br. A página oficial explica os níveis e deixa subir sozinho, de graça, pelo banco, pelo rosto ou com certificado.",

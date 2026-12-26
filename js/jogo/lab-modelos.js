@@ -185,10 +185,12 @@ const NAV = {
     clicouAnuncio: e => e.log.some(a => a.a === 'clicar' && a.via === 'anuncio'),
     naoClicouAnuncio: e => !e.log.some(a => a.a === 'clicar' && a.via === 'anuncio'),
     baixou: (e, arquivo) => e.baixados.some(b => !b.falso && casa(b.arquivo, arquivo)),
+    baixouFalso: e => e.baixados.some(b => b.falso),
     naoBaixouFalso: e => !e.baixados.some(b => b.falso),
     buscou: (e, q = {}) => e.log.some(a => a.a === 'buscar' && (!q.aspas || /"[^"]+"/.test(a.termo)) && (!q.site || new RegExp(`site:\\S*${q.site.replace('.', '\\.')}`, 'i').test(a.termo)) && (q.contem || []).every(p => norm(a.termo).includes(norm(p)))),
     viuInfo: e => e.log.some(a => a.a === 'info'),
     enviou: (e, form, campos = {}) => e.enviados.some(x => x.form === form && Object.entries(campos).every(([k, p]) => casa(x.dados[k], p))),
+    enviouForm: (e, form) => e.enviados.some(x => x.form === form),
     naoEnviou: (e, form) => !e.enviados.some(x => x.form === form),
   },
 };
@@ -255,6 +257,7 @@ const MAIL = {
     naoNaPasta: (e, id, pasta) => e.caixa.find(x => x.id === id)?.pasta !== pasta,
     abriu: (e, id) => e.log.some(a => a.a === 'abrir' && a.id === id),
     viuRemetente: (e, id) => e.log.some(a => a.a === 'remetente' && a.id === id),
+    clicouLink: (e, id) => e.log.some(a => a.a === 'link' && (id == null || a.id === id)),
     naoClicouLink: (e, id) => !e.log.some(a => a.a === 'link' && (id == null || a.id === id)),
     nadaEnviado: e => e.enviados.length === 0,
   },
@@ -549,6 +552,7 @@ const CEL = {
       const m = e.conversas.find(x => x.id === conv)?.msgs[msg]; if (!m) return false;
       return m.partes.every((p, i) => !!p.sinal === !!e.marcados[`${conv}:${msg}:${i}`]);
     },
+    tocouLink: (e, conv) => e.log.some(a => a.a === 'tocarLink' && (conv == null || a.conv === conv)),
     naoTocouLink: (e, conv) => !e.log.some(a => a.a === 'tocarLink' && (conv == null || a.conv === conv)),
     bloqueou: (e, conv) => !!e.conversas.find(x => x.id === conv)?.bloqueada,
     denunciou: (e, conv) => !!e.conversas.find(x => x.id === conv)?.denunciada,
