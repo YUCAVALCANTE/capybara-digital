@@ -67,7 +67,7 @@ def fazer_mapa():
     pos = {}
     for nome, fn, w in (("mapa-vila", mapa.mapa_computador, 1600), ("mapa-vila-cel", mapa.mapa_celular, 800)):
         f, vb, pontos = fn()
-        salvar_webp(pintar(f, vb, w, fundo=(0xe6, 0xe6, 0xc8), textura=.2).convert("RGB"), IMG / f"{nome}.webp", q=84)
+        salvar_webp(pintar(f, vb, w, fundo=(0xe6, 0xe6, 0xc8), escala_traco=1.15, textura=.45).convert("RGB"), IMG / f"{nome}.webp", q=84)
         pos[nome] = {"proporcao": f"{vb[2]}/{vb[3]}",
                      "lugares": {str(n): [round(x / vb[2] * 100, 2), round(y / vb[3] * 100, 2)] for n, (x, y) in pontos.items()}}
         print(f"{nome}.webp")
@@ -107,7 +107,7 @@ def fazer_icones():
 def fazer_lugares():
     import lugares
     for n, fn in lugares.LUGARES.items():
-        im = pintar(fn(), lugares.RECORTE, 1200, fundo=FUNDO_SALA, textura=.6).convert("RGB")
+        im = pintar(fn(), lugares.RECORTE, 1200, fundo=FUNDO_SALA, escala_traco=1.3, textura=1.0).convert("RGB")
         salvar_webp(im, IMG / f"lugar-{n:02d}.webp", q=82)
     print("lugar-01..12.webp")
 

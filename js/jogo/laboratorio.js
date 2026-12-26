@@ -219,7 +219,7 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
   const busca = h('input', { type: 'search', class: 'arq-busca', 'data-k': 'busca', value: e.busca, placeholder: L('Buscar pelo nome', 'Search by name'), 'aria-label': L('Buscar arquivos pelo nome', 'Search files by name'),
     onkeydown: ev => { if (ev.key === 'Enter') disparar({ a: 'buscar', termo: ev.target.value }); }, onsearch: ev => disparar({ a: 'buscar', termo: ev.target.value }) });
   const chk = nid('ext');
-  return janela(L('Arquivos', 'Files'),
+  return janela(L('Explorador de arquivos', 'File Explorer'),
     h('div', { class: 'arq-barra' },
       btn(h('span', {}, '↑ ', L('Subir', 'Up')), () => disparar({ a: 'subir', via: 'botao' }), { disabled: pasta.id === 'raiz' && !e.busca, 'data-k': 'subir', 'aria-label': L('Subir uma pasta', 'Up one folder') }),
       h('nav', { class: 'arq-caminho', 'aria-label': L('Caminho da pasta', 'Folder path') }, h('ol', {}, caminho.map((n, i) => h('li', {}, i < caminho.length - 1
@@ -363,7 +363,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         btn(L('Responder a todos', 'Reply all'), () => disparar({ a: 'responderTodos', id: aberta.id }, { foco: 'corpo' }), { 'data-k': 'respT' }),
         btn(L('Encaminhar', 'Forward'), () => disparar({ a: 'encaminhar', id: aberta.id }, { foco: 'para' }), { 'data-k': 'enc' }),
         pasta === 'spam' ? btn(L('Não é spam', 'Not spam'), () => disparar({ a: 'naoSpam', id: aberta.id }), { 'data-k': 'nspam' }) : btn(L('Marcar como spam', 'Mark as spam'), () => disparar({ a: 'spam', id: aberta.id }), { 'data-k': 'spam' }),
-        btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : (msgs.length ? h('div', { class: 'mail-vazio' }, h('span', { class: 'ico ico-balao', 'aria-hidden': 'true' }), h('p', {}, L('Toque numa mensagem da lista para ler aqui.', 'Tap a message in the list to read it here.'))) : null);
+        btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : (msgs.length ? h('div', { class: 'mail-vazio' }, h('span', { class: 'ico ico-balao', 'aria-hidden': 'true' }), h('p', {}, (matchMedia('(pointer: coarse)').matches ? L('Toque numa mensagem da lista para ler aqui.', 'Tap a message in the list to read it here.') : L('Clique numa mensagem da lista para ler aqui.', 'Click a message in the list to read it here.')))) : null);
     centro = h('div', { class: 'mail-centro' },
       h('ul', { class: 'mail-lista', 'aria-label': L('Mensagens', 'Messages') }, msgs.length ? msgs.map(m => h('li', {}, h('button', { type: 'button', class: `mail-item${m.lida ? '' : ' nova'}${e.aberta === m.id ? ' sel' : ''}`, 'data-k': `m-${m.id}`, 'aria-pressed': String(e.aberta === m.id), onclick: () => disparar({ a: 'abrir', id: m.id }, { foco: 'rem' }) },
         h('span', { class: 'mail-avatar', 'aria-hidden': 'true' }, (tx(m.de.nome).trim()[0] || '?').toUpperCase()), h('b', {}, tx(m.de.nome)), h('span', { class: 'mail-ass' }, tx(m.assunto)),
@@ -371,7 +371,8 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         : h('li', { class: 'lab-ajuda' }, L('Nenhuma mensagem aqui.', 'No messages here.'))),
       leitura);
   }
-  return janela([L('E-mail', 'Email'), h('span', { class: 'tit-extra' }, ` · ${e.eu}`)], h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
+  const dominioMail = (String(e.eu).split('@')[1] || 'correio.igara.net');
+  return janela([L('E-mail', 'Email'), h('span', { class: 'tit-extra' }, ` · ${e.eu}`)], h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://${dominioMail}`), h('span', { class: 'url-caminho' }, '/entrada')), h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
 }
 
 // =================================================================== documento
@@ -501,7 +502,7 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
   const cod = h('input', { type: 'text', inputmode: 'numeric', 'data-k': 'codigo', autocomplete: 'one-time-code' });
   const dominio = M.norm(tx(e.servico).replace(/\(.*?\)/g, '')).replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '') || 'conta';
   return janela([L('Segurança da conta', 'Account security'), h('span', { class: 'tit-extra' }, ` · ${tx(e.servico)}`)],
-    h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://conta.${dominio}.com.br/seguranca`)),
+    h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://${dominio}.net`), h('span', { class: 'url-caminho' }, '/conta/seguranca')),
     h('p', { class: 'conta-trilha' }, L('Conta', 'Account'), h('span', { 'aria-hidden': 'true' }, ' › '), h('b', {}, L('Segurança', 'Security'))),
     h('div', { class: 'conta-app' },
     e.alertas.length ? sec(L('Alertas', 'Alerts'), e.alertas.map(a => h('div', { class: `nav-aviso ${a.resposta ? '' : 'perigo'}` }, rico(a.t, 'p'),

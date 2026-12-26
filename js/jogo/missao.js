@@ -45,7 +45,14 @@ export function telaMissao(C, raiz, id) {
     let lista = todos;
     if (ex) {
       const alvo = textoDe(ex).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      lista = todos.filter(tm => { const r = raiz4(tx(tm.t)); return r.length && r.every(p => alvo.includes(p)); });
+      // palavras curtas (Cc, Cco, PDF) só valem inteiras; as longas, pela raiz de 5 letras
+      const curtas = w => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(p => p.length >= 2 && p.length <= 3);
+      const temCurta = (p, txt) => new RegExp(`(^|[^a-z0-9])${p}([^a-z0-9]|$)`).test(txt);
+      const casa = (tm, txt) => { const r = raiz4(tx(tm.t)), c = curtas(tx(tm.t)); return (r.length || c.length) && r.every(p => txt.includes(p)) && c.every(p => temCurta(p, txt)); };
+      lista = todos.filter(tm => casa(tm, alvo));
+      // o termo que aparece no próprio enunciado vem primeiro: é a palavra-chave do caso
+      const enun = textoDe([ex.enunciado, (ex.metas || []).map(m => m.t)]).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      lista.sort((a, b) => Number(casa(b, enun)) - Number(casa(a, enun)));
       // nenhum termo inteiro na etapa: vale o que tem ao menos uma palavra dela ("valor-limite" numa pergunta sobre fronteiras e valores)
       if (!lista.length) lista = todos.filter(tm => raiz4(tx(tm.t)).some(p => alvo.includes(p)));
       if (!lista.length && ex.tipo === 'lab') lista = todos; // no laboratório as palavras do caso servem ao aparelho inteiro

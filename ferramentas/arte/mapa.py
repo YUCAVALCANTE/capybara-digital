@@ -72,8 +72,8 @@ def mapa_computador():
     # manchas de capim mais escuro, pinceladas largas
     for x, y in ((60, 120), (250, 330), (700, 300), (880, 140), (180, 720), (760, 720), (400, 520), (560, 90)):
         f.append(pincel(f"M{x-40} {y} q40 -10 80 0", "#c9cc98", 18, op=.7))
-    f.append(pincel(RIO, "#7fb0b5", 70, "butt"))
-    f.append(pincel(RIO, "#a9cfd3", 56, "butt"))
+    f.append(pincel(RIO, "#8aa9a6", 70, "butt"))
+    f.append(pincel(RIO, "#b4c9c4", 56, "butt"))
     f.append(T("M474 40 q-6 20 2 40 M486 300 q-8 30 0 60 M466 560 q8 30 -2 60", "#ecf4f2", 2.6))
     f += [vitoria(462, 300), vitoria(490, 480, .9), vitoria(470, 650), vitoria(452, 520, .7)]
     f += canoa(482, 400, 1.5)
@@ -100,8 +100,8 @@ def mapa_celular():
     W, H = 390, 912
     f = fundo(W, H, [("M-10 200 C120 176 240 226 400 196 V922 H-10Z", "#dcdcb4"),
                      ("M-10 660 C120 636 240 686 400 656 V922 H-10Z", "#d0d2a4")])
-    f.append(pincel(RIO_C, "#7fb0b5", 66, "butt"))
-    f.append(pincel(RIO_C, "#a9cfd3", 54, "butt"))
+    f.append(pincel(RIO_C, "#8aa9a6", 66, "butt"))
+    f.append(pincel(RIO_C, "#b4c9c4", 54, "butt"))
     f += [vitoria(180, 486), vitoria(300, 470), vitoria(250, 490, .7)]
     f += canoa(130, 482, 1.2)
     f.append(pincel(TRILHA_C, "#b87a55", 30, op=.8))

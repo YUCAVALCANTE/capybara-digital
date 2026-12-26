@@ -136,7 +136,10 @@ function telaInicio() {
     pasta('#/conquistas', 'selos', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     pasta('#/diagnostico', 'teste', t('jaSei'), t('jaSeiTx')),
     pasta('#/certificado', 'certificado', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
-  limpar(raiz).append(h('div', { class: 'casa' }, entrada, placar, mapaVila(), arquivo, rodape()));
+  // antes da primeira missão, números zerados não ajudam: a caderneta vira uma linha e o mapa vem logo depois da capa
+  const placarNovo = h('p', { class: 'placar-novo' }, h('img', { src: 'img/selo-dia.webp', alt: '', width: 64, height: 64 }),
+    h('b', {}, `${t('nivel')} ${nv.n} · ${t(`nivelNome${nv.n}`)}`), ' ', L('Sua caderneta ganha selos a cada dia de estudo.', 'Your notebook gets a stamp for each study day.'));
+  limpar(raiz).append(h('div', { class: 'casa' }, entrada, mapaVila(), totalFeitas(C) === 0 ? placarNovo : placar, arquivo, rodape()));
 }
 
 // ---------- o mapa de Igará: cada mundo é um lugar da vila, ligado ao próximo pela trilha ----------

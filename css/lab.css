@@ -497,3 +497,10 @@
   .arq-ferr .lab-btn[disabled] { display: inline-flex; }
   .arq-ferr:not(:has(.lab-btn:not([disabled]), input)) { display: flex; }
 }
+@media (max-width: 760px) {
+  .url-caminho { display: none; }
+  .lab-url { white-space: nowrap; text-overflow: clip; }
+  .arq-caminho li:not(:last-child) { display: none; }
+  .arq-lado li:not(.arq-lado-lix) { display: none; }
+  .arq-lado-lix { border-left: 0; padding: 0; }
+}

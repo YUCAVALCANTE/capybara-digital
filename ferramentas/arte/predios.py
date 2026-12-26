@@ -5,7 +5,7 @@ from bichos import P, T, E, K
 from cena import R
 
 CR = "#f6efdc"; CR2 = "#e8dcc0"; TE = "#c8664a"; TE2 = "#a6492a"; SA = "#8fb79a"; SA2 = "#3f6b4c"
-OC = "#e9b06a"; OC2 = "#c98a3e"; MA = "#a8774f"; MA2 = "#7a5236"; VI = "#a9cfd3"; VI2 = "#7fb0b5"
+OC = "#e9b06a"; OC2 = "#c98a3e"; MA = "#a8774f"; MA2 = "#7a5236"; VI = "#b4c9c4"; VI2 = "#8aa9a6"
 
 def sombra(rx=58):
     return E(0, 1, rx, 6, "#3a2a1c", op=.18)
@@ -194,14 +194,20 @@ def p09():  # posto da prefeitura: bandeira, colunas e o totem de senha de atend
           T("M30 -24 h6", TE2, 1.6)]
     return f
 
-def p10():  # banca de peixe: toldo, peixes no balcão e o anzol grande no letreiro (golpe = isca)
+def p10():  # golpes: banca de feira com a faixa "PRÊMIO!" falsa (selo torto) e o orelhão tocando com o fone fora do gancho
     f = [sombra()]
-    f += [R(-48, -60, 6, 60, MA2, 2.2, rx=1), R(42, -60, 6, 60, MA2, 2.2, rx=1)]
-    f += [R(-50, -30, 100, 30, MA, 2.6, rx=2), T("M-50 -20 H50 M-50 -10 H50", MA2, 1.6, .6)]
-    f += [R(-46, -36, 92, 7, CR, 2.2, rx=1, vol=False)] + peixe(-24, -40, .8, SA) + peixe(4, -40, .8, VI2) + peixe(30, -40, .8, SA)
-    f += toldo(-54, 54, -72, 12, SA2, CR)
-    f += [R(-34, -112, 68, 34, CR, 2.6, rx=3)] + peixe(-12, -92, .8, SA) + anzol(18, -96, 1.5)
-    f += [T("M-20 -72 V-78 M20 -72 V-78", MA2, 2.2)]
+    f += [R(-50, -60, 6, 60, MA2, 2.2, rx=1), R(10, -60, 6, 60, MA2, 2.2, rx=1)]
+    f += [R(-52, -30, 70, 30, MA, 2.6, rx=2), T("M-52 -20 H18 M-52 -10 H18", MA2, 1.6, .6)]
+    f += toldo(-56, 22, -72, 12, TE, CR)
+    # a faixa do prêmio, pendurada torta, com a estrela-selo falsificada
+    f += [T("M-46 -72 L-44 -80 M12 -72 L10 -84", MA2, 2)]
+    f += [{"svg": '<g transform="rotate(-5 -17 -96)"><rect x="-54" y="-110" width="74" height="26" rx="3" fill="#f6efdc" stroke="#5a3a26" stroke-width="2.6"/>'
+                  '<text x="-17" y="-91" text-anchor="middle" font-family="DejaVu Serif, serif" font-weight="bold" font-size="14" fill="#a6492a">PRÊMIO!</text></g>', "volume": False}]
+    f += [P("M-54 -116 L-51 -109 L-43 -109 L-49 -104 L-47 -96 L-54 -101 L-61 -96 L-59 -104 L-65 -109 L-57 -109Z", OC, 2, vol=False)]
+    # orelhão terracota com o fone pendurado e as ondas do toque
+    f += [T("M40 -2 V-56", K, 3), P("M24 -58 C24 -84 56 -84 56 -58 Z", TE, 2.6), R(33, -54, 14, 20, CR2, 2, rx=2, vol=False),
+          T("M36 -48 h8 M36 -43 h8 M36 -38 h8", MA2, 1.4), T("M47 -40 C52 -30 50 -22 44 -18", K, 1.8),
+          R(39, -20, 10, 6, K, None, rx=2, vol=False), T("M56 -66 C59 -63 59 -59 56 -56 M58 -72 C63 -67 63 -58 58 -53", TE2, 2.2)]
     return f
 
 def p11():  # banca de jornal: jornais à mostra e a lupa enorme no letreiro (checar a notícia)

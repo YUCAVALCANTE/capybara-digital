@@ -3,12 +3,12 @@ Rodada 3 do crítico: cada lugar tem ponto de vista e ambiente próprios (sala e
 feira, esquina), com figurantes pequenos da fauna brasileira. O assunto fica no terço do meio (o celular recorta o
 centro em 4:3, x 280..920); o canto de baixo à direita (x > 860, y > 350) é chão claro e calmo, porque o CSS põe a
 personagem ali por cima. Sem texto legível: os textos são só riscos."""
-from bichos import P, T, E, K
+from bichos import P, T, E, K, Gl
 from cena import R, janela, vaso, luminaria
 import predios as PR
 
 W, H = 1200, 480
-TE, TE2, SA, SA2, OC, OC2, CR, MA, MA2, VI = "#c8664a", "#a6492a", "#8fb79a", "#3f6b4c", "#e9b06a", "#c98a3e", "#f6efdc", "#a8774f", "#7a5236", "#a9cfd3"
+TE, TE2, SA, SA2, OC, OC2, CR, MA, MA2, VI = "#c8664a", "#a6492a", "#8fb79a", "#3f6b4c", "#e9b06a", "#c98a3e", "#f6efdc", "#a8774f", "#7a5236", "#b4c9c4"
 TXT = "#8a7a64"
 PISO, PISO2 = "#efe2c6", "#d9c49e"     # chão claro das salas
 CALC, CALC2 = "#ebe0c9", "#cdbb98"     # calçada
@@ -258,7 +258,7 @@ def l04():  # rua em frente aos Correios: fachada ocre ao fundo, caixa de correi
         for k in range(3):
             f.append(R(x + k * 32, 230 - (k % 2) * 8, 28, 20, [CR, "#f3d9a0", CR][k], 1.6, rx=1, vol=False))
     # caixa de correio amarela na calçada, com a boca e uma carta entrando
-    f += [R(450, 300, 18, 110, MA2, 2.4, rx=2), R(400, 230, 118, 100, "#e9b648", 3, rx=16), R(400, 248, 118, 12, OC2, 2, rx=2, vol=False),
+    f += [R(450, 300, 18, 110, MA2, 2.4, rx=2), R(400, 230, 118, 100, "#d9a55a", 3, rx=16), R(400, 248, 118, 12, OC2, 2, rx=2, vol=False),
           R(424, 276, 70, 10, K, None, rx=4, vol=False)]
     f += [G('<g transform="rotate(-12 470 268)"><rect x="440" y="252" width="56" height="34" fill="#f6efdc" stroke="#5a3a26" stroke-width="2.2"/><path d="M440 252 L468 272 L496 252" fill="none" stroke="#5a3a26" stroke-width="2"/></g>')]
     # bicicleta do carteiro encostada, com a bolsa de cartas no bagageiro
@@ -282,7 +282,7 @@ def l05():  # papelaria e gráfica: varal de folhas, a impressora grande soltand
     f += [R(430, 200, 330, 120, "#e3d8bf", 3, rx=14), R(470, 176, 250, 30, "#d9cdb1", 2.4, rx=5),
           R(452, 252, 286, 14, "#4a4540", None, rx=3, vol=False), E(724, 224, 8, 8, SA, K, 1.8), E(700, 224, 8, 8, OC, K, 1.8),
           R(470, 136, 160, 46, CR, 2.2, rx=1, vol=False)]
-    f += [P("M480 258 L462 372 H730 L712 258Z", "#fbfaf4", 2.4, vol=False)] + riscos(500, 290, 190, 5, 15)
+    f += [P("M480 258 L468 334 H724 L712 258Z", "#fbfaf4", 2.4, vol=False)] + riscos(500, 280, 190, 3, 15)
     f += [R(790, 268, 34, 52, TE, 2.2, rx=4)] + [T(f"M{796 + k * 9} 268 L{793 + k * 9} 222", [OC, SA2, TE2][k], 6) for k in range(3)]
     f += bemtevi(1080, 34, 1.2, -1)
     return f
@@ -297,7 +297,7 @@ def l06():  # mercadinho: prateleiras de potes, cacho de banana, o balcão sálv
                 x = x0 + 10 + k * 56
                 f += [R(x, y - 46, 40, 46, [CR, "#f3d9a0", "#e3eef0", CR, "#f6e0d2"][(k + r) % 5], 2, rx=6),
                       R(x - 2, y - 52, 44, 10, [TE, SA, OC, SA2, TE][(k + r) % 5], 1.8, rx=3, vol=False)]
-    f += [T("M520 0 V60", K, 2.4)] + [P(f"M{520 + dx} 60 C{510 + dx} 90 {518 + dx} 120 {534 + dx} 130 C{530 + dx} 110 {526 + dx} 86 {528 + dx} 60Z", "#efc75a", 2, vol=False) for dx in (-22, -10, 2, 14)]
+    f += [T("M520 0 V60", K, 2.4)] + [P(f"M{520 + dx} 60 C{510 + dx} 90 {518 + dx} 120 {534 + dx} 130 C{530 + dx} 110 {526 + dx} 86 {528 + dx} 60Z", "#d9a55a", 2, vol=False) for dx in (-22, -10, 2, 14)]
     # balcão pintado de sálvia, só no meio
     f += [R(360, 250, 480, 120, SA, 2.8, rx=4), R(346, 236, 508, 20, "#e6d2ac", 2.6, rx=4),
           T(" ".join(f"M{x} 262 V362" for x in range(400, 840, 60)), SA2, 2, .5)]
@@ -317,13 +317,14 @@ def l07():  # praça: o quiosque com a nuvem grande pousada no telhado, o varal 
     f += calcada(300)
     f += arvore(160, 380, 1.3) + arvore(1060, 360, 1.0)
     # quiosque: base sálvia, telhado curvo e a nuvem grande em cima com as setas
-    f += [R(470, 200, 260, 170, SA, 2.8, rx=4), R(490, 220, 220, 80, VI, 2.2, rx=3, vol=False), R(570, 300, 60, 70, SA2, 2.4, rx=2),
+    qq = [R(470, 200, 260, 170, SA, 2.8, rx=4), R(490, 220, 220, 80, VI, 2.2, rx=3, vol=False), R(570, 300, 60, 70, SA2, 2.4, rx=2),
           P("M450 204 C520 170 680 170 750 204Z", TE, 2.8)]
-    f += [P("M470 160 C380 160 376 100 446 88 C442 26 540 0 586 50 C620 12 710 24 706 90 C772 94 776 160 706 160Z", "#f7faf6", 3.4),
+    qq += [P("M470 160 C380 160 376 100 446 88 C442 26 540 0 586 50 C620 12 710 24 706 90 C772 94 776 160 706 160Z", "#f7faf6", 3.4),
           T("M500 88 C510 66 540 58 566 64 M640 54 C660 50 690 60 700 76", "#dfe9df", 6, .9),
           T("M556 130 V82 M536 102 L556 82 L576 102 M630 82 V130 M610 110 L630 130 L650 110", SA2, 6)]
+    f += Gl(qq, "translate(600 392) scale(.72) translate(-600 -370)")
     # varal de fotos do quiosque até a árvore
-    f += [T("M470 230 C380 270 300 270 220 250", K, 2.4)]
+    f += [T("M506 290 C400 290 300 272 220 250", K, 2.4)]
     for k in range(4):
         x = 430 - k * 64; y = 252 + (k in (1, 2)) * 8
         f.append(G(f'<g transform="rotate({[-6, 4, -3, 5][k]} {x} {y})"><rect x="{x-24}" y="{y}" width="48" height="56" fill="#fbfaf4" stroke="#5a3a26" stroke-width="2.2"/><rect x="{x-19}" y="{y+5}" width="38" height="36" fill="{[VI, SA, OC, "#e3eef0"][k]}" stroke="#5a3a26" stroke-width="1.4"/><path d="M{x-19} {y+36} L{x-6} {y+22} L{x+4} {y+32} L{x+10} {y+26} L{x+19} {y+36}" fill="#3f6b4c" stroke="#5a3a26" stroke-width="1.2"/></g>'))
@@ -353,8 +354,8 @@ def l08():  # chaveiro de rua: o quiosque estreito com o painel de chaves, cadea
 
 def l09():  # posto da prefeitura: guichês, o painel de senha, a fila com pedestais e o totem de senha
     f = sala("#e2ebe4", chao=320, vp=(600, 150))
-    f += [R(60, 30, 140, 70, "#8a5a3a", 2.8, rx=8), R(72, 42, 116, 46, "#5a3a26", None, rx=4, vol=False),
-          T("M88 54 h28 M88 66 h40 M138 54 h34 M138 66 h22", OC, 6)]
+    f += [R(60, 130, 140, 70, "#8a5a3a", 2.8, rx=8), R(72, 142, 116, 46, "#5a3a26", None, rx=4, vol=False),
+          T("M88 154 h28 M88 166 h40 M138 154 h34 M138 166 h22", OC, 6)]
     for k in range(3):
         x = 300 + k * 200
         f += [R(x, 60, 170, 140, CR, 2.6, rx=4), R(x + 14, 74, 142, 96, VI, 2, rx=3, vol=False), E(x + 85, 44, 16, 16, [TE, SA, OC][k], K, 2.4)]
@@ -364,9 +365,10 @@ def l09():  # posto da prefeitura: guichês, o painel de senha, a fila com pedes
     f += [T("M210 366 C275 396 275 396 340 366 M340 366 C405 396 405 396 470 366", TE, 6)]
     # bancos de espera à esquerda e o totem no meio-direita
     f += [R(40, 380, 120, 14, SA2, 2.4, rx=3), R(48, 394, 10, 40, MA2, 2, rx=2), R(142, 394, 10, 40, MA2, 2, rx=2)]
-    f += [R(660, 250, 100, 200, SA2, 2.8, rx=12), R(674, 266, 72, 60, "#e6ebe6", 2, rx=4, vol=False),
-          R(680, 276, 60, 12, SA, None, rx=2, vol=False), R(694, 352, 32, 6, K, None, rx=2, vol=False),
-          P("M696 356 H724 L722 398 L710 392 L698 398Z", CR, 2, vol=False), T("M702 370 h16 M702 380 h12", TE2, 2)]
+    f += [R(940, 170, 100, 200, SA2, 2.8, rx=12), R(954, 186, 72, 60, "#e6ebe6", 2, rx=4, vol=False),
+          R(960, 196, 60, 12, SA, None, rx=2, vol=False), R(974, 272, 32, 6, K, None, rx=2, vol=False),
+          P("M976 276 H1004 L1002 318 L990 312 L978 318Z", CR, 2, vol=False), T("M982 290 h16 M982 300 h12", TE2, 2),
+          E(990, 372, 56, 8, "#cdbb98", None)]
     f += quati(560, 450, .8, -1)
     return f
 
@@ -376,7 +378,7 @@ def l10():  # GOLPES: feira na praça, o ambulante com o bilhete premiado falso 
     for k, (x, c) in enumerate(((-30, TE), (250, SA2), (690, OC2), (960, TE))):
         f += [R(x + 20, 170, 6, 150, MA2, 2, rx=1), R(x + 240, 170, 6, 150, MA2, 2, rx=1)]
         f += PR.toldo(x, x + 266, 150, 44, c, CR)
-        f += [R(x + 20, 250, 226, 60, "#e6d2ac", 2.4, rx=3)] + [E(x + 50 + j * 36, 248, 14, 10, [OC, TE, SA, "#efc75a", TE, OC][j], K, 1.8) for j in range(6)]
+        f += [R(x + 20, 250, 226, 60, "#e6d2ac", 2.4, rx=3)] + [E(x + 50 + j * 36, 248, 14, 10, [OC, TE, SA, "#d9a55a", TE, OC][j], K, 1.8) for j in range(6)]
     f += calcada(310)
     # o ambulante (um quati em pé) segurando o bilhete premiado gigante com estrela, e a mesinha com mais bilhetes
     f += [R(470, 330, 140, 12, "#e6d2ac", 2.4, rx=2), T("M482 342 L474 420 M598 342 L606 420", MA2, 5)]
@@ -400,16 +402,28 @@ def l10():  # GOLPES: feira na praça, o ambulante com o bilhete premiado falso 
             '<rect x="540" y="210" width="130" height="70" rx="3" fill="none" stroke="#c98a3e" stroke-width="2.4" stroke-dasharray="6 5"/>'
             '<path d="M605 222 L613 240 L632 241 L617 253 L622 272 L605 261 L588 272 L593 253 L578 241 L597 240Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2"/>'
             '<path d="M548 232 h24 M548 244 h18 M640 232 h20 M644 244 h16" stroke="#8a7a64" stroke-width="2.4"/></g>')]
-    # orelhão em primeiro plano, à esquerda do meio, com o fone fora do gancho e o balão de alerta
-    f += [R(330, 220, 14, 240, "#7a7468", 2.4, rx=3),
-          P("M270 200 C270 120 404 120 404 200 C404 240 384 260 384 270 H290 C290 260 270 240 270 200Z", TE, 3),
-          P("M292 206 C292 150 382 150 382 206 C382 236 372 250 372 256 H302 C302 250 292 236 292 206Z", "#f2d6c9", 2.2, vol=False),
-          R(318, 186, 38, 56, "#7a7468", 2.2, rx=5), R(324, 194, 26, 14, "#cfc8b6", 1.4, rx=2, vol=False),
-          T("M314 220 C300 250 312 280 330 286", K, 2.2), R(300, 200, 12, 36, "#3d3a36", 2, rx=5)]
-    f += [T("M262 160 l-16 -10 M258 182 l-20 0 M262 204 l-16 10", TE2, 4)]
-    f += [P("M150 70 h130 a14 14 0 0 1 14 14 v62 a14 14 0 0 1 -14 14 h-70 l-26 22 v-22 h-34 a14 14 0 0 1 -14 -14 v-62 a14 14 0 0 1 14 -14Z", CR, 2.8)]
-    f += alerta(178, 116, 1.0) + [E(244, 106, 14, 14, SA, K, 2), P("M222 146 C222 122 266 122 266 146Z", SA, 2, vol=False)]
-    f += [T("M268 128 l10 -10 M268 112 l10 10", TE2, 4)]
+    # faixa da feira: "PRÊMIO!" (o único texto das cenas), pendurada torta entre as barracas
+    f += [T("M520 126 C620 140 760 140 900 122", MA2, 2.4),
+          G('<g transform="rotate(-3 710 150)"><path d="M560 128 H880 L866 150 L880 172 H560 L574 150Z" fill="#f2d6c9" stroke="#5a3a26" stroke-width="2.8"/>'
+            '<text x="720" y="162" text-anchor="middle" font-family="DejaVu Serif, serif" font-weight="bold" font-size="34" fill="#a6492a" letter-spacing="3">PRÊMIO!</text></g>')]
+    # em primeiro plano, o celular com a mensagem que imita o governo: selo oficial torto, faixa de cabeçalho
+    # "oficial" desalinhada e um botão chamativo; o triângulo de alerta avisa que é golpe
+    f += [G('<g transform="rotate(-7 330 280)">'
+            '<rect x="250" y="110" width="170" height="330" rx="26" fill="#3d3a36" stroke="#5a3a26" stroke-width="3.2"/>'
+            '<rect x="262" y="134" width="146" height="286" rx="12" fill="#fbf6ea" stroke="#2a2622" stroke-width="1.6"/>'
+            '<rect x="262" y="134" width="146" height="34" fill="#3f6b4c"/>'
+            '<path d="M276 146 h70 M276 156 h44" stroke="#f6efdc" stroke-width="3"/>'
+            '<g transform="rotate(17 335 205)"><circle cx="335" cy="205" r="25" fill="#e2a84b" stroke="#5a3a26" stroke-width="2.6"/>'
+            '<circle cx="335" cy="205" r="18" fill="none" stroke="#a6492a" stroke-width="2" stroke-dasharray="4 3"/>'
+            '<path d="M335 192 L339 202 L350 202 L341 209 L344 220 L335 213 L326 220 L329 209 L320 202 L331 202Z" fill="#a6492a"/></g>'
+            '<path d="M276 246 h118 M276 260 h96 M276 274 h110 M276 288 h70" stroke="#8a7a64" stroke-width="3"/>'
+            '<rect x="278" y="306" width="114" height="42" rx="21" fill="#c8664a" stroke="#5a3a26" stroke-width="2.6"/>'
+            '<path d="M300 327 h60" stroke="#fff6e6" stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M284 362 h102 M284 374 h80" stroke="#cdbb98" stroke-width="2.4"/>'
+            '</g>')]
+    f += [T("M402 300 l14 -6 M404 320 l18 0 M402 340 l14 6", TE2, 4)]   # o botão "pisca"
+    f += [P("M150 74 h104 a14 14 0 0 1 14 14 v52 a14 14 0 0 1 -14 14 h-40 l12 26 l-36 -26 h-40 a14 14 0 0 1 -14 -14 v-52 a14 14 0 0 1 14 -14Z", CR, 2.8)]
+    f += alerta(201, 116, 1.25)
     return f
 
 def l11():  # banca de jornal na esquina: jornais pendurados, revistas, a lupa enorme sobre a notícia e o jabuti lendo

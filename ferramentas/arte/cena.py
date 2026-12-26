@@ -4,7 +4,7 @@ estante de livros, quadro de recados, plantas. Sem personagens: o mascote entra 
 from bichos import P, T, E, K
 
 PAREDE = "#e9e4cf"; TERRA = "#c8664a"; TERRA2 = "#a6492a"; SALVIA = "#8fb79a"; SALVIA2 = "#3f6b4c"
-MADEIRA = "#a8774f"; MADEIRA2 = "#7a5236"; OCRE = "#e9b06a"; RIO = "#a9cfd3"; CREME = "#f6efdc"
+MADEIRA = "#a8774f"; MADEIRA2 = "#7a5236"; OCRE = "#e9b06a"; RIO = "#b4c9c4"; CREME = "#f6efdc"
 
 def R(x, y, w, h, fill, sw=2.6, stroke=K, rx=3, vol=True):
     s = f' stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"' if stroke else ""

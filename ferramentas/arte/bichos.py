@@ -393,19 +393,22 @@ JC = "#8d7860"; JC_CL = "#b3a184"; JC_ESC = "#5f4b39"; PATA = "#ddd2bb"; PATA_LO
 CAB_J = "M34 -20 C20 -36 -6 -42 -30 -38 C-50 -34 -64 -26 -80 -18 C-120 -4 -170 12 -210 22 C-220 25 -222 36 -212 38 C-170 38 -120 32 -80 28 C-56 26 -36 30 -14 30 C10 30 30 22 40 10 C46 0 44 -12 34 -20Z"
 CAB_J_CONT = "M14 -34 C0 -40 -14 -40 -30 -38 C-50 -34 -64 -26 -80 -18 C-120 -4 -170 12 -210 22 C-220 25 -222 36 -212 38 C-170 38 -120 32 -80 28 C-56 26 -36 30 -14 30 C0 30 10 28 18 26"
 
-def _jaci_cabeca(feliz=False):
-    """Cabeça com a junta do pescoço em (0, 0); o focinho aponta para a esquerda."""
+def _jaci_cabeca(feliz=False, grande=False):
+    """Cabeça com a junta do pescoço em (0, 0); o focinho aponta para a esquerda. grande=True: olho e orelha
+    maiores, para o retrato pequeno se reconhecer a 40 px."""
     c = [pelos(CAB_J, (-210, -40, 46, 44), 70, 10, 172, JC_ESC, 1.5, 10, seed=81, op=.55),
          P("M-70 -22 C-110 -8 -160 8 -206 24 C-160 14 -110 2 -68 -12Z", JC_CL, None, vol=False),
          T(CAB_J_CONT, K, 3),
          E(-214, 31, 3.6, 4, "#2a1c14"),
          T("M-200 36 C-170 36 -130 32 -96 30", JC_ESC, 2, .6),
-         P("M-4 -36 C-10 -50 6 -56 12 -44 C14 -38 10 -32 4 -32Z", JC, 2.2, vol=False)]       # orelha miúda e redonda
+         (P("M-8 -34 C-18 -58 8 -68 18 -48 C20 -40 14 -32 4 -30Z", JC_ESC, 2.6, vol=False) if grande else
+          P("M-4 -36 C-10 -50 6 -56 12 -44 C14 -38 10 -32 4 -32Z", JC, 2.2, vol=False))]       # orelha miúda e redonda
     if feliz:
         c += [T("M-53 -14 C-49 -20 -41 -20 -37 -14", "#140d09", 3),
               T("M-216 36 C-230 42 -238 54 -234 66 C-232 72 -226 70 -228 64", "#d97a7a", 3.4)]   # a língua comprida
     else:
-        c += [E(-45, -12, 4.2, 4.6, "#140d09"), E(-46, -14, 1.4, 1.4, "#fff")]
+        c += ([E(-45, -12, 10, 10.5, "#140d09"), E(-48, -16, 3.4, 3.4, "#fff"), T("M-58 -26 C-50 -32 -38 -32 -30 -26", "#f3ead8", 3, .9)] if grande else
+              [E(-45, -12, 4.2, 4.6, "#140d09"), E(-46, -14, 1.4, 1.4, "#fff")])
     c += [{"svg": '<circle cx="-47" cy="-11" r="11" fill="#ffffff" fill-opacity=".14" stroke="#5a3a26" stroke-width="2.6"/>', "volume": False},
           T("M-36 -13 L-6 -24 M-58 -9 C-63 -6 -67 -2 -69 4", K, 2.2)]
     return c
@@ -471,33 +474,34 @@ def jaci(pose="corpo"):
     return f, (-340, -230, 690, 248)
 
 def _mao_jaci(x, y, cor):
-    """Mão do tamanduá apoiada nos nós dos dedos: punho fechado mais largo que o pulso e as duas garras grandes
-    dobradas para dentro, curvas, correndo junto ao chão para trás (não é bota: a garra é o que se vê)."""
-    f = [P(f"M{x-16} {y-34} C{x-24} {y-22} {x-26} {y-6} {x-18} {y} L{x+14} {y} C{x+22} {y-6} {x+20} {y-24} {x+14} {y-34}Z", cor, 2.6),
-         T(f"M{x-14} {y-8} C{x-8} {y-4} {x-2} {y-4} {x+4} {y-8} M{x-18} {y-18} C{x-12} {y-14} {x-6} {y-14} {x} {y-17}", "#9e917a", 2, .9)]
-    # as garras: ganchos compridos e curvos, presos sob o punho, apontando para trás (direita)
-    for k, (dx, L, esp) in enumerate(((0, 54, 8), (-6, 42, 6.5))):
-        bx = x + 8 + dx; by = y - 4 - k * 6
-        d = (f"M{bx} {by-esp} C{bx+L*.45:.1f} {by-esp-6:.1f} {bx+L*.9:.1f} {by-esp+2:.1f} {bx+L:.1f} {by+3:.1f} "
-             f"C{bx+L*.8:.1f} {by+1:.1f} {bx+L*.45:.1f} {by-1:.1f} {bx} {by+esp*.5:.1f}Z")
-        f.append(P(d, "#2a1d15", 1.8, vol=False))
-        f.append(T(f"M{bx+4} {by-esp+1:.1f} C{bx+L*.4:.1f} {by-esp-3:.1f} {bx+L*.7:.1f} {by-esp+1:.1f}", "#6b5646", 1.4, .9))
+    """Mão do tamanduá apoiada nos nós dos dedos: punho fechado mais largo que o pulso; as duas garras grandes ficam
+    DOBRADAS para dentro, curvas, coladas na lateral do punho com a ponta voltada para o pulso (vê-se o gancho, não uma
+    cunha escura no chão)."""
+    f = [P(f"M{x-16} {y-34} C{x-26} {y-22} {x-28} {y-6} {x-20} {y} L{x+14} {y} C{x+22} {y-6} {x+20} {y-24} {x+14} {y-34}Z", cor, 2.6),
+         T(f"M{x-16} {y-6} C{x-10} {y-2} {x-2} {y-2} {x+6} {y-6} M{x-20} {y-16} C{x-14} {y-12} {x-6} {y-12} {x+2} {y-15}", "#9e917a", 2, .9)]
+    for k, (dx, L, esp) in enumerate(((0, 30, 5.5), (9, 24, 4.5))):
+        bx = x - 14 + dx; by = y - 6 - k * 3
+        # gancho: nasce embaixo, na frente do punho, e sobe curvo pela lateral até a ponta, perto do pulso
+        d = (f"M{bx-esp:.1f} {by:.1f} C{bx-esp-4:.1f} {by-L*.5:.1f} {bx+L*.25:.1f} {by-L*.95:.1f} {bx+L*.55:.1f} {by-L:.1f} "
+             f"C{bx+L*.2:.1f} {by-L*.7:.1f} {bx+esp*.3:.1f} {by-L*.4:.1f} {bx+esp:.1f} {by:.1f}Z")
+        f.append(P(d, "#5a4636", 1.8, vol=False))
+        f.append(T(f"M{bx-esp+2:.1f} {by-4:.1f} C{bx-esp:.1f} {by-L*.45:.1f} {bx+L*.2:.1f} {by-L*.85:.1f} {bx+L*.45:.1f} {by-L*.93:.1f}", "#a8957c", 1.4, .9))
     return f
 
 def _jaci_retrato():
-    """Retrato: cabeça de três quartos (olho, orelha, óculos), parte do focinho saindo pela esquerda e o começo
-    da faixa preta orlada de branco no ombro, que é o que faz reconhecer o tamanduá-bandeira num círculo pequeno."""
+    """Retrato de perfil (o perfil é o que identifica o tamanduá-bandeira): focinho tubular inteiro atravessando o
+    círculo, olho e orelha grandes, e o ombro com a faixa preta orlada de branco, com contraste forte."""
     f = []
-    om = "M-30 -36 C10 -60 70 -40 92 10 C100 40 96 70 92 96 L-70 96 C-64 50 -60 0 -30 -36Z"
+    om = "M30 -40 C70 -60 130 -40 150 10 C160 50 160 100 150 150 L10 150 C20 100 0 40 30 -40Z"
     f.append(T(om, K, 6))
-    tr = "rotate(-14)"
+    tr = "translate(66 6) rotate(-8) scale(.74)"
     f.append({"svg": f'<g fill="{JC}"><path d="{om}"/><g transform="{tr}"><path d="{CAB_J}"/></g></g>', "volume": True})
-    f.append(pelos(om, (-70, -60, 100, 96), 90, 10, 120, JC_ESC, 1.5, 14, seed=87, op=.6))
-    f.append(P("M-62 96 C-30 50 14 18 96 -2 L96 18 C30 36 -8 64 -36 96Z", BORDA, None, vol=False))
-    f.append(P("M-36 96 C-8 64 30 36 96 18 L96 52 C50 64 18 80 0 96Z", PRETO, None, vol=False))
-    f.append(P("M0 96 C18 80 50 64 96 52 L96 66 C60 76 34 86 22 96Z", BORDA, None, vol=False))
-    f += Gl(_jaci_cabeca(False), tr)
-    return f, (-150, -100, 220, 220)
+    f.append(pelos(om, (0, -60, 160, 150), 90, 10, 120, JC_ESC, 1.5, 14, seed=87, op=.6))
+    f.append(P("M6 150 C26 86 66 40 160 4 L160 28 C82 58 48 100 34 150Z", "#fbf6ea", None, vol=False))
+    f.append(P("M34 150 C48 100 82 58 160 28 L160 74 C110 90 84 116 72 150Z", PRETO, None, vol=False))
+    f.append(P("M72 150 C84 116 110 90 160 74 L160 92 C122 104 102 126 94 150Z", "#fbf6ea", None, vol=False))
+    f += Gl(_jaci_cabeca(False, grande=True), tr)
+    return f, (-116, -96, 236, 236)
 
 
 # ------------------------------------------------------------------ retrato redondo
