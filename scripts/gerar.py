@@ -42,6 +42,17 @@ def B(x):
     return x if isinstance(x, dict) else L(x, x)
 
 
+# arte pintada em guache (img/*.webp), a mesma do jogo: cada desenho antigo vira o retrato correspondente
+PINTURA = {"p-capybara": ("retrato-capybara", 256, 256), "p-aprendiz": ("retrato-tonho", 256, 256), "p-mentora": ("retrato-jaci", 256, 256)}
+CORPO = {"p-capybara": ("capybara-corpo", 615, 450), "p-aprendiz": ("tonho-corpo", 510, 729), "p-mentora": ("jaci-corpo", 1035, 372)}
+
+
+def pintura(nome, cls="", corpo=False):
+    arq, w, h = (CORPO if corpo else PINTURA)[nome]
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="../img/{arq}.webp" alt="" width="{w}" height="{h}">'
+
+
 def icone(nome):
     return f'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">{ICONES[nome]}</svg>'
 
@@ -134,7 +145,7 @@ nos_html = "".join(
           <li class="no-li" data-ato="{m["ato"]}" style="--x:{pct(M["pontos"][k][0], MW)};--y:{pct(M["pontos"][k][1], MH)};--i:{k}{pos_cel(MC["pontos"][k]) if MC else ""}">
             {(f'<p class="no-ato{" dir-cel" if MC and MC["pontos"][k][0] > MC["w"] / 2 else ""}" aria-hidden="true">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>') if primeiro_do_ato[m["ato"]] == m["n"] else ""}
             <button type="button" class="no" data-mundo="{m["n"]}" aria-controls="placa" aria-pressed="{"true" if k == 0 else "false"}">
-              <span class="no-n" aria-hidden="true">{m["n"]:02d}</span>{arte(f"lugar-{m['n']:02d}") if LUGARES else icone(m["icone"])}
+              <span class="no-n" aria-hidden="true">{m["n"]:02d}</span>{"" if LUGARES else icone(m["icone"])}
               <span class="no-nome"><span class="sr">{T(L(f"Mundo {m['n']:02d}: ", f"World {m['n']:02d}: "))}</span>{nome_mundo(m)}</span>
             </button>
           </li>''' for k, m in enumerate(S["mundos"]))
@@ -154,8 +165,8 @@ GUIA = C.get("guia", S["personagens"][0]["arte"])
 mapa_html = f'''
       <div class="mapa{" com-lugares" if LUGARES else ""}{" placa-embaixo" if M.get("placa") == "embaixo" else ""}{" mapa-celular" if MC else ""}" data-mapa>
         <div class="mapa-palco" style="--ar:{MW}/{MH}{f";--ar-cel:{MC['w']}/{MC['h']}" if MC else ""}">
-          <div class="mapa-arte" aria-hidden="true">{arte("mapa")}</div>{f"""
-          <div class="mapa-arte mapa-arte-cel" aria-hidden="true">{arte("mapa-celular")}</div>""" if MC else ""}
+          <div class="mapa-arte" aria-hidden="true"><img src="../img/mapa-vila.webp" alt="" width="1600" height="1294"></div>{f"""
+          <div class="mapa-arte mapa-arte-cel" aria-hidden="true"><img src="../img/mapa-vila-cel.webp" alt="" width="800" height="1871" loading="lazy"></div>""" if MC else ""}
           {trilha_svg}
           <ul class="atos-rot" aria-hidden="true">{atos_rot}</ul>
           <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">{nos_html}
@@ -217,12 +228,12 @@ def pg_opcao(x):
 
 
 def pg_guia():
-    return f'''<div class="pg-guia" aria-hidden="true">{arte(GUIA)}</div>'''
+    return f'''<div class="pg-guia" aria-hidden="true">{pintura(GUIA)}</div>'''
 
 
 def pg_final():
     return f'''<div class="pg-fim" data-fim hidden>
-            {f'<div class="pg-amigo" aria-hidden="true">{arte(PG["amigo"])}</div>' if "amigo" in PG else ""}
+            {f'<div class="pg-amigo" aria-hidden="true">{pintura(PG["amigo"])}</div>' if "amigo" in PG else ""}
             {f'<div class="pg-fim-arte" aria-hidden="true">{arte(PG["fim"]["arte"])}</div>' if "arte" in PG["fim"] else ""}
             {T(PG["fim"]["titulo"], "h4")}
             {T(PG["fim"]["texto"], "p")}
@@ -306,7 +317,7 @@ def pergunta():
         </div>
         <div class="pg-lado">
           <div class="pg-fala">
-            <div class="pg-guia" aria-hidden="true">{arte(GUIA)}</div>
+            <div class="pg-guia" aria-hidden="true">{pintura(GUIA)}</div>
             <div class="pg-balao">
               <p class="pg-conta"><b data-conta>0</b> {T(L(f"de {total} {PG.get('nome_sinais', L('sinais', 'signs'))['pt']}", f"of {total} {PG.get('nome_sinais', L('sinais', 'signs'))['en']}"))}</p>
               <p data-fala role="status">{T(PG["comeco"])}</p>
@@ -318,7 +329,7 @@ def pergunta():
             </ul>
           </div>
           <div class="pg-fim" data-fim hidden>
-            {f'<div class="pg-amigo" aria-hidden="true">{arte(PG["amigo"])}</div>' if "amigo" in PG else ""}
+            {f'<div class="pg-amigo" aria-hidden="true">{pintura(PG["amigo"])}</div>' if "amigo" in PG else ""}
             {f'<div class="pg-fim-arte" aria-hidden="true">{arte(PG["fim"]["arte"])}</div>' if "arte" in PG["fim"] else ""}
             {T(PG["fim"]["titulo"], "h4")}
             {T(PG["fim"]["texto"], "p")}
@@ -344,7 +355,7 @@ missao_html = (pergunta_rodadas() if PG.get("tipo") == "rodadas" else pergunta()
 
 pers_html = "".join(
     f'''<li class="revela" style="--c:{p["cor"]}">
-          <div class="p-rosto">{arte(p["arte"])}</div>
+          <div class="p-rosto">{pintura(p["arte"], corpo=True)}</div>
           <h3>{e(p["nome"])}</h3>{T(sem_quebra(p["papel"]), "p", "p-papel")}{T(p["desc"], "p", "p-desc")}
         </li>''' for p in S["personagens"])
 
@@ -400,7 +411,7 @@ pagina = f'''<!doctype html>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="../css/estilo.css?v={S["versao_css"]}">
-<link rel="stylesheet" href="../css/tema.css?v={S["versao_css"]}">
+<link rel="stylesheet" href="../css/ementa.css?v={S["versao_css"]}">
 <script type="application/ld+json">
 {json.dumps(course, ensure_ascii=False, indent=1)}
 </script>
@@ -410,20 +421,16 @@ pagina = f'''<!doctype html>
 
 <header class="topo">
   <div class="topo-in">
-    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">‹</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
-    <a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="32" height="32"><span>{e(base)}<b>{e(suf)}</b></span></a>
-    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections">{nav_html}</nav>
-    <div class="ajustes">
-      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true"><span class="l-c">PT</span><span class="l-l">Português</span></button><button type="button" data-set-lang="en" aria-pressed="false" lang="en"><span class="l-c">EN</span><span class="l-l">English</span></button></div>
-      <button type="button" class="ajuste ajuste-rot" data-ajuste="movimento" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>{T(L("Pausar animação", "Pause animation"), "span", "ajuste-tx")}</button>
-      <a class="btn-topo" href="{ENQ_URL}">{T(L("Jogar", "Play"))}</a>
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="{JOGO}">{e(base)}<b>{e(suf)}</b></a>
+    <div class="topo-acoes">
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true" aria-label="PT, Português">PT</button><button type="button" data-set-lang="en" aria-pressed="false" lang="en" aria-label="EN, English">EN</button></div>
     </div>
   </div>
 </header>
 
 <main id="principal">
   <section class="cena" id="inicio" aria-labelledby="titulo">
-    <div class="cena-arte{" com-recorte" if cel else ""}"{cena_attr}>{arte("cena")}</div>
     <div class="wrap cena-in">
       <div class="hero-txt">
         <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / {T(S["hero"]["kicker"])}</p>
@@ -436,6 +443,7 @@ pagina = f'''<!doctype html>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>
+      <div class="cena-arte" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="../img/cena-fundo-cel.webp"><img class="cena-fundo" src="../img/cena-fundo.webp" alt="" width="1600" height="1000"></picture><img class="cena-capy" src="../img/capybara-corpo.webp" alt="" width="615" height="450"></div>
       {widget_html}
     </div>
   </section>
@@ -477,8 +485,7 @@ pagina = f'''<!doctype html>
     <div class="wrap">
       <h2><small>{T(L("Personagens", "Characters"))}</small>{T(S["personagens_titulo"])}</h2>
       <div class="palco">
-        <div class="palco-arte" aria-hidden="true">{arte("palco")}</div>
-        <ul class="pers">{"".join(pers_html)}</ul>
+                <ul class="pers">{"".join(pers_html)}</ul>
       </div>
     </div>
   </section>
@@ -516,7 +523,7 @@ pagina = f'''<!doctype html>
 <footer class="rodape">
   {divisor()}
   <div class="wrap rodape-in">
-    <div class="rodape-guia" aria-hidden="true">{arte(GUIA)}</div>
+    <div class="rodape-guia" aria-hidden="true">{pintura(GUIA)}</div>
     <div>
     <p><a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="28" height="28"><span>{e(base)}<b>{e(suf)}</b></span></a></p>
     {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e de código aberto de jogos para aprender tecnologia.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology."), "p")}
@@ -539,7 +546,7 @@ def _tira_style(m):
 pagina = re.sub(r' style="([^"]*)"', _tira_style, pagina)
 css_elementos = "/* Gerado por scripts/gerar.py: estilos de cada elemento da ementa (a CSP não aceita atributo style). */\n" + "".join(
     f'[data-e="{i}"] {{ {html.unescape(r)} }}\n' for i, r in enumerate(regras, 1))
-pagina = pagina.replace('<link rel="stylesheet" href="../css/tema.css', f'<link rel="stylesheet" href="elementos.css?v={S["versao_css"]}">\n<link rel="stylesheet" href="../css/tema.css', 1)
+pagina = pagina.replace('<link rel="stylesheet" href="../css/ementa.css', f'<link rel="stylesheet" href="elementos.css?v={S["versao_css"]}">\n<link rel="stylesheet" href="../css/ementa.css', 1)
 
 arq = RAIZ / "ementa" / "index.html"
 arq_css = RAIZ / "ementa" / "elementos.css"

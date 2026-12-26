@@ -9,8 +9,9 @@
 <meta name="theme-color" content="#f3efe4">
 <link rel="icon" href="/capybara-digital/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/capybara-digital/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="stylesheet" href="/capybara-digital/css/jogo.css?v=14">
-<link rel="stylesheet" href="/capybara-digital/css/aula.css?v=3">
+<link rel="stylesheet" href="/capybara-digital/css/jogo.css?v=15">
+<link rel="stylesheet" href="/capybara-digital/css/aula.css?v=4">
+<script src="/capybara-digital/js/pagina-404.js" defer></script>
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body class="aula pagina-404">
@@ -21,16 +22,23 @@
   </div>
 </header>
 <main id="aula" class="aula-in fora">
-  <img class="fora-capy" src="/capybara-digital/img/capybara-pensa.webp" alt="" width="615" height="450">
-  <div class="aula-topo fora-bilhete">
+  <img class="fora-cena" src="/capybara-digital/img/sem-saida.webp" alt="" width="1200" height="600">
+  <div class="aula-topo fora-bilhete" data-l="pt">
     <p class="kicker">404 · Endereço sem lugar</p>
     <h1>Este caminho não leva a nenhum lugar de Igará.</h1>
-    <p class="sub">Pode ter sido um erro de digitação no endereço. A Capybara sabe o caminho de volta.<br><span lang="en">This address leads nowhere. Capybara knows the way back.</span></p>
-    <p><a class="btn ouro" href="/capybara-digital/">Voltar ao Capybara.digital</a> <a class="btn couro" href="/capybara-digital/aulas/">Ver as aulas</a></p>
+    <p class="sub">Pode ter sido um erro de digitação no endereço. A Capybara sabe o caminho de volta.</p>
+    <p class="fora-botoes"><a class="btn ouro" href="/capybara-digital/">Voltar ao Capybara.digital</a> <a class="btn couro" href="/capybara-digital/aulas/">Ver as aulas</a></p>
+  </div>
+  <div class="aula-topo fora-bilhete" data-l="en" lang="en" hidden>
+    <p class="kicker">404 · Address with no place</p>
+    <h1>This road doesn't lead to any place in Igará.</h1>
+    <p class="sub">There may be a typo in the address. Capybara knows the way back.</p>
+    <p class="fora-botoes"><a class="btn ouro" href="/capybara-digital/">Back to Capybara.digital</a> <a class="btn couro" href="/capybara-digital/aulas/">See the lessons</a></p>
   </div>
 </main>
 <footer class="rodape">
-  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+  <p class="links" data-l="pt"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+  <p class="links" data-l="en" lang="en" hidden><a href="/code-fauna/">All Code Fauna games</a> <a href="/code-fauna/privacidade/">Privacy</a> <a href="/code-fauna/termos/">Terms of use</a></p>
 </footer>
 </body>
 </html>

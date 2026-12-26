@@ -38,8 +38,10 @@
 .vizinhos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 /* 404 */
 .fora { display: grid; justify-items: center; padding-top: 30px; min-height: 60vh; }
-.fora-capy { width: min(320px, 70%); height: auto; margin-bottom: -8px; position: relative; z-index: 1; }
-.fora-bilhete { margin: 0; max-width: 640px; text-align: center; }
+.fora-cena { display: block; width: min(960px, 100%); height: auto; border: 2px solid var(--lapis); border-radius: 22px 26px 20px 24px / 24px 20px 26px 22px; box-shadow: var(--sombra); }
+.fora-bilhete { margin: -40px 16px 0; max-width: 680px; text-align: center; position: relative; z-index: 1; transform: rotate(-.6deg); }
+.fora-bilhete[hidden], .links[hidden] { display: none !important; }
+.fora-botoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .fora-bilhete::before { display: none; }
 @media (max-width: 760px) {
   .aula-in { padding: 12px 14px 0; }
