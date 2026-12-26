@@ -59,7 +59,7 @@ export function telaMissao(C, raiz, id) {
     if (!matchMedia('(max-width: 1020px)').matches) { caixa.open = true; etiquetas.append(caixa); return; }
     // no celular a barra recolhida fica no pé da folha, como na arte aprovada (a folha é montada logo depois desta chamada)
     caixa.classList.add('no-pe');
-    queueMicrotask(() => { if (F.corpo.isConnected) F.corpo.append(caixa); });
+    queueMicrotask(() => { if (!F.corpo.isConnected) return; const ap = F.corpo.querySelector('.lab-metas') || F.corpo.querySelector('h1'); if (ap) ap.after(caixa); else F.corpo.append(caixa); });
   };
   const base = h('div', { class: 'lado-base' }, balao, vivo.el);
   F.lado.append(etiquetas, base);
@@ -81,13 +81,19 @@ export function telaMissao(C, raiz, id) {
     h('span', { class: 'kk' }, nb(t('mundo', { n: String(mundo.numero).padStart(2, '0') })), h('span', { class: 'kk-nome' }, nb(` · ${nomeMundo(mundo.numero)}`))), ' ',
     h('span', { class: 'kk-sep', 'aria-hidden': 'true' }, '· '), h('span', { class: 'kk' }, nb(`${L('missão', 'mission')} ${posNoMundo}${mi.desafio ? ` · ${t('desafioAto')}` : ''}`)),
     comTitulo ? h('span', { class: 'kk-tit' }, h('span', { class: 'kk-sep', 'aria-hidden': 'true' }, ' · '), tx(mi.titulo)) : null);
-  const dizer = (txt) => { base.classList.remove('sem-fala'); limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
+  // calmo = fala de abertura: no celular ela não cobre o aparelho; fica guardada e a Capybara mostra um sinal de recado (tocar abre)
+  const dizer = (txt, calmo) => {
+    base.classList.remove('sem-fala'); limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt));
+    if (calmo && empilhado.matches) { clearTimeout(recolher); base.classList.add('recolhido', 'tem-recado'); anunciar(balao.textContent); return; }
+    base.classList.remove('tem-recado'); mostrarBalao();
+  };
   const calar = () => { limpar(balao); base.classList.add('sem-fala'); };
   // no celular a Capybara fica presa embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
   // e volta quando ele tem algo novo a dizer (ou quando você toca nele)
   let rolagem = scrollY, rolandoSozinho = 0;
   // no celular o balão fica por cima da página: fala o tempo de ler e recolhe sozinho (tocar na Capybara mostra de novo)
   const celular = matchMedia('(max-width: 760px)');
+  const empilhado = matchMedia('(max-width: 1020px)');
   let recolher = null;
   function mostrarBalao() {
     base.classList.remove('recolhido'); rolagem = scrollY;
@@ -103,7 +109,7 @@ export function telaMissao(C, raiz, id) {
     if (Math.abs(scrollY - rolagem) > 60) base.classList.add('recolhido');
   };
   addEventListener('scroll', aoRolar, { passive: true });
-  vivo.el.addEventListener('click', mostrarBalao);
+  vivo.el.addEventListener('click', () => { base.classList.remove('tem-recado'); mostrarBalao(); });
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
 
   function ir(n) {
@@ -134,7 +140,7 @@ export function telaMissao(C, raiz, id) {
     // no computador as palavras do caso ficam na coluna do lado, como nas perguntas, e a Capybara aponta para elas
     const largo = !matchMedia('(max-width: 1020px)').matches;
     notaTermos(largo);
-    dizer(retomou && passo === 0 ? t('retomando') : largo && mi.termos?.length ? L('As palavras novas do caso estão aqui em cima. Quando terminar de ler, comece.', 'The case\'s new words are up here. When you finish reading, start.') : L('Quando terminar de ler, comece.', 'When you finish reading, start.'));
+    dizer(retomou && passo === 0 ? t('retomando') : largo && mi.termos?.length ? L('As palavras novas do caso estão aqui em cima. Quando terminar de ler, comece.', 'The case\'s new words are up here. When you finish reading, start.') : L('Quando terminar de ler, comece.', 'When you finish reading, start.'), true);
     limpar(F.botoes).append(botao(t('comecarMissao'), 'ouro', () => ir(1)));
     focarTitulo();
   }
@@ -157,7 +163,7 @@ export function telaMissao(C, raiz, id) {
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       x.el, certezaEl, retorno);
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('Faça no aparelho, com calma. A lista “O que fazer” vai se marcando sozinha. Errou? Recomeçar zera tudo.', 'Do it on the device, calmly. The “What to do” list ticks itself. Made a slip? Start over resets everything.') : (ex.tipo === 'numero' ? L('Faça a conta no papel antes de digitar: liste os valores e conte.', 'Work it out on paper before typing: list the values and count them.') : ex.tipo === 'ordenar' ? L('Pense na ordem em que as coisas acontecem de verdade.', 'Think about the order things really happen in.') : ex.tipo === 'classificar' ? L('Um item de cada vez: em que gaveta ele cabe?', 'One item at a time: which drawer does it fit?') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.'))));
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('Faça no aparelho, com calma. A lista “O que fazer” vai se marcando sozinha. Errou? Recomeçar zera tudo.', 'Do it on the device, calmly. The “What to do” list ticks itself. Made a slip? Start over resets everything.') : (ex.tipo === 'numero' ? L('Faça a conta no papel antes de digitar: liste os valores e conte.', 'Work it out on paper before typing: list the values and count them.') : ex.tipo === 'ordenar' ? L('Pense na ordem em que as coisas acontecem de verdade.', 'Think about the order things really happen in.') : ex.tipo === 'classificar' ? L('Um item de cada vez: em que gaveta ele cabe?', 'One item at a time: which drawer does it fit?') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.'))), true);
 
     const bDica = botao(t('pedirDica'), 'couro', () => {
       if (pista < npistas) {

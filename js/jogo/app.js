@@ -69,7 +69,7 @@ function montarTopo() {
     h('a', { class: 'marca', href: '#/' }, 'Capybara', h('b', {}, '.digital')),
     h('nav', { class: 'topo-acoes', 'aria-label': L('Atalhos', 'Shortcuts') },
       h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) trocarIdioma(l); } }, l.toUpperCase()))),
-      (() => { const o = getLang() === 'pt' ? 'en' : 'pt'; return h('button', { type: 'button', class: 'lang-troca', lang: o, 'aria-label': o === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => trocarIdioma(o) }, o === 'pt' ? 'Português' : 'English'); })(),
+      (() => { const o = getLang() === 'pt' ? 'en' : 'pt'; return h('button', { type: 'button', class: 'lang-troca', lang: o, 'aria-label': o === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => trocarIdioma(o) }, o === 'pt' ? 'PT' : 'EN'); })(),
       h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('ajustes'), onclick: abrirAjustes }, icone('engrenagem')),
       botaoConta())));
 }
@@ -118,13 +118,13 @@ function telaInicio() {
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
   // a estante do telecentro: lombadas de caderno, cada uma um atalho
-  const pasta = (href, ic, rot, sub) => h('li', {}, h('a', { class: 'pasta', href }, icone(ic), h('span', { class: 'pasta-tx' }, h('b', {}, rot), h('small', {}, sub))));
+  const pasta = (href, ic, rot, sub) => h('li', {}, h('a', { class: 'pasta', href }, h('span', { class: 'pasta-obj' }, h('img', { src: `img/obj-${ic}.webp`, alt: '', width: '320', height: '320', loading: 'lazy', decoding: 'async' })), h('span', { class: 'pasta-tx' }, h('b', {}, rot), h('small', {}, sub))));
   const arquivo = h('nav', { class: 'arquivo', 'aria-label': t('gavetas') }, h('ul', {},
-    pasta('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
-    pasta('#/diario', 'pena', t('diario'), t('diarioTx', { n: totalFeitas(C) })),
-    pasta('#/conquistas', 'escudo', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
-    pasta('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
-    pasta('#/certificado', 'folha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
+    pasta('#/revisao', 'revisao', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
+    pasta('#/diario', 'caderno', t('diario'), t('diarioTx', { n: totalFeitas(C) })),
+    pasta('#/conquistas', 'selos', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
+    pasta('#/diagnostico', 'teste', t('jaSei'), t('jaSeiTx')),
+    pasta('#/certificado', 'certificado', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
   limpar(raiz).append(h('div', { class: 'casa' }, entrada, placar, mapaVila(), arquivo, rodape()));
 }
 

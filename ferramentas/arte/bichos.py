@@ -1,4 +1,4 @@
-"""Os três bichos de Igará, em formas simples que o material.py pinta em guache e lápis de cor.
+"""Os três bichos de Igará (refeitos na rodada 2 do crítico: anatomia de cada espécie e guache com pincelada), em formas simples que o material.py pinta em guache e lápis de cor.
 
 - Capybara: capivara (Hydrochoerus hydrochaeris), a mesma da ementa (aprovada): corpo de barril, sem cauda à vista,
   focinho rombudo e alto, orelha pequena, patas curtas; mexerica na cabeça e lenço sálvia.
@@ -36,163 +36,423 @@ def garra(x, y, ang, comp, larg=4.5, cor="#2e2119"):
     return {"svg": f'<g transform="translate({x} {y}) rotate({ang})"><path d="{d}" fill="{cor}" stroke="{K}" stroke-width="1.6" stroke-linejoin="round"/></g>', "volume": False}
 
 
-# ------------------------------------------------------------------ Capybara
-def capybara(pose="corpo"):
-    f = [sombra_chao(-20, 160, 12)]
-    # pernas de trás (do outro lado, mais escuras)
-    f += [P("M-76 -60 V-6 C-76 2 -48 2 -48 -6 V-60Z", "#6e4a30"), P("M78 -60 V-6 C78 2 106 2 106 -6 V-60Z", "#6e4a30")]
-    # corpo de barril
-    f += [P("M-100 -110 C-96 -160 -40 -186 30 -184 C100 -182 150 -150 152 -100 C154 -60 130 -40 90 -36 L-60 -36 C-96 -40 -104 -70 -100 -110Z", "#a8774f", 3)]
-    f += [P("M-60 -160 C-20 -178 40 -178 90 -164 C40 -166 -10 -160 -50 -146Z", "#c4956a", None, vol=False)]
-    for x, y in [(-30, -120), (0, -132), (30, -118), (60, -134), (90, -112), (120, -126), (-10, -90), (50, -84), (100, -80), (12, -156), (76, -150)]:
-        f.append(T(f"M{x} {y} q6 -8 4 -16", "#7a5236", 2.2, .75))
-    # patas da frente (deste lado), com os dedos
-    f += [P("M-62 -80 C-60 -98 -26 -98 -21 -78 C-18 -62 -25 -50 -25 -38 V-6 C-25 2 -55 2 -55 -6 V-38 C-57 -52 -64 -64 -62 -80Z", "#96683f"),
-          T("M-46 -2 V-8 M-36 -2 V-8", K, 2),
-          P("M84 -74 C82 -106 114 -120 136 -102 C150 -88 142 -62 128 -48 C126 -44 127 -40 127 -34 V-6 C127 2 97 2 97 -6 V-36 C90 -46 85 -58 84 -74Z", "#96683f"),
-          T("M106 -2 V-8 M116 -2 V-8", K, 2)]
-    # lenço sálvia
-    f += [P("M-96 -162 C-80 -150 -74 -124 -82 -100 L-64 -96 C-54 -124 -60 -154 -78 -170Z", "#8fb79a"),
-          P("M-76 -104 L-92 -70 L-74 -74 L-62 -96Z", "#7fa58a", 2.4),
-          T("M-84 -150 l10 8 M-78 -132 l10 6 M-76 -114 l10 4", "#3f6b4c", 2.6)]
-    cab = [P("M-96 -198 C-98 -184 -92 -176 -84 -176 C-80 -186 -84 -198 -90 -204Z", "#6e4a30", 2.4),
-           P("M-78 -150 C-80 -186 -104 -206 -144 -206 C-176 -206 -200 -196 -212 -176 C-218 -164 -218 -142 -212 -128 C-204 -112 -184 -106 -160 -106 C-128 -106 -100 -110 -88 -118 C-80 -126 -76 -138 -78 -150Z", "#a8774f", 3),
-           P("M-122 -200 C-152 -204 -178 -198 -194 -186 C-170 -190 -146 -190 -126 -186Z", "#c4956a", None, vol=False),
-           P("M-212 -176 C-218 -164 -218 -142 -212 -128 C-204 -114 -190 -110 -178 -112 C-188 -130 -192 -156 -190 -184 C-198 -184 -206 -182 -212 -176Z", "#c4956a", None, vol=False),
-           T("M-210 -170 C-206 -176 -198 -176 -196 -170", K, 4),
-           T("M-112 -128 C-108 -144 -108 -160 -114 -172", "#7a5236", 2.4, .7),
-           E(-160, -142, 12, 7, "#e2826a", op=.5)]
-    if pose == "feliz":
-        cab += [T("M-142 -176 C-138 -184 -128 -184 -124 -176", "#2a1c14", 3.6),
-                T("M-213 -134 C-204 -122 -190 -124 -184 -134", K, 3.2)]
-        rot = "rotate(7 -88 -128)"
-        laranja_rot = "rotate(-10 -130 -220)"
-    elif pose == "pensa":
-        cab += [E(-133, -180, 7, 8, "#2a1c14"), E(-133, -184, 2.4, 2.4, "#fff"),
-                T("M-146 -192 C-140 -197 -128 -197 -122 -190", K, 3),
-                T("M-210 -131 C-203 -130 -196 -130 -190 -132", K, 3)]
-        rot = "rotate(-5 -88 -128)"
-        laranja_rot = "rotate(6 -130 -220)"
+# ------------------------------------------------------------------ geometria à mão
+import math, random
+
+def _catmull(pts, passos=10):
+    """Suaviza uma lista de pontos (x, y, ...) com Catmull-Rom; os valores extras (largura) são interpolados também."""
+    out = []
+    n = len(pts)
+    for i in range(n - 1):
+        p0 = pts[max(0, i - 1)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(n - 1, i + 2)]
+        for k in range(passos):
+            t = k / passos; t2 = t * t; t3 = t2 * t
+            out.append(tuple(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3)
+                             for a, b, c, d in zip(p0, p1, p2, p3)))
+    out.append(tuple(pts[-1]))
+    return out
+
+def _d(pts):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+
+def tubo(pontos, pelo=0.0, seed=1, ponta=True):
+    """Membro como tubo: pontos = [(x, y, largura), ...] na linha do meio. Devolve o 'd' do contorno.
+    pelo > 0 deixa a borda com tufos (pelagem comprida)."""
+    rnd = random.Random(seed)
+    c = _catmull(pontos, 8)
+    esq, dir_ = [], []
+    for i, (x, y, w) in enumerate(c):
+        xa, ya = c[max(0, i - 1)][:2]; xb, yb = c[min(len(c) - 1, i + 1)][:2]
+        dx, dy = xb - xa, yb - ya; L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        t1 = w / 2 + (pelo * (0.4 + 0.6 * rnd.random()) if pelo and i % 3 == 1 else 0)
+        t2 = w / 2 + (pelo * (0.4 + 0.6 * rnd.random()) if pelo and i % 3 == 2 else 0)
+        esq.append((x + nx * t1, y + ny * t1)); dir_.append((x - nx * t2, y - ny * t2))
+    # pontas arredondadas: meia volta para fora, de um lado ao outro
+    def tampa(cx, cy, w, ang0):
+        return [(cx + math.cos(ang0 - math.pi * k / 8) * w / 2, cy + math.sin(ang0 - math.pi * k / 8) * w / 2) for k in range(1, 8)]
+    def ang_n(i):
+        xa, ya = c[max(0, i - 1)][:2]; xb, yb = c[min(len(c) - 1, i + 1)][:2]
+        return math.atan2(xb - xa, -(yb - ya))  # ângulo da normal (-dy, dx)
+    x1, y1, w1 = c[-1]; xa, ya, wa = c[0]
+    an1 = ang_n(len(c) - 1); an0 = ang_n(0)
+    pts = esq + (tampa(x1, y1, w1, an1) if ponta else []) + dir_[::-1] + (tampa(xa, ya, wa, an0 + math.pi) if ponta else [])
+    return _d(pts)
+
+def peludo(pontos, amp=8, cada=2, seed=3, passos=6):
+    """Contorno fechado suave (pontos de controle) com a borda em tufos de pelo apontando para fora."""
+    rnd = random.Random(seed)
+    c = _catmull(list(pontos) + [pontos[0], pontos[1]], passos)[passos:-passos] if len(pontos) > 3 else list(pontos)
+    cx = sum(p[0] for p in c) / len(c); cy = sum(p[1] for p in c) / len(c)
+    out = []
+    for i, (x, y) in enumerate(c):
+        if amp and i % cada == 0:
+            xa, ya = c[i - 1]; xb, yb = c[(i + 1) % len(c)]
+            dx, dy = xb - xa, yb - ya; L = math.hypot(dx, dy) or 1
+            nx, ny = dy / L, -dx / L
+            if (x - cx) * nx + (y - cy) * ny < 0:
+                nx, ny = -nx, -ny
+            a = amp * (0.5 + 0.7 * rnd.random())
+            out.append((x + nx * a + dx / L * a * 0.5, y + ny * a + dy / L * a * 0.5))
+        else:
+            out.append((x, y))
+    return _d(out)
+
+def pelos(clip_d, caixa, n, comp, ang, cor, sw=2.0, var=25, seed=5, op=None, curva=0.25):
+    """Muitos riscos curtos de lápis (pelagem), presos dentro de clip_d. caixa = (x0, y0, x1, y1); ang em graus (direção do pelo)."""
+    rnd = random.Random(seed)
+    x0, y0, x1, y1 = caixa
+    dd = []
+    for _ in range(n):
+        x = rnd.uniform(x0, x1); y = rnd.uniform(y0, y1)
+        a = math.radians(ang + rnd.uniform(-var, var)); L = comp * rnd.uniform(.6, 1.25)
+        ex, ey = x + math.cos(a) * L, y + math.sin(a) * L
+        mx, my = (x + ex) / 2 - math.sin(a) * L * curva, (y + ey) / 2 + math.cos(a) * L * curva
+        dd.append(f"M{x:.1f} {y:.1f} Q{mx:.1f} {my:.1f} {ex:.1f} {ey:.1f}")
+    cid = f"cl{seed}{n}{abs(hash(clip_d)) % 99991}"
+    o = f' opacity="{op}"' if op else ""
+    svg = (f'<defs><clipPath id="{cid}"><path d="{clip_d}"/></clipPath></defs>'
+           f'<g clip-path="url(#{cid})"><path d="{" ".join(dd)}" fill="none" stroke="{cor}" stroke-width="{sw}" stroke-linecap="round"{o}/></g>')
+    return {"svg": svg, "volume": False, "lapis": True}
+
+def Gl(formas, transform):
+    """Como G, mas mantém as marcas (lapis, pincel) de cada forma."""
+    out = []
+    for f in formas:
+        g = dict(f); g["svg"] = f'<g transform="{transform}">{f["svg"]}</g>'; out.append(g)
+    return out
+
+
+# ------------------------------------------------------------------ Capybara (Hydrochoerus hydrochaeris)
+# corpo de barril com a garupa mais alta que a cernelha, sem cauda à vista; cabeça grande e quadrada, focinho alto
+# e rombudo com as narinas em cima; olhos e orelhas altos (bicho de água: só eles ficam de fora); patas curtas,
+# 4 dedos na frente e 3 atrás, com membrana e unhas escuras. Mexerica na cabeça e lenço sálvia (marca dela).
+CAPY = "#a8774f"; CAPY_CL = "#c4956a"; CAPY_ESC = "#7a5236"; CAPY_LONGE = "#6e4a30"; UNHA = "#2e2119"
+
+def pe_capy(x, y, dedos, comp, alt, cor, seed=1):
+    """Pé apoiado no chão (y = chão), apontando para a esquerda: almofada curta, dedos com membrana e unha escura."""
+    f = []
+    d = (f"M{x+4} {y-alt} C{x-comp*.4:.1f} {y-alt-1:.1f} {x-comp*.85:.1f} {y-alt*.7:.1f} {x-comp:.1f} {y-alt*.25:.1f} "
+         f"C{x-comp-1:.1f} {y} {x-comp*.8:.1f} {y+1:.1f} {x-comp*.5:.1f} {y} L{x+6} {y} C{x+9} {y-alt*.5:.1f} {x+8} {y-alt+2:.1f} {x+4} {y-alt}Z")
+    f.append(P(d, cor, 2.2, vol=False))
+    for k in range(dedos):
+        t = k / max(1, dedos - 1)
+        ux = x - comp * (0.98 - 0.22 * t); uy = y - 1.5 - alt * 0.45 * t
+        f.append(P(f"M{ux+4:.1f} {uy-4:.1f} c-5 0 -8 2 -8 5 c3 1 6 0 8 -1Z", UNHA, 1.2, vol=False))
+    f.append(T(f"M{x-comp*.55:.1f} {y-alt*.85:.1f} l-3 {alt*.6:.1f} M{x-comp*.75:.1f} {y-alt*.65:.1f} l-3 {alt*.5:.1f}", CAPY_ESC, 1.6, .8))
+    return f
+
+CAB_D = None
+
+def _capy_cabeca(expr="neutra", mex=0):
+    """Cabeça com o pescoço em (0, 0), olhando para a esquerda; o pescoço entra no corpo. A mexerica vai junto."""
+    cab_d = ("M40 -58 C30 -62 20 -60 0 -60 C-20 -62 -40 -63 -60 -62 C-90 -60 -112 -58 -122 -50 C-130 -44 -132 -30 -131 -10 "
+             "C-130 10 -126 26 -114 32 C-90 40 -50 40 -24 36 C0 34 24 30 40 30 C60 20 60 -40 40 -58Z")
+    f = []
+    f.append(P("M-6 -54 C-10 -70 6 -76 14 -66 C17 -60 12 -52 4 -50Z", CAPY_LONGE, 2.2))
+    global CAB_D
+    CAB_D = cab_d
+    f.append(P("M-131 -18 C-130 -40 -124 -52 -104 -56 C-96 -40 -96 -6 -98 18 C-104 30 -112 33 -118 31 C-128 22 -131 6 -131 -18Z", "#9a6a44", None, vol=False))
+    f.append(pelos(cab_d, (-130, -64, 44, 38), 90, 9, 175, CAPY_ESC, 1.5, 18, seed=11, op=.5))
+    f.append(P("M-90 -58 C-60 -64 -20 -60 10 -50 C-20 -54 -60 -54 -92 -50Z", CAPY_CL, None, vol=False))
+    # contorno de lápis só onde a cabeça tem borda (no pescoço ela se funde ao corpo)
+    f.append(T("M-20 -63 C-36 -64 -50 -63 -60 -62 C-90 -60 -112 -58 -122 -50 C-130 -44 -132 -30 -131 -10 C-130 10 -126 26 -114 32 C-90 40 -50 40 -24 36 C-8 35 4 33 14 31", K, 3))
+    f.append(T("M-124 -46 C-120 -51 -113 -51 -110 -46", "#2a1c14", 3.2))          # narina em cima do focinho
+    f.append(T("M-58 -6 C-50 8 -48 22 -54 34", CAPY_ESC, 2, .55))                  # linha da bochecha (masseter)
+    f.append(P("M-20 -56 C-16 -70 0 -72 4 -60 C2 -52 -8 -50 -16 -51Z", CAPY, 2.4))  # orelha deste lado
+    f.append(P("M-14 -58 C-11 -65 -4 -65 -2 -60 C-5 -56 -9 -55 -13 -56Z", "#7a4a36", None, vol=False))
+    f.append(E(-80, 8, 11, 6, "#e2826a", op=.45))
+    if expr == "feliz":
+        f += [T("M-79 -38 C-75 -48 -61 -48 -57 -38", "#2a1c14", 4.4),
+              P("M-128 18 C-120 30 -106 30 -100 20 C-108 24 -120 24 -128 18Z", "#7a4a36", 2.2, vol=False),
+              T("M-100 20 C-94 16 -90 12 -88 6", K, 2.6), E(-80, 6, 14, 8, "#e2826a", op=.5)]
+    elif expr == "pensa":
+        f += [E(-66, -38, 6.5, 7.5, "#2a1c14"), E(-66, -43, 2.3, 2.3, "#fff"),
+              T("M-80 -53 C-74 -59 -62 -59 -56 -53", K, 3),
+              T("M-127 22 C-120 21 -112 21 -106 23", K, 2.6)]
     else:
-        cab += [E(-134, -176, 7, 8, "#2a1c14"), E(-136, -179, 2.4, 2.4, "#fff"),
-                T("M-144 -186 C-140 -191 -128 -191 -124 -185", K, 3),
-                T("M-212 -132 C-204 -126 -194 -128 -188 -134", K, 3)]
-        rot = ""
-        laranja_rot = ""
-    laranja = [P("M-150 -206 C-160 -236 -126 -248 -112 -226 C-104 -212 -118 -200 -134 -202Z", "#ef8a2e"),
-               T("M-131 -236 C-130 -242 -128 -246 -125 -249", K, 3),
-               P("M-127 -246 C-122 -258 -108 -262 -98 -254 C-106 -248 -116 -244 -127 -246Z", "#7fa58a", 2, vol=False)]
-    if laranja_rot:
-        laranja = G(laranja, laranja_rot)
-    cab += laranja
-    if rot:
-        cab = G(cab, rot)
-    f += cab
+        f += [E(-68, -38, 6.5, 7.5, "#2a1c14"), E(-70, -41, 2.3, 2.3, "#fff"),
+              T("M-128 20 C-121 26 -111 25 -105 20", K, 2.6)]
+    f += Gl(_mexerica(mex), "translate(-56 -60)")
+    return f
+
+def _mexerica(rot=0):
+    f = [P("M-20 2 C-30 -30 10 -42 22 -18 C28 -4 16 6 0 4Z", "#ef8a2e"),
+         T("M3 -30 C4 -36 6 -40 9 -43", K, 3),
+         P("M7 -40 C12 -52 26 -56 36 -48 C28 -42 18 -38 7 -40Z", "#7fa58a", 2, vol=False),
+         T("M-10 -14 C-8 -20 -2 -24 4 -25", "#f6b26b", 2.6, .9)]
+    return Gl(f, f"rotate({rot})") if rot else f
+
+def _unir(f, corpo_d, tr):
+    """Corpo e cabeça numa mancha só de guache (o pescoço não tem costura); o contorno já foi riscado antes."""
+    m = {"svg": f'<g fill="{CAPY}"><path d="{corpo_d}"/><g transform="{tr}"><path d="{CAB_D}"/></g></g>', "volume": True}
+    return [m if x == "UNIAO" else x for x in f]
+
+def lenco(x, y, rot=0):
+    """Lenço sálvia amarrado no pescoço: a faixa que dá a volta e a ponta em triângulo caindo no peito, com o nó."""
+    f = [P("M-26 -40 C-14 -30 -2 -6 -6 20 L14 22 C20 -8 8 -36 -10 -50Z", "#8fb79a", 2.6),
+         P("M-8 4 C-24 18 -30 38 -24 58 C-12 46 0 34 10 18Z", "#7fa58a", 2.4),
+         E(2, 10, 9, 8, "#7fa58a", K, 2.2),
+         T("M-14 -30 l9 6 M-6 -14 l9 4 M-20 24 l8 4 M-22 40 l8 2", "#3f6b4c", 2.4)]
+    return Gl(f, f"translate({x} {y}) rotate({rot})")
+
+def capybara(pose="corpo"):
+    f = [sombra_chao(-10, 165, 12)]
+    if pose == "pensa":
+        return _capy_sentada(f)
+    corpo_d = ("M-96 -140 C-92 -170 -50 -178 0 -182 C56 -188 108 -212 140 -196 C166 -182 168 -132 156 -102 "
+               "C146 -76 122 -58 94 -54 L-46 -52 C-84 -56 -100 -90 -96 -140Z")
+    # patas do outro lado (escuras, um pouco para trás)
+    erguida = pose == "feliz"
+    f += [P(tubo([(-44, -90, 30), (-42, -50, 24), (-40, -6, 21)]), CAPY_LONGE, 2.4)] + pe_capy(-32, 0, 4, 26, 14, CAPY_LONGE)
+    f += [P(tubo([(128, -110, 40), (132, -60, 28), (136, -6, 22)]), CAPY_LONGE, 2.4)] + pe_capy(150, 0, 3, 34, 14, CAPY_LONGE)
+    f.append(T(corpo_d, K, 6))
+    f.append("UNIAO")
+    f.append(P("M-60 -166 C-20 -176 40 -182 96 -200 C120 -206 140 -200 146 -190 C110 -190 40 -172 -40 -156Z", CAPY_CL, None, vol=False))
+    f.append(pelos(corpo_d, (-100, -205, 165, -50), 260, 14, 168, CAPY_ESC, 1.8, 18, seed=21, op=.6))
+    f.append(pelos(corpo_d, (-90, -215, 165, -150), 60, 12, 172, "#d8b48a", 1.6, 15, seed=22, op=.7))
+    f.append(T("M-46 -54 C10 -50 60 -50 92 -56", CAPY_ESC, 2, .6))
+    # coxa traseira deste lado: massa grande que nasce do corpo; pé comprido com 3 dedos
+    coxa = "M70 -156 C104 -170 148 -150 152 -108 C150 -84 138 -68 128 -58 C124 -46 124 -30 124 -6 L96 -6 C96 -34 92 -52 82 -70 C66 -96 58 -130 70 -150Z"
+    f.append(P(coxa, CAPY, 2.8))
+    f.append(pelos(coxa, (60, -160, 150, -14), 60, 12, 110, CAPY_ESC, 1.7, 20, seed=23, op=.6))
+    f += pe_capy(124, 0, 3, 40, 16, CAPY)
+    # pata da frente deste lado: curta, com 4 dedos
+    if erguida:
+        f.append(P(tubo([(-70, -100, 32), (-86, -64, 24), (-112, -58, 20)]), CAPY, 2.6))
+        f.append(P("M-112 -68 C-126 -70 -134 -62 -130 -52 C-124 -46 -114 -48 -108 -52Z", CAPY, 2.2))
+        for k in range(4):
+            f.append(P(f"M{-128+k*1.5:.1f} {-64+k*4:.1f} c-6 0 -8 3 -7 6 c3 0 6 -2 7 -4Z", UNHA, 1.4, vol=False))
+    else:
+        f.append(P(tubo([(-70, -112, 42), (-63, -70, 29), (-60, -38, 22), (-62, -6, 21)]), CAPY, 2.6))
+        f += pe_capy(-54, 0, 4, 28, 15, CAPY)
+    tr = "translate(-84 -138) rotate(12)" if pose == "feliz" else "translate(-84 -128)"
+    cab = Gl(_capy_cabeca("feliz" if pose == "feliz" else "neutra", -14 if pose == "feliz" else 0), tr)
+    f = _unir(f, corpo_d, tr) + cab
+    f += lenco(-78, -112, 8 if pose == "feliz" else 0)
+    return f, (-240, -280, 410, 300)
+
+def _capy_sentada(f):
+    """Pensando: sentada nas ancas como um cachorro, patas da frente retas, cabeça erguida olhando a mexerica."""
+    corpo_d = ("M-44 -170 C-20 -190 26 -184 58 -156 C96 -124 138 -88 144 -46 C148 -16 130 0 98 0 L0 0 "
+               "C-28 -4 -42 -24 -46 -64 C-50 -110 -60 -150 -44 -170Z")
+    f += [P(tubo([(-4, -110, 28), (-4, -56, 22), (-4, -6, 20)]), CAPY_LONGE, 2.4)] + pe_capy(8, 0, 4, 26, 13, CAPY_LONGE)
+    f.append(T(corpo_d, K, 6))
+    f.append("UNIAO")
+    f.append(pelos(corpo_d, (-60, -195, 150, 0), 240, 14, 120, CAPY_ESC, 1.8, 18, seed=31, op=.6))
+    f.append(P("M-34 -170 C0 -184 34 -170 60 -150 C30 -164 0 -170 -30 -162Z", CAPY_CL, None, vol=False))
+    coxa = "M36 -104 C80 -122 130 -92 138 -50 C142 -20 124 -4 96 -4 L36 -4 C20 -22 16 -60 36 -104Z"
+    f.append(P(coxa, CAPY, 2.8))
+    f.append(pelos(coxa, (16, -126, 142, -4), 60, 12, 115, CAPY_ESC, 1.7, 20, seed=32, op=.6))
+    f += pe_capy(64, 0, 3, 46, 15, CAPY)
+    f.append(P(tubo([(-32, -116, 32), (-34, -64, 25), (-36, -6, 22)]), CAPY, 2.6))
+    f += pe_capy(-22, 0, 4, 28, 14, CAPY)
+    tr = "translate(-30 -160) rotate(-16)"
+    cab = Gl(_capy_cabeca("pensa", 10), tr)
+    f = _unir(f, corpo_d, tr) + cab
+    f += lenco(-34, -138, -18)
     return f, (-240, -280, 410, 300)
 
 
-# ------------------------------------------------------------------ Seu Tonho
-PELO = "#9a8870"; PELO2 = "#b4a286"; ESCURO = "#4b3626"; CARA = "#efe3c6"
+# ------------------------------------------------------------------ Seu Tonho (Bradypus variegatus)
+# preguiça-de-três-dedos sentada num banquinho de madeira, curvada sobre o celular: braços muito mais compridos que
+# as pernas, três garras longas e curvas em cada mão e em cada pé, corpo esguio de pelo comprido e desgrenhado,
+# cara clara com a máscara escura que sai dos olhos para trás, nariz escuro e o "sorriso" natural da espécie.
+# Boné terracota e óculos redondos (a marca dele).
+PELO = "#9a8870"; PELO_CL = "#bcab8b"; PELO_ESC = "#6f5d48"; BRACO = "#a08d72"; ESCURO = "#4b3626"; CARA = "#efe3c6"
+MAD = "#a8774f"; MAD2 = "#7a5236"
 
-def _tonho_cabeca(feliz=False):
-    c = [P("M-80 -360 C-84 -420 -40 -446 0 -446 C40 -446 84 -420 80 -360 C78 -318 44 -294 0 -294 C-44 -294 -78 -318 -80 -360Z", "#a39077", 3),
-         # franja de pelo em volta da cara
-         T("M-74 -340 l-8 6 M-78 -362 l-9 2 M74 -340 l8 6 M78 -362 l9 2 M-60 -312 l-6 8 M60 -312 l6 8", "#7a6650", 2.4),
-         P("M-60 -352 C-60 -386 -30 -398 0 -398 C30 -398 60 -386 60 -352 C60 -322 34 -306 0 -306 C-34 -306 -60 -322 -60 -352Z", CARA, None, vol=False),
-         # a máscara: faixa escura que sai do olho para trás, típica do Bradypus
-         P("M-14 -356 C-18 -368 -32 -374 -46 -372 C-58 -370 -68 -364 -72 -356 C-60 -352 -48 -344 -36 -342 C-24 -342 -12 -346 -14 -356Z", ESCURO, None, vol=False),
-         P("M14 -356 C18 -368 32 -374 46 -372 C58 -370 68 -364 72 -356 C60 -352 48 -344 36 -342 C24 -342 12 -346 14 -356Z", ESCURO, None, vol=False),
-         E(0, -334, 10, 7, "#2a1c14"), E(-3, -336, 2.6, 1.8, "#7a6650")]
+def banquinho():
+    f = []
+    for x0, x1 in ((-58, -74), (58, 74)):
+        f.append(P(tubo([(x0, -124, 14), (x1, -4, 12)], ponta=False), MAD2, 2.4))
+    f.append(P(tubo([(-66, -54, 9), (66, -54, 9)], ponta=False), MAD2, 2.2, vol=False))
+    f.append(P("M-82 -132 C-82 -144 82 -144 82 -132 L80 -116 C80 -106 -80 -106 -80 -116Z", MAD, 2.8))
+    f.append(T("M-70 -126 C-30 -132 30 -132 70 -126", "#c4956a", 2.4, .8))
+    return f
+
+def _tonho_cabeca(feliz=False, cy=-338):
+    dy = cy + 338
+    r = 62
+    pts = [(math.cos(a) * (r + 4) , math.sin(a) * (r - 2) - 338 + dy) for a in [k * math.pi / 8 for k in range(16)]]
+    c = [P(peludo(pts, 7, 1, seed=41, passos=3), "#a39077", 3)]
+    c.append(pelos(peludo(pts, 0, 1, seed=41, passos=3), (-70, -406 + dy, 70, -270 + dy), 40, 12, 90, PELO_ESC, 1.6, 50, seed=42, op=.6))
+    cara = f"M-50 {-340+dy} C-50 {-372+dy} -26 {-384+dy} 0 {-384+dy} C26 {-384+dy} 50 {-372+dy} 50 {-340+dy} C50 {-312+dy} 28 {-292+dy} 0 {-292+dy} C-28 {-292+dy} -50 {-312+dy} -50 {-340+dy}Z"
+    c.append(P(cara, CARA, None, vol=False))
+    for s in (-1, 1):
+        c.append(P(f"M{-10*s} {-346+dy} C{-14*s} {-358+dy} {-28*s} {-362+dy} {-40*s} {-360+dy} C{-52*s} {-358+dy} {-62*s} {-352+dy} {-66*s} {-344+dy} "
+                   f"C{-54*s} {-340+dy} {-42*s} {-334+dy} {-30*s} {-332+dy} C{-18*s} {-332+dy} {-8*s} {-336+dy} {-10*s} {-346+dy}Z", ESCURO, None, vol=False))
+    c += [E(0, -322 + dy, 9, 6.5, "#2a1c14"), E(-3, -324 + dy, 2.4, 1.6, "#7a6650")]
     if feliz:
-        c += [T("M-36 -356 C-32 -362 -24 -362 -20 -356", "#f3efe4", 3.2), T("M20 -356 C24 -362 32 -362 36 -356", "#f3efe4", 3.2),
-              T("M-16 -320 C-8 -310 8 -310 16 -320", ESCURO, 3.2)]
+        c += [T(f"M-31 {-346+dy} C-27 {-352+dy} -19 {-352+dy} -15 {-346+dy}", "#f3efe4", 3.2),
+              T(f"M15 {-346+dy} C19 {-352+dy} 27 {-352+dy} 31 {-346+dy}", "#f3efe4", 3.2),
+              T(f"M-15 {-309+dy} C-7 {-299+dy} 7 {-299+dy} 15 {-309+dy}", ESCURO, 3.2)]
     else:
-        c += [E(-28, -357, 6.5, 7, "#140d09"), E(-30, -360, 2.2, 2.2, "#fff"), E(28, -357, 6.5, 7, "#140d09"), E(26, -360, 2.2, 2.2, "#fff"),
-              T("M-14 -320 C-6 -313 6 -313 14 -320", ESCURO, 3)]
-    # óculos redondos de aro fino
-    c += [E(-29, -357, 17, 17, "#ffffff", K, 2.6, op=None)]
-    c[-1] = {"svg": '<circle cx="-29" cy="-357" r="17" fill="#ffffff" fill-opacity=".12" stroke="#5a3a26" stroke-width="2.8"/>', "volume": False}
-    c += [{"svg": '<circle cx="29" cy="-357" r="17" fill="#ffffff" fill-opacity=".12" stroke="#5a3a26" stroke-width="2.8"/>', "volume": False},
-          T("M-12 -359 C-6 -365 6 -365 12 -359 M-46 -360 L-70 -366 M46 -360 L70 -366", K, 2.6)]
-    # boné terracota, aba para a frente
-    c += [P("M-70 -398 C-70 -452 70 -452 70 -398 C40 -404 -40 -404 -70 -398Z", "#c8664a", 3),
-          T("M0 -446 V-402 M-36 -438 C-44 -424 -46 -410 -46 -400 M36 -438 C44 -424 46 -410 46 -400", "#a6492a", 2.2),
-          E(0, -447, 7, 4, "#a6492a", K, 2),
-          P("M-66 -400 C-40 -386 40 -386 66 -400 C50 -412 -50 -412 -66 -400Z", "#a6492a", 2.6, vol=False)]
+        c += [E(-23, -346 + dy, 6, 6.5, "#140d09"), E(-25, -349 + dy, 2, 2, "#fff"), E(23, -346 + dy, 6, 6.5, "#140d09"), E(21, -349 + dy, 2, 2, "#fff"),
+              T(f"M-13 {-309+dy} C-5 {-302+dy} 5 {-302+dy} 13 {-309+dy}", ESCURO, 3)]
+    c += [{"svg": f'<circle cx="-24" cy="{-346+dy}" r="15" fill="#ffffff" fill-opacity=".12" stroke="#5a3a26" stroke-width="2.8"/>', "volume": False},
+          {"svg": f'<circle cx="24" cy="{-346+dy}" r="15" fill="#ffffff" fill-opacity=".12" stroke="#5a3a26" stroke-width="2.8"/>', "volume": False},
+          T(f"M-9 {-348+dy} C-4 {-353+dy} 4 {-353+dy} 9 {-348+dy} M-39 {-349+dy} L-62 {-354+dy} M39 {-349+dy} L62 {-354+dy}", K, 2.6)]
+    c += [P(f"M-58 {-382+dy} C-58 {-430+dy} 58 {-430+dy} 58 {-382+dy} C34 {-388+dy} -34 {-388+dy} -58 {-382+dy}Z", "#c8664a", 3),
+          T(f"M0 {-424+dy} V{-386+dy} M-30 {-418+dy} C-36 {-406+dy} -38 {-394+dy} -38 {-384+dy} M30 {-418+dy} C36 {-406+dy} 38 {-394+dy} 38 {-384+dy}", "#a6492a", 2.2),
+          E(0, -425 + dy, 6, 3.5, "#a6492a", K, 2),
+          P(f"M-56 {-384+dy} C-34 {-372+dy} 34 {-372+dy} 56 {-384+dy} C42 {-394+dy} -42 {-394+dy} -56 {-384+dy}Z", "#a6492a", 2.6, vol=False)]
     return c
 
 def tonho(pose="corpo"):
-    f = [sombra_chao(0, 110, 12)]
-    # pés curtos com três garras
+    feliz = pose == "feliz"
+    f = [sombra_chao(0, 100, 11)] + banquinho()
+    # pernas curtas: coxas no assento, canelas caindo na frente do banco, pés com três garras
     for s in (-1, 1):
-        f.append(P(f"M{-30*s} -70 C{-50*s} -66 {-78*s} -50 {-80*s} -20 C{-80*s} -4 {-60*s} 0 {-40*s} -2 C{-24*s} -4 {-20*s} -30 {-22*s} -60Z", "#8a7860"))
-        for k, a in enumerate((-8, 6, 20)):
-            x = -64 * s + k * 12 * s
-            f.append(garra(x, -6, 90 - a * s if s > 0 else 90 + a, 18, 3.6))
-    # corpo em pera, pelo comprido
-    f += [P("M-66 -296 C-108 -262 -118 -130 -96 -70 C-80 -26 80 -26 96 -70 C118 -130 108 -262 66 -296 C40 -310 -40 -310 -66 -296Z", PELO, 3),
-          P("M-50 -250 C-64 -200 -62 -110 -44 -64 C-20 -44 20 -44 44 -64 C62 -110 64 -200 50 -250 C30 -262 -30 -262 -50 -250Z", PELO2, None, vol=False)]
-    for x, y in [(-84, -210), (-90, -160), (-82, -110), (84, -210), (90, -160), (82, -110), (-30, -120), (26, -96), (0, -150)]:
-        f.append(T(f"M{x} {y} q{4 if x < 0 else -4} 10 {2 if x < 0 else -2} 20", "#7a6650", 2.2, .8))
-    # braço esquerdo (da pessoa que olha): segura o celular
-    f += [P("M-72 -284 C-120 -262 -130 -192 -112 -160 C-98 -136 -62 -146 -30 -186 L-42 -214 C-62 -196 -84 -184 -90 -196 C-96 -214 -84 -250 -60 -266Z", "#a39077", 2.8)]
-    if pose == "feliz":
-        # braço direito levantado, acenando com as três garras abertas
-        f += [P("M72 -284 C108 -300 128 -340 134 -392 C136 -408 116 -414 110 -398 C104 -356 92 -322 60 -300Z", "#a39077", 2.8),
-              garra(120, -404, -70, 30, 5), garra(126, -400, -48, 32, 5), garra(130, -394, -26, 30, 5)]
+        d = tubo([(34 * s, -150, 42), (46 * s, -128, 36), (52 * s, -96, 28), (54 * s, -70, 24)], pelo=5, seed=50 + s)
+        f.append(P(d, PELO, 2.6))
+        f.append(pelos(d, (20 * s - 30, -160, 20 * s + 50, -60), 26, 10, 95, PELO_ESC, 1.6, 20, seed=52 + s, op=.6))
+        for k, a in enumerate((-18, 0, 18)):
+            f.append(garra(54 * s + (k - 1) * 8, -62, 90 + a * s * -1 + 8 * s, 26, 3.6))
+    # tronco esguio e curvado (ombros caídos para a frente), pelo comprido
+    tronco = [(-42, -300), (-56, -262), (-64, -210), (-64, -164), (-56, -136), (0, -126), (56, -136), (64, -164), (64, -210), (56, -262), (42, -300), (0, -312)]
+    td = peludo(tronco, 9, 2, seed=61)
+    f.append(P(td, PELO, 3))
+    f.append(P(peludo([(-30, -282), (-38, -230), (-34, -170), (0, -150), (34, -170), (38, -230), (30, -282), (0, -292)], 6, 2, seed=62), PELO_CL, None, vol=False))
+    f.append(pelos(td, (-80, -312, 80, -126), 150, 18, 95, PELO_ESC, 1.7, 22, seed=63, op=.65))
+    f.append(pelos(td, (-60, -300, 60, -150), 50, 14, 90, "#d9ccb0", 1.5, 18, seed=64, op=.7))
+    # celular
+    cel = [P("M-24 -246 C-24 -254 -18 -258 -12 -258 H12 C18 -258 24 -254 24 -246 V-178 C24 -172 18 -168 12 -168 H-12 C-18 -168 -24 -172 -24 -178Z", "#3f6b4c", 2.8, vol=False),
+           P("M-16 -248 H16 V-184 H-16Z", "#d6e4d6", None, vol=False), T("M-9 -232 H9 M-9 -220 H5 M-9 -208 H9", "#3f6b4c", 3)]
+    # braço esquerdo (de quem olha): desce pelo lado até o cotovelo, abaixo da cintura, e volta para segurar o celular
+    be = tubo([(-44, -294, 38), (-72, -256, 34), (-88, -200, 30), (-86, -160, 28), (-62, -164, 25), (-36, -196, 22)], pelo=6, seed=71)
+    if feliz:
+        # o celular fica na mão esquerda, apoiado no colo; a direita acena lá no alto
+        f += Gl(cel, "translate(-10 18) rotate(-8)")
+        f.append(P(be, BRACO, 2.8))
+        f.append(pelos(be, (-110, -300, -20, -150), 50, 13, 100, PELO_ESC, 1.6, 30, seed=72, op=.6))
+        f += [garra(-40, -190, -40, 30, 4.6), garra(-36, -180, -18, 31, 4.6), garra(-34, -170, 4, 29, 4.6)]
+        bd = tubo([(50, -294, 40), (88, -318, 36), (118, -360, 32), (132, -404, 28), (136, -428, 24)], pelo=6, seed=73)
+        f.append(P(bd, BRACO, 2.8))
+        f.append(pelos(bd, (40, -440, 150, -280), 46, 13, -60, PELO_ESC, 1.6, 30, seed=74, op=.6))
+        f += [garra(128, -432, -112, 34, 5), garra(136, -436, -88, 36, 5), garra(144, -432, -64, 34, 5)]
+    elif pose == "tela":
+        # no telecentro: o braço comprido vai até o mouse, na mesa ao lado; o outro descansa no colo
+        bt = tubo([(-44, -294, 38), (-78, -266, 34), (-118, -240, 30), (-156, -226, 26), (-176, -222, 24)], pelo=6, seed=71)
+        f.append(P(bt, BRACO, 2.8))
+        f.append(pelos(bt, (-190, -300, -30, -210), 50, 13, 170, PELO_ESC, 1.6, 25, seed=72, op=.6))
+        f += [garra(-182, -230, 150, 26, 4.2), garra(-184, -222, 168, 27, 4.2), garra(-182, -214, 186, 25, 4.2)]
+        bd = tubo([(44, -294, 38), (74, -252, 34), (84, -200, 30), (70, -164, 27), (36, -158, 24)], pelo=6, seed=73)
+        f.append(P(bd, BRACO, 2.8))
+        f.append(pelos(bd, (20, -300, 100, -150), 46, 13, 80, PELO_ESC, 1.6, 30, seed=74, op=.6))
+        f += [garra(30, -166, 170, 26, 4.2), garra(30, -156, 186, 26, 4.2), garra(32, -146, 200, 24, 4.2)]
     else:
-        f += [P("M72 -284 C120 -262 130 -192 112 -160 C98 -136 62 -146 30 -186 L42 -214 C62 -196 84 -184 90 -196 C96 -214 84 -250 60 -266Z", "#a39077", 2.8)]
-    # celular verde
-    f += [P("M-26 -236 C-26 -244 -20 -248 -14 -248 H14 C20 -248 26 -244 26 -236 V-160 C26 -154 20 -150 14 -150 H-14 C-20 -150 -26 -154 -26 -160Z", "#3f6b4c", 2.8, vol=False),
-          P("M-18 -238 H18 V-166 H-18Z", "#d6e4d6", None, vol=False), T("M-10 -220 H10 M-10 -208 H6 M-10 -196 H10", "#3f6b4c", 3)]
-    # garras da mão esquerda abraçando o celular
-    f += [garra(-34, -204, -12, 30, 4.6), garra(-36, -192, 2, 30, 4.6), garra(-36, -180, 16, 28, 4.6)]
-    if pose != "feliz":
-        f += [garra(34, -204, 192, 30, 4.6), garra(36, -192, 178, 30, 4.6), garra(36, -180, 164, 28, 4.6)]
-    f += _tonho_cabeca(pose == "feliz")
+        f.append(P(be, BRACO, 2.8))
+        f.append(pelos(be, (-110, -300, -20, -150), 50, 13, 100, PELO_ESC, 1.6, 30, seed=72, op=.6))
+        bd = tubo([(44, -294, 38), (72, -256, 34), (88, -200, 30), (86, -160, 28), (62, -164, 25), (36, -196, 22)], pelo=6, seed=73)
+        f.append(P(bd, BRACO, 2.8))
+        f.append(pelos(bd, (20, -300, 110, -150), 50, 13, 80, PELO_ESC, 1.6, 30, seed=74, op=.6))
+        f += cel
+        # garras abraçando as bordas do celular
+        f += [garra(-34, -214, -14, 32, 4.6), garra(-36, -201, 2, 32, 4.6), garra(-36, -188, 18, 30, 4.6)]
+        f += [garra(34, -214, 194, 32, 4.6), garra(36, -201, 178, 32, 4.6), garra(36, -188, 162, 30, 4.6)]
+    f += _tonho_cabeca(feliz, -334)
     return f, (-170, -470, 340, 486)
 
 
-# ------------------------------------------------------------------ Jaci
-def jaci(pose="corpo"):
-    f = [sombra_chao(0, 230, 12)]
-    cauda = [P("M140 -156 C210 -178 292 -170 318 -130 C332 -104 330 -66 318 -36 C314 -20 306 -8 298 -4 C296 -18 290 -24 286 -10 C280 -2 276 -20 270 -26 C266 -12 258 -6 254 -18 C250 -30 244 -28 238 -14 C232 -10 228 -30 224 -38 C220 -26 212 -22 208 -34 C204 -44 196 -50 190 -60 C170 -80 146 -104 140 -124Z", "#5f4b39", 3),
-             T("M180 -150 C230 -150 280 -132 300 -96 M200 -120 C240 -114 274 -96 292 -40 M170 -126 C200 -112 230 -90 248 -40 M210 -150 C250 -140 290 -110 310 -60 M190 -100 C212 -84 226 -66 232 -44", "#3f3026", 2.2, .8)]
-    if pose == "feliz":
-        cauda = G(cauda, "rotate(-14 150 -130)")
-    f += cauda
-    # pernas do outro lado (mais escuras)
-    f += [P("M96 -84 C100 -56 98 -24 96 -4 C96 2 120 2 120 -4 C122 -30 126 -60 128 -86Z", "#3c2f24"),
-          P("M-66 -96 C-70 -60 -70 -24 -68 -6 C-66 2 -44 2 -44 -6 C-44 -30 -42 -64 -40 -96Z", "#cfc4ae")]
-    # corpo, pelo grisalho
-    f += [P("M-120 -150 C-96 -196 40 -204 140 -172 C192 -152 194 -92 162 -70 C120 -48 -60 -50 -108 -80 C-130 -100 -136 -130 -120 -150Z", "#8d7860", 3)]
-    for x, y in [(-40, -160), (0, -172), (40, -176), (80, -168), (120, -154), (20, -120), (70, -110), (120, -100), (-20, -96), (150, -120)]:
-        f.append(T(f"M{x} {y} q10 4 18 2", "#6b5845", 2.2, .8))
-    # perna de trás deste lado, escura
-    f += [P("M118 -110 C132 -76 130 -34 126 -14 C124 -4 128 2 140 2 C156 2 160 -6 154 -12 C152 -40 160 -80 160 -112Z", "#4a3a2c")]
-    # faixa preta com borda clara: do peito sobe na diagonal pelo ombro até o meio das costas
-    f += [P("M-128 -120 C-104 -122 -84 -136 -60 -156 C-30 -180 14 -190 80 -184 L64 -182 C8 -184 -34 -170 -62 -146 C-84 -126 -104 -112 -126 -112Z", "#ece4d2", None, vol=False),
-          P("M-126 -112 C-104 -112 -84 -126 -62 -146 C-34 -170 8 -184 64 -182 C20 -168 -14 -150 -42 -124 C-64 -104 -88 -90 -112 -88 C-124 -92 -130 -102 -126 -112Z", "#221813", None, vol=False)]
-    # pata da frente deste lado: clara, pulseira preta, anda sobre os nós com a garra dobrada
-    f += [P("M-96 -104 C-102 -64 -100 -24 -96 -8 C-92 2 -64 2 -64 -8 C-66 -30 -62 -70 -58 -104Z", "#e9e0cc"),
-          P("M-100 -40 C-86 -36 -74 -36 -62 -40 L-63 -24 C-74 -20 -88 -20 -99 -24Z", "#221813", None, vol=False),
-          P("M-98 -10 C-104 -14 -108 -8 -104 -2 C-100 2 -94 0 -94 -4Z", "#2e2119", 1.8, vol=False)]
-    # cabeça e focinho tubular comprido
-    f += [P("M-104 -168 C-138 -184 -172 -174 -204 -160 C-244 -144 -292 -130 -314 -124 C-322 -121 -322 -111 -314 -109 C-282 -106 -232 -110 -192 -116 C-158 -120 -128 -114 -106 -106 C-96 -124 -94 -150 -104 -168Z", "#a5937a", 3),
-          E(-314, -116, 4, 4.5, "#2a1c14"),
-          T("M-300 -112 C-260 -113 -220 -116 -190 -120", "#7a6650", 2, .6),
-          P("M-124 -172 C-134 -186 -118 -194 -110 -180Z", "#8d7860", 2.2, vol=False)]
-    if pose == "feliz":
-        f += [T("M-166 -150 C-162 -156 -154 -156 -150 -150", "#140d09", 3)]
+# ------------------------------------------------------------------ Jaci (Myrmecophaga tridactyla)
+# tamanduá-bandeira: cabeça pequena que vira um focinho tubular comprido; olho e orelha miúdos; ombros e patas da
+# frente muito fortes, claras, com a pulseira preta; anda sobre os nós dos dedos com as garras grandes dobradas para
+# dentro; patas de trás escuras, que pisam com a sola; faixa preta orlada de branco do peito ao meio das costas;
+# cauda em bandeira, de pelos compridos, carregada alta. Óculos de bibliotecária com a correntinha.
+JC = "#8d7860"; JC_CL = "#b3a184"; JC_ESC = "#5f4b39"; PATA = "#e6dcc6"; PATA_LONGE = "#bfb39b"; TRAS = "#4a3a2c"; PRETO = "#221813"; BORDA = "#efe8d6"
+
+CAB_J = "M34 -20 C20 -36 -6 -42 -30 -38 C-50 -34 -64 -26 -80 -18 C-120 -4 -170 12 -210 22 C-220 25 -222 36 -212 38 C-170 38 -120 32 -80 28 C-56 26 -36 30 -14 30 C10 30 30 22 40 10 C46 0 44 -12 34 -20Z"
+CAB_J_CONT = "M14 -34 C0 -40 -14 -40 -30 -38 C-50 -34 -64 -26 -80 -18 C-120 -4 -170 12 -210 22 C-220 25 -222 36 -212 38 C-170 38 -120 32 -80 28 C-56 26 -36 30 -14 30 C0 30 10 28 18 26"
+
+def _jaci_cabeca(feliz=False):
+    """Cabeça com a junta do pescoço em (0, 0); o focinho aponta para a esquerda."""
+    c = [pelos(CAB_J, (-210, -40, 46, 44), 70, 10, 172, JC_ESC, 1.5, 10, seed=81, op=.55),
+         P("M-70 -22 C-110 -8 -160 8 -206 24 C-160 14 -110 2 -68 -12Z", JC_CL, None, vol=False),
+         T(CAB_J_CONT, K, 3),
+         E(-214, 31, 3.6, 4, "#2a1c14"),
+         T("M-200 36 C-170 36 -130 32 -96 30", JC_ESC, 2, .6),
+         P("M-4 -36 C-10 -50 6 -56 12 -44 C14 -38 10 -32 4 -32Z", JC, 2.2, vol=False)]       # orelha miúda e redonda
+    if feliz:
+        c += [T("M-53 -14 C-49 -20 -41 -20 -37 -14", "#140d09", 3),
+              T("M-216 36 C-230 42 -238 54 -234 66 C-232 72 -226 70 -228 64", "#d97a7a", 3.4)]   # a língua comprida
     else:
-        f += [E(-158, -149, 4.2, 4.6, "#140d09"), E(-159, -151, 1.4, 1.4, "#fff")]
-    # óculos de bibliotecária, pousados no focinho, com a correntinha
-    f += [{"svg": '<circle cx="-160" cy="-148" r="11" fill="#ffffff" fill-opacity=".14" stroke="#5a3a26" stroke-width="2.6"/>', "volume": False},
-          T("M-149 -150 L-118 -160 M-171 -146 C-176 -144 -180 -140 -182 -136", K, 2.2)]
+        c += [E(-45, -12, 4.2, 4.6, "#140d09"), E(-46, -14, 1.4, 1.4, "#fff")]
+    c += [{"svg": '<circle cx="-47" cy="-11" r="11" fill="#ffffff" fill-opacity=".14" stroke="#5a3a26" stroke-width="2.6"/>', "volume": False},
+          T("M-36 -13 L-6 -24 M-58 -9 C-63 -6 -67 -2 -69 4", K, 2.2)]
+    return c
+
+def _cauda():
+    """Cauda em bandeira: borda de cima lisa, pelos compridos caindo em mechas por baixo."""
+    cima = [(120, -150), (170, -180), (230, -196), (290, -190), (334, -168)]
+    mechas = [(338, -150), (326, -112), (314, -128), (300, -78), (288, -104), (270, -54), (258, -86), (238, -44), (226, -78), (206, -50), (196, -84), (174, -70), (160, -100), (140, -104), (126, -120)]
+    d = "M" + " L".join(f"{x} {y}" for x, y in _catmull_xy(cima)) + " " + " ".join(f"Q{(x + mechas[i-1][0]) / 2 + 6:.0f} {max(y, mechas[i-1][1]) + 10:.0f} {x} {y}" if i else f"L{x} {y}" for i, (x, y) in enumerate(mechas)) + "Z"
+    f = [P(d, JC_ESC, 3)]
+    f.append(pelos(d, (120, -210, 340, -40), 140, 30, 115, "#3f3026", 1.8, 22, seed=91, op=.8))
+    f.append(pelos(d, (140, -205, 330, -150), 40, 24, 30, "#8a7660", 1.6, 15, seed=92, op=.7))
+    return f
+
+def _catmull_xy(pts):
+    return [(x, y) for x, y in _catmull(pts, 6)]
+
+def jaci(pose="corpo"):
+    if pose == "retrato":
+        return _jaci_retrato()
+    feliz = pose == "feliz"
+    f = [sombra_chao(10, 240, 12)]
+    cauda = _cauda()
+    f += Gl(cauda, "rotate(-7 124 -140)") if feliz else cauda
+    # pernas do outro lado
+    f.append(P(tubo([(150, -110, 36), (158, -60, 28), (160, -10, 24)]), "#3a2d22", 2.4))
+    f.append(P("M176 -2 C176 -14 154 -16 140 -12 C130 -8 130 2 140 2Z", "#3a2d22", 2.2, vol=False))
+    f.append(P(tubo([(-40, -120, 44), (-40, -70, 36), (-38, -26, 30)]), PATA_LONGE, 2.4))
+    f.append(P("M-58 -30 C-62 -14 -58 0 -40 1 C-24 2 -18 -10 -20 -26Z", PATA_LONGE, 2.2, vol=False))
+    f.append(P("M-58 -46 C-48 -42 -30 -42 -20 -46 L-20 -34 C-30 -30 -48 -30 -58 -34Z", "#332820", None, vol=False))
+    corpo = ("M-110 -124 C-106 -160 -70 -190 -20 -194 C40 -194 100 -174 140 -160 C172 -148 178 -112 162 -90 "
+             "C144 -68 100 -66 60 -68 L-50 -72 C-90 -76 -112 -96 -110 -124Z")
+    f.append(T(corpo, K, 6))
+    tr = "translate(-108 -140) rotate(-5)" if feliz else "translate(-108 -138)"
+    f.append({"svg": f'<g fill="{JC}"><path d="{corpo}"/><g transform="{tr}"><path d="{CAB_J}"/></g></g>', "volume": True})
+    f.append(pelos(corpo, (-110, -200, 180, -66), 230, 14, 175, JC_ESC, 1.7, 14, seed=83, op=.6))
+    f.append(pelos(corpo, (-100, -200, 170, -120), 90, 10, 170, "#cdbfa4", 1.5, 14, seed=84, op=.7))
+    # perna de trás deste lado: escura, pisa com a sola
+    coxa = "M110 -146 C146 -156 172 -126 164 -96 C158 -74 150 -56 148 -40 L146 -10 L118 -10 C120 -40 112 -70 100 -96 C92 -116 94 -138 110 -146Z"
+    f.append(P(coxa, TRAS, 2.8))
+    f.append(pelos(coxa, (90, -160, 172, -10), 40, 12, 100, "#2e241b", 1.6, 18, seed=85, op=.7))
+    f.append(P("M152 -2 C154 -16 132 -20 112 -16 C98 -12 96 2 108 2Z", TRAS, 2.4))
+    for k in range(3):
+        f.append(P(f"M{101+k*4} {-6+k*2} c-6 0 -9 2 -9 5 c4 1 7 0 9 -1Z", "#1a120d", 1.2, vol=False))
+    # pata da frente deste lado: grossa e clara, pulseira preta, apoio nos nós dos dedos com a garra dobrada para dentro
+    pf = tubo([(-72, -118, 50), (-74, -80, 42), (-74, -40, 34), (-72, -22, 32)])
+    f.append(P(pf, PATA, 2.8))
+    f.append(pelos(pf, (-100, -140, -46, -20), 30, 10, 95, "#b8ab92", 1.5, 15, seed=86, op=.7))
+    f.append(P("M-91 -52 C-80 -46 -66 -46 -56 -52 L-56 -36 C-66 -31 -80 -31 -91 -36Z", PRETO, None, vol=False))
+    f.append(P("M-90 -26 C-98 -12 -94 2 -76 2 C-60 2 -52 -6 -54 -24Z", PATA, 2.6))           # o punho fechado no chão
+    f.append(P("M-62 -14 C-50 -18 -38 -12 -36 -4 C-44 -8 -52 -8 -60 -6Z", "#2e2119", 1.8, vol=False))  # a garra dobrada, para trás
+    f.append(T("M-86 -14 C-80 -8 -72 -8 -66 -12", "#b8ab92", 2, .8))
+    # faixa preta com borda clara: do peito sobe pelo ombro até o meio das costas, afinando
+    f.append(P("M-112 -112 C-96 -116 -78 -132 -56 -152 C-26 -178 20 -194 86 -186 L72 -180 C14 -184 -28 -168 -54 -144 C-76 -124 -96 -106 -110 -100Z", BORDA, None, vol=False))
+    f.append(P("M-110 -102 C-96 -106 -76 -124 -54 -144 C-28 -168 14 -184 72 -180 C30 -168 -6 -150 -34 -124 C-58 -100 -82 -86 -104 -84 C-112 -88 -114 -96 -110 -102Z", PRETO, None, vol=False))
+    f.append(P("M-104 -84 C-82 -86 -58 -100 -34 -124 C-6 -150 30 -168 72 -180 C40 -164 8 -144 -20 -118 C-44 -96 -70 -78 -96 -74Z", BORDA, None, vol=False))
+    f += Gl(_jaci_cabeca(feliz), tr)
     return f, (-340, -230, 690, 248)
+
+def _jaci_retrato():
+    """Retrato: a cabeça inclinada, focinho descendo na diagonal (inteiro dentro do círculo), com o ombro e a faixa."""
+    f = []
+    om = "M-10 -20 C40 -60 140 -40 170 20 C180 60 170 120 150 160 L-20 160 C-30 100 -40 30 -10 -20Z"
+    f.append(T(om, K, 6))
+    tr = "rotate(-38)"
+    f.append({"svg": f'<g fill="{JC}"><path d="{om}"/><g transform="{tr}"><path d="{CAB_J}"/></g></g>', "volume": True})
+    f.append(pelos(om, (-40, -60, 180, 160), 80, 12, 120, JC_ESC, 1.6, 14, seed=87, op=.6))
+    f.append(P("M20 160 C30 100 70 40 150 0 L162 14 C90 54 54 110 46 160Z", BORDA, None, vol=False))
+    f.append(P("M46 160 C54 110 90 54 162 14 L170 50 C116 80 90 120 84 160Z", PRETO, None, vol=False))
+    f.append(P("M84 160 C90 120 116 80 170 50 L172 70 C130 96 108 128 104 160Z", BORDA, None, vol=False))
+    f += Gl(_jaci_cabeca(False), tr)
+    return f, (-220, -60, 280, 280)
 
 
 # ------------------------------------------------------------------ retrato redondo
 def retrato_de(quem):
-    """Recorte do rosto para o retrato redondo (viewbox em unidades do bicho)."""
-    return {"capybara": (-240, -270, 200, 200), "tonho": (-110, -470, 220, 220), "jaci": (-250, -222, 175, 175)}[quem]
+    """Recorte do rosto para o retrato redondo (viewbox em unidades do bicho); a Jaci tem um desenho próprio."""
+    return {"capybara": (-252, -264, 218, 218), "tonho": (-104, -444, 208, 208), "jaci": None}[quem]

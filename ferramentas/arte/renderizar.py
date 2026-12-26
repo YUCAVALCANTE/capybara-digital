@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from material import pintar, salvar_webp
-import bichos, cena, mapa, icones
+import bichos, cena, mapa, icones, objetos
 
 RAIZ = Path(__file__).resolve().parents[2]
 IMG = RAIZ / "img"
@@ -18,7 +18,7 @@ SUPER = 1.6  # pinta maior e reduz: o lápis fica fino e nítido
 def bicho(fn, pose, nome):
     f, vb = fn(pose)
     w_final = int(round(vb[2] * ESCALA))
-    im = pintar(f, vb, int(w_final * SUPER))
+    im = pintar(f, vb, int(w_final * SUPER), textura=1.0)
     return salvar_webp(im, IMG / f"{nome}.webp", w_final)
 
 
@@ -34,11 +34,11 @@ def fazer_bichos():
 
 def fazer_retratos():
     for nome, fn in (("capybara", bichos.capybara), ("tonho", bichos.tonho), ("jaci", bichos.jaci)):
-        f, _ = fn("corpo")
-        vb = bichos.retrato_de(nome)
+        f, vb_corpo = fn("retrato" if nome == "jaci" else "corpo")
+        vb = bichos.retrato_de(nome) or vb_corpo
         # fundo do retrato: papel sálvia claro dentro do círculo
         fundo = [{"svg": f'<rect x="{vb[0]-20}" y="{vb[1]-20}" width="{vb[2]+40}" height="{vb[3]+40}" fill="#dfe8dc"/>', "volume": False}]
-        im = pintar(fundo + f, vb, 512, fundo=(0xdf, 0xe8, 0xdc), escala_traco=1.3)
+        im = pintar(fundo + f, vb, 512, fundo=(0xdf, 0xe8, 0xdc), escala_traco=1.3, textura=0.8)
         m = Image.new("L", im.size, 0)
         ImageDraw.Draw(m).ellipse((6, 6, im.width - 6, im.height - 6), fill=255)
         im.putalpha(m)
@@ -50,9 +50,9 @@ def fazer_retratos():
 
 def fazer_cena():
     f, vb = cena.cena_computador()
-    salvar_webp(pintar(f, vb, 1600, fundo=FUNDO_SALA).convert("RGB"), IMG / "cena-fundo.webp", q=84)
+    salvar_webp(pintar(f, vb, 1600, fundo=FUNDO_SALA, textura=.6).convert("RGB"), IMG / "cena-fundo.webp", q=84)
     f, vb = cena.cena_celular()
-    salvar_webp(pintar(f, vb, 800, fundo=FUNDO_SALA).convert("RGB"), IMG / "cena-fundo-cel.webp", q=84)
+    salvar_webp(pintar(f, vb, 800, fundo=FUNDO_SALA, textura=.6).convert("RGB"), IMG / "cena-fundo-cel.webp", q=84)
     print("cena-fundo.webp, cena-fundo-cel.webp")
 
 
@@ -60,7 +60,7 @@ def fazer_mapa():
     pos = {}
     for nome, fn, w in (("mapa-vila", mapa.mapa_computador, 1600), ("mapa-vila-cel", mapa.mapa_celular, 800)):
         f, vb, pontos = fn()
-        salvar_webp(pintar(f, vb, w, fundo=(0xe6, 0xe6, 0xc8)).convert("RGB"), IMG / f"{nome}.webp", q=84)
+        salvar_webp(pintar(f, vb, w, fundo=(0xe6, 0xe6, 0xc8), textura=.2).convert("RGB"), IMG / f"{nome}.webp", q=84)
         pos[nome] = {"proporcao": f"{vb[2]}/{vb[3]}",
                      "lugares": {str(n): [round(x / vb[2] * 100, 2), round(y / vb[3] * 100, 2)] for n, (x, y) in pontos.items()}}
         print(f"{nome}.webp")
@@ -90,17 +90,28 @@ def fazer_grao():
     Image.fromarray(rgba, 'RGBA').save(RAIZ / 'img' / 'grao.webp', 'WEBP', quality=80, method=6)
 
 def fazer_icones():
-    for n, fn in icones.ICONES.items():
-        im = pintar(fn(), (-52, -50, 104, 100), 260, escala_traco=1.2)
+    import predios
+    for n, fn in predios.PREDIOS.items():
+        im = pintar(fn(), predios.VIEWBOX_ICONE, 320, escala_traco=1.1, textura=.2)
         salvar_webp(im, IMG / f"mundo-{n:02d}.webp", 160)
     print("mundo-01..12.webp")
 
 
+def fazer_objetos():
+    for nome, fn in objetos.OBJETOS.items():
+        im = pintar(fn(), objetos.VB, 640, escala_traco=1.1, textura=.7)
+        salvar_webp(im, IMG / f"obj-{nome}.webp", 320)
+    im = pintar(objetos.prateleira(), (0, 0, 1600, 90), 1600, textura=.7)
+    salvar_webp(im, IMG / "prateleira.webp")
+    print("obj-*.webp, prateleira.webp")
+
+
 if __name__ == "__main__":
-    o = set(sys.argv[1:]) or {"cena", "bichos", "mapa", "icones", "retratos", "grao"}
+    o = set(sys.argv[1:]) or {"cena", "bichos", "mapa", "icones", "retratos", "grao", "objetos"}
     if "bichos" in o: fazer_bichos()
     if "retratos" in o: fazer_retratos()
     if "icones" in o: fazer_icones()
     if "cena" in o: fazer_cena()
     if "mapa" in o: fazer_mapa()
     if "grao" in o: fazer_grao()
+    if "objetos" in o: fazer_objetos()

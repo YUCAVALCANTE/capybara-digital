@@ -11,14 +11,12 @@ def pincel(d, cor, larg, cap="round", op=None):
     return {"svg": f'<path d="{d}" fill="none" stroke="{cor}" stroke-width="{larg}" stroke-linecap="{cap}" stroke-linejoin="round"{o}/>', "volume": False, "pincel": True}
 
 def lugar(n, x, y, s):
-    t = (ARTE / f"lugar-{n:02d}.svg").read_text()
-    corpo = t[t.index(">") + 1:t.rindex("</svg>")]
-    pecas = re.findall(r'<g\b[^>]*>.*?</g>|<[a-z]+\b[^>]*/>', corpo, re.S)
-    tr = f"translate({x - 60 * s:.1f} {y - 96 * s:.1f}) scale({s})"
+    """O prédio do lugar n com o chão no ponto da trilha (um pouco abaixo dele, onde ficava o desenho antigo)."""
+    import predios
+    tr = f"translate({x:.1f} {y + 4 * s:.1f}) scale({s})"
     out = []
-    for p in pecas:
-        vol = not ('opacity=".16"' in p or 'r="1.3"' in p)
-        out.append({"svg": f'<g transform="{tr}">{p}</g>', "volume": vol})
+    for p in predios.PREDIOS[n]():
+        g = dict(p); g["svg"] = f'<g transform="{tr}">{p["svg"]}</g>'; out.append(g)
     return out
 
 def arvore(x, y, s):

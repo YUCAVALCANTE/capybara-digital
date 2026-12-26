@@ -176,28 +176,74 @@ def tapete(cx, cy, rx, ry):
             {"svg": f'<ellipse cx="{cx}" cy="{cy}" rx="{rx*.9:.0f}" ry="{ry*.84:.0f}" fill="none" stroke="#f3efe4" stroke-width="3" stroke-dasharray="10 12" opacity=".8"/>', "volume": False}]
 
 
+def mesa_telecentro(x, y, s=1.0):
+    """Mesa do telecentro com um monitor grande virado para quem olha: na tela, a caixa de e-mail aberta."""
+    f = []
+    f.append(R(x + 16 * s, y, 16 * s, 240 * s, MADEIRA2, 2.6, rx=3))
+    f.append(R(x + 300 * s, y, 16 * s, 240 * s, MADEIRA2, 2.6, rx=3))
+    f.append(R(x + 24 * s, y + 130 * s, 290 * s, 12 * s, MADEIRA2, 2.4, rx=3, vol=False))
+    f.append(R(x - 14 * s, y - 22 * s, 380 * s, 30 * s, MADEIRA, 2.8, rx=5))
+    # monitor grande no pé
+    f.append(P(f"M{x+130*s} {y-22*s} L{x+142*s} {y-60*s} H{x+206*s} L{x+218*s} {y-22*s}Z", "#d9cdb1", 2.6))
+    f.append(R(x + 10 * s, y - 290 * s, 330 * s, 236 * s, "#e9dfc6", 3, rx=14))
+    f.append(R(x + 26 * s, y - 274 * s, 298 * s, 196 * s, "#fbfaf4", 2.4, rx=6, vol=False))
+    # a janela do e-mail: barra sálvia, coluna de pastas, lista de mensagens, uma aberta com o envelope
+    f.append(R(x + 26 * s, y - 274 * s, 298 * s, 26 * s, SALVIA, None, rx=4, vol=False))
+    for k, c in enumerate((TERRA, OCRE, "#f3efe4")):
+        f.append(E(x + (42 + k * 16) * s, y - 261 * s, 5 * s, 5 * s, c, K, 1.4))
+    f.append(R(x + 26 * s, y - 248 * s, 70 * s, 170 * s, "#eef3ee", None, rx=0, vol=False))
+    f.append(R(x + 34 * s, y - 238 * s, 54 * s, 20 * s, SALVIA2, 1.8, rx=4, vol=False))
+    for k in range(4):
+        f.append(T(f"M{x+38*s} {y-(200-k*24)*s} h{(40-k*6)*s}", "#8a7a64", 3))
+    for k in range(4):
+        yy = y - (236 - k * 36) * s
+        f.append(R(x + 106 * s, yy, 208 * s, 28 * s, "#fff6dc" if k == 0 else "#fbfaf4", 1.6, rx=3, vol=False))
+        f.append(E(x + 122 * s, yy + 14 * s, 7 * s, 7 * s, [TERRA, SALVIA, OCRE, "#5b6f7a"][k], None))
+        f.append(T(f"M{x+138*s} {yy+10*s} h{(70-k*8)*s} M{x+138*s} {yy+19*s} h{(130-k*12)*s}", "#8a7a64", 2.6 if k == 0 else 2.2))
+    f.append(R(x + 270 * s, y - 232 * s, 36 * s, 22 * s, "#fbfaf4", 2, rx=1, vol=False))
+    f.append(T(f"M{x+270*s} {y-232*s} L{x+288*s} {y-219*s} L{x+306*s} {y-232*s}", K, 2))
+    f.append(E(x + 175 * s, y - 66 * s, 5 * s, 5 * s, SALVIA, K, 1.6))
+    # teclado e mouse
+    f.append(P(f"M{x+70*s} {y-22*s} L{x+84*s} {y-38*s} H{x+260*s} L{x+274*s} {y-22*s}Z", "#e3d8bf", 2.4))
+    for k in range(6):
+        f.append(T(f"M{x+(98+k*28)*s} {y-30*s} h{16*s}", "#9c8f74", 3))
+    f.append(E(x + 318 * s, y - 28 * s, 14 * s, 8 * s, "#e3d8bf", K, 2.2, vol=True))
+    # caneca com lápis
+    f.append(R(x - 4 * s, y - 70 * s, 34 * s, 48 * s, CREME, 2.4, rx=5))
+    f.append(T(f"M{x+4*s} {y-70*s} L{x-4*s} {y-108*s} M{x+16*s} {y-70*s} L{x+22*s} {y-112*s}", TERRA, 5))
+    return f
+
+
+def tonho_aqui(dx, dy, s):
+    """Seu Tonho sentado no banquinho, com a mão no mouse (bichos.tonho('tela')), posto na cena."""
+    import bichos
+    f, _ = bichos.tonho("tela")
+    out = []
+    for p in f:
+        g = dict(p); g["svg"] = f'<g transform="translate({dx} {dy}) scale({s})">{p["svg"]}</g>'; out.append(g)
+    return out
+
+
 def cena_computador():
     W, H = 1600, 1000
     f = parede(W, H, 560, 800)
     f += quadro(1150, 80, 250, 210)
-    f += janela(560, 120, 440, 380)
-    f += luminaria(300, -10, 150)
-    f += estante(1190, 330, 330, 540)
-    f += tapete(800, 900, 330, 64)
-    f += mesa(70, 680, 1.0)
-    f += vaso(1110, 930, 1.0, alta=True)
-    f += vaso(510, 960, .9)
+    f += janela(640, 110, 400, 340)
+    f += luminaria(360, -10, 130)
+    f += estante(1210, 330, 330, 540)
+    f += tapete(900, 920, 330, 60)
+    f += mesa_telecentro(150, 700, 1.0)
+    f += tonho_aqui(560, 930, .86)
     return f, (0, 0, W, H)
 
 
 def cena_celular():
     W, H = 800, 1400
     f = parede(W, H, 860, 1120)
-    f += janela(170, 160, 460, 420)
-    f += quadro(40, 680, 220, 180)
+    f += janela(170, 140, 460, 400)
+    f += quadro(40, 620, 220, 180)
     f += luminaria(730, -10, 110)
-    f += estante(600, 700, 300, 520)
-    f += mesa(-200, 1060, .8)
-    f += tapete(430, 1290, 280, 58)
-    f += vaso(90, 1380, .7, alta=True)
+    f += mesa_telecentro(330, 1040, .82)
+    f += tapete(290, 1310, 280, 56)
+    f += tonho_aqui(650, 1350, .78)
     return f, (0, 0, W, H)

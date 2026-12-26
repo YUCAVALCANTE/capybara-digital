@@ -349,7 +349,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         btn(L('Responder a todos', 'Reply all'), () => disparar({ a: 'responderTodos', id: aberta.id }, { foco: 'corpo' }), { 'data-k': 'respT' }),
         btn(L('Encaminhar', 'Forward'), () => disparar({ a: 'encaminhar', id: aberta.id }, { foco: 'para' }), { 'data-k': 'enc' }),
         pasta === 'spam' ? btn(L('Não é spam', 'Not spam'), () => disparar({ a: 'naoSpam', id: aberta.id }), { 'data-k': 'nspam' }) : btn(L('Marcar como spam', 'Mark as spam'), () => disparar({ a: 'spam', id: aberta.id }), { 'data-k': 'spam' }),
-        btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : null;
+        btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : (msgs.length ? h('div', { class: 'mail-vazio' }, h('span', { class: 'ico ico-balao', 'aria-hidden': 'true' }), h('p', {}, L('Toque numa mensagem da lista para ler aqui.', 'Tap a message in the list to read it here.'))) : null);
     centro = h('div', { class: 'mail-centro' },
       h('ul', { class: 'mail-lista', 'aria-label': L('Mensagens', 'Messages') }, msgs.length ? msgs.map(m => h('li', {}, h('button', { type: 'button', class: `mail-item${m.lida ? '' : ' nova'}${e.aberta === m.id ? ' sel' : ''}`, 'data-k': `m-${m.id}`, 'aria-pressed': String(e.aberta === m.id), onclick: () => disparar({ a: 'abrir', id: m.id }, { foco: 'rem' }) },
         h('b', {}, tx(m.de.nome)), h('span', { class: 'mail-ass' }, tx(m.assunto)), h('small', {}, tx(m.data || '')))))

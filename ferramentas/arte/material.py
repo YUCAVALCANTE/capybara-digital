@@ -135,7 +135,16 @@ def so_traco(el):
 
 
 # ---------------------------------------------------------------- pintura
-def pintar(formas, viewbox, largura, fundo=None, luz=(-1, -1.3), seed=3, escala_traco=1.0, hachura=True):
+def _faixas(H, W, escala, angulo, seed):
+    """Campo de pinceladas compridas numa direção qualquer (ruído esticado e girado)."""
+    n = int(max(H, W) * 1.5)
+    a = fractal(n, n, escala, 2, seed, aniso=6)
+    im = Image.fromarray((a * 255).astype(np.uint8), "L").rotate(angulo, resample=Image.BILINEAR)
+    y0 = (n - H) // 2; x0 = (n - W) // 2
+    return np.asarray(im, dtype=np.float32)[y0:y0 + H, x0:x0 + W] / 255.0
+
+
+def pintar(formas, viewbox, largura, fundo=None, luz=(-1, -1.3), seed=3, escala_traco=1.0, hachura=True, textura=0.0):
     """Pinta as formas no material. viewbox = (x, y, w, h). Devolve PIL RGBA (fundo transparente se fundo=None).
     fundo: cor RGB do papel, para cenas que cobrem a imagem inteira."""
     vx, vy, vw, vh = viewbox
@@ -149,24 +158,35 @@ def pintar(formas, viewbox, largura, fundo=None, luz=(-1, -1.3), seed=3, escala_
     lx, ly = luz
     nrm = (lx * lx + ly * ly) ** 0.5; lx /= nrm; ly /= nrm
     # campo de tremor da borda do guache (o mesmo para tudo: o papel é um só)
-    gdx, gdy = deslocar_campo(H, W, max(6, W / 90), max(0.8, W / 900), seed + 11)
+    gdx, gdy = deslocar_campo(H, W, max(6, W / 90), max(0.8, W / 900) * (1 + 1.6 * textura), seed + 11)
+    if textura:
+        # guache feito à mão: densidade desigual (manchas largas), pinceladas compridas em três direções,
+        # pincel seco que falha na borda deixando o papel aparecer
+        manchas_g = fractal(H, W, max(20, W / 7), 3, seed + 61)
+        faixas = [_faixas(H, W, max(4, W / esc), ang, seed + 71 + k) for k, (ang, esc) in enumerate(((28, 40), (-35, 70), (80, 55)))]
+        seco = fractal(H, W, max(2, W / 260), 2, seed + 81)
     pinc = fractal(H, W, max(4, W / 70), 3, seed + 21, aniso=3.5)
     pinc2 = fractal(H, W, max(4, W / 60), 3, seed + 23, aniso=1 / 3)
     tdx, tdy = deslocar_campo(H, W, max(5, W / 120), max(0.7, W / 700) * escala_traco, seed + 41)
     pressao = 0.75 + 0.25 * fractal(H, W, max(8, W / 40), 2, seed + 43)
     grao = np.clip(0.75 + (dente - 0.5) * 1.4, 0.45, 1)
+    quebra = np.clip((fractal(H, W, max(6, W / 45), 2, seed + 91) - 0.28) * 3.2, 0.12, 1) if textura else None
     for i, f in enumerate(formas):
         el = f["svg"] if isinstance(f, dict) else f
         vol = f.get("volume", True) if isinstance(f, dict) else True
         pincel = isinstance(f, dict) and f.get("pincel")
+        if isinstance(f, dict) and f.get("lapis"):
+            # traço de lápis já pronto (pelos, hachuras desenhadas): vai direto para o lápis, com recorte se houver
+            cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao if quebra is None else pressao * quebra, grao, bruto=True)
+            continue
         pf = el if pincel else so_preenchimento(el)
         if not pf:
-            cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao, grao)
+            cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao if quebra is None else pressao * quebra, grao)
             continue
         r = rasterizar(pf, viewbox, W, H)
         cx = _caixa(r[..., 3], H, W, lado * 6 + 8)
         if cx is None:
-            cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao, grao)
+            cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao if quebra is None else pressao * quebra, grao)
             continue
         Y = slice(cx[0], cx[1]); X = slice(cx[2], cx[3])
         a = amostrar(r[Y, X, 3], gdx[Y, X], gdy[Y, X])
@@ -175,6 +195,14 @@ def pintar(formas, viewbox, largura, fundo=None, luz=(-1, -1.3), seed=3, escala_
         # pincelada: o tom varia dentro da mancha, em faixas
         direcao = (pinc if (i % 2 == 0) else pinc2)[Y, X]
         rgb = rgb * (1 + (direcao[..., None] - 0.5) * 0.10)
+        if textura and area > 0.0015:
+            fx = faixas[i % 3][Y, X]
+            rgb = rgb * (1 + ((fx - 0.5) * 0.2 + (manchas_g[Y, X] - 0.5) * 0.24)[..., None] * textura)
+            # pincel seco na borda: onde o dente do papel é fundo, a tinta não pega
+            r_b = max(2.0, W / 220)
+            faixa_borda = np.clip((a - borrar(a, r_b)) * 2.2, 0, 1)
+            falha = np.clip((0.42 - dente[Y, X] * 0.55 - seco[Y, X] * 0.35) * 9, 0, 1)
+            a = a * (1 - faixa_borda * falha * 0.9 * textura)
         # pigmento acumula na borda (só manchas que não são minúsculas)
         if area > 0.0004:
             borda = np.clip(a - borrar(a, max(1.5, W / 500)), 0, 1)
@@ -198,7 +226,7 @@ def pintar(formas, viewbox, largura, fundo=None, luz=(-1, -1.3), seed=3, escala_
         alfa_total[Y, X] = alfa_total[Y, X] + a * (1 - alfa_total[Y, X])
         if pincel:
             continue
-        cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao, grao)
+        cor, alfa_total = _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao if quebra is None else pressao * quebra, grao)
     # granulação do guache no dente do papel
     cor = cor * (1 + (dente[..., None] - 0.5) * 0.07)
     # hachura de lápis de cor nas sombras
@@ -217,9 +245,9 @@ def pintar(formas, viewbox, largura, fundo=None, luz=(-1, -1.3), seed=3, escala_
     return Image.fromarray((out * 255).astype(np.uint8), "RGBA")
 
 
-def _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao, grao):
+def _lapis(el, cor, alfa_total, viewbox, W, H, tdx, tdy, pressao, grao, bruto=False):
     """Contorno de lápis de uma forma, logo depois do guache dela (o que fica atrás some atrás)."""
-    t = so_traco(el)
+    t = el if bruto else so_traco(el)
     if not t:
         return cor, alfa_total
     r = rasterizar(t, viewbox, W, H)
