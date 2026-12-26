@@ -53,8 +53,10 @@ export function laboratorio(ex) {
   const tela = h('div', { class: `lab-aparelho lab-${ex.aparelho}` });
   const recado = h('p', { class: 'lab-recado', role: 'status', 'aria-live': 'polite' });
   const lista = h('ul', { class: 'lab-metas-lista' });
-  const metas = h('div', { class: 'lab-metas', role: 'group', 'aria-label': L('Metas do laboratório', 'Lab goals') },
-    h('p', { class: 'lab-metas-tit' }, L('O que fazer', 'What to do')), lista);
+  // no celular a lista vira uma etiqueta que se abre ao tocar, para o aparelho caber na primeira tela
+  const contagem = h('span', { class: 'lab-metas-n' });
+  const metas = h('details', { class: 'lab-metas', open: !matchMedia('(max-width: 760px)').matches },
+    h('summary', { class: 'lab-metas-tit' }, L('O que fazer', 'What to do'), contagem), lista);
   const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); avisou = false; for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
   const raiz = h('div', { class: 'lab' }, metas, tela, recado);
   let avisou = false;
@@ -64,6 +66,8 @@ export function laboratorio(ex) {
     lista.replaceChildren(...ex.metas.map((m, i) => h('li', { class: sit[i] ? 'feita' : m.nao ? 'cuidado' : '' },
       h('span', { class: 'lab-check', 'aria-hidden': 'true' }), rico(m.t, 'span'),
       h('span', { class: 'visualmente-oculto' }, sit[i] ? L(' (feito)', ' (done)') : m.nao ? L(' (cuidado)', ' (careful)') : L(' (a fazer)', ' (to do)')))));
+    const feitas = ex.metas.filter((m, i) => sit[i] && !m.nao).length, total = ex.metas.filter(m => !m.nao).length;
+    contagem.textContent = L(` · ${feitas} de ${total}`, ` · ${feitas} of ${total}`);
     return sit;
   }
   function disparar(acao, op = {}) {
@@ -150,7 +154,7 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
       ondblclick: () => disparar({ a: 'abrir', id: n.id, via: 'duploClique' }),
       oncontextmenu: ev => { ev.preventDefault(); ui.sel = n.id; ui.menu = n.id; disparar({ a: 'menu', id: n.id, via: 'botaoDireito' }, { foco: 'menu0' }); },
       onkeydown: ev => teclas(ev, n) },
-    ico(tipo), h('span', { class: 'arq-nome' }, nomeVisivel(e, n)), h('span', { class: 'arq-tipo' }, L(...ROT_TIPO[tipo])), h('span', { class: 'arq-tam' }, n.filhos ? `${n.filhos.length} ${L('itens', 'items')}` : M.tamanhoTx(n.tam || 0)));
+    ico(tipo), h('span', { class: 'arq-nome' }, nomeVisivel(e, n)), h('span', { class: 'arq-tipo' }, L(...ROT_TIPO[tipo])), h('span', { class: 'arq-tam' }, n.filhos ? `${n.filhos.length} ${n.filhos.length === 1 ? L('item', 'item') : L('itens', 'items')}` : M.tamanhoTx(n.tam || 0)));
     li.append(b);
     li.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', n.id); ev.dataTransfer.effectAllowed = 'move'; });
     if (n.filhos) {
@@ -313,7 +317,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
   const aberta = e.caixa.find(m => m.id === e.aberta);
   const PASTAS = [['entrada', L('Entrada', 'Inbox')], ['spam', 'Spam'], ['enviados', L('Enviados', 'Sent')], ['lixeira', L('Lixeira', 'Bin')]];
   const lateral = h('nav', { class: 'mail-pastas', 'aria-label': L('Pastas', 'Folders') },
-    btn(h('span', {}, '✎ ', L('Escrever', 'Compose')), () => disparar({ a: 'novo' }, { foco: 'para' }), { class: 'forte', 'data-k': 'novo' }),
+    btn(h('span', {}, ico('lapis'), L('Escrever', 'Compose')), () => disparar({ a: 'novo' }, { foco: 'para' }), { class: 'forte', 'data-k': 'novo' }),
     h('ul', {}, PASTAS.map(([k, rot]) => h('li', {}, h('button', { type: 'button', class: `lab-btn${pasta === k ? ' atual' : ''}`, 'aria-current': pasta === k ? 'true' : null, 'data-k': `p-${k}`, onclick: () => disparar({ a: 'pasta', v: k }) },
       rot, k === 'enviados' ? ` (${e.enviados.length})` : ` (${e.caixa.filter(m => (m.pasta || 'entrada') === k).length})`)))));
   let centro;
@@ -484,7 +488,7 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
   medir();
   const metodo = (m, rot, desc) => btn(h('span', {}, h('b', {}, rot), h('small', {}, desc)), () => disparar({ a: 'duasEtapas', metodo: m }, { foco: 'codigo' }), { class: `conta-metodo${e.duasEtapas === m ? ' atual' : ''}`, 'data-k': `m-${m}`, 'aria-pressed': String(e.duasEtapas === m || e.pendente === m) });
   const cod = h('input', { type: 'text', inputmode: 'numeric', 'data-k': 'codigo', autocomplete: 'one-time-code' });
-  return janela(`${L('Segurança da conta', 'Account security')} · ${tx(e.servico)}`, h('div', { class: 'conta' },
+  return janela(`${L('Segurança da conta', 'Account security')} · ${tx(e.servico)}`, h('div', { class: 'conta-app' },
     e.alertas.length ? sec(L('Alertas', 'Alerts'), e.alertas.map(a => h('div', { class: `nav-aviso ${a.resposta ? '' : 'perigo'}` }, rico(a.t, 'p'),
       a.resposta ? h('p', {}, a.resposta === 'nao' ? L('Você disse que não foi você.', 'You said it wasn\'t you.') : L('Você disse que foi você.', 'You said it was you.'))
         : h('div', { class: 'mail-acoes' }, btn(L('Fui eu', 'It was me'), () => disparar({ a: 'alerta', id: a.id, v: 'sim' })), btn(L('Não fui eu', 'It wasn\'t me'), () => disparar({ a: 'alerta', id: a.id, v: 'nao' }), { 'data-k': `al-${a.id}` }))))) : null,

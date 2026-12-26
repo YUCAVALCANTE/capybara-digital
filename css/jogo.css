@@ -199,31 +199,42 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 /* ---------- páginas de dentro: mundo, caderno, selos ---------- */
 .volume { max-width: 1040px; margin: 0 auto; padding: 22px 28px 0; }
 .voltar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
-.mundo-aberto { display: grid; gap: 22px; margin-top: 8px; }
-.mundo-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px 24px; align-items: center; padding: 26px 28px; }
-.mundo-icone { width: 84px; height: 84px; }
-.mundo-tit h1 { margin: 0 0 8px; }
-.mundo-tit h1 small { display: block; font: 600 1.05rem var(--titulo); color: var(--suave); margin-top: 6px; }
-.mundo-tit .lead { margin: 0; font-size: 1.04rem; }
-.mundo-fig { width: 200px; max-height: 190px; object-fit: contain; align-self: end; }
-.mundo-fig.tonho { width: 130px; }
-.mundo-fig.jaci { width: 250px; }
-/* as missões são pedras de um caminho: uma trilha pontilhada liga as três */
-.sumario { list-style: none; margin: 0; padding: 0 0 0 4px; position: relative; display: grid; gap: 16px; }
-.sumario::before { content: ""; position: absolute; left: 30px; top: 30px; bottom: 30px; border-left: 4px dotted var(--terra); }
-.cap { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 20px 16px 4px; background: transparent; border: 0; box-shadow: none; }
-.cap.folha { background: none; border: 0; box-shadow: none; }
-.cap-n { position: relative; z-index: 1; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 48% 52% 50% 50% / 55% 50% 50% 45%; border: 2px solid var(--lapis);
-  background: var(--grao) 0 0 / 384px, var(--creme); font: 800 1.3rem var(--titulo); }
+.mundo-aberto { display: grid; gap: 28px; margin-top: 8px; }
+/* cena do lugar: pintura larga, quem conduz o mundo à direita e o bilhete do nome preso por cima, à esquerda */
+.mundo-cena { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+.mundo-lugar { grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border: 2px solid var(--lapis); border-radius: 24px 28px 22px 26px / 26px 22px 28px 24px; box-shadow: var(--sombra); }
+.mundo-fig { grid-area: 1 / 1; justify-self: end; align-self: end; width: 26%; height: auto; margin: 0 4% 2.5% 0; pointer-events: none; }
+.mundo-fig.tonho { width: 15%; margin-bottom: 2%; }
+.mundo-fig.jaci { width: 36%; margin-bottom: 3%; }
+.mundo-bilhete { grid-area: 1 / 1; align-self: end; justify-self: start; position: relative; width: min(560px, 58%); margin: 0 0 -46px 28px; padding: 22px 28px 20px;
+  background: var(--grao) 0 0 / 384px, var(--folha); border: 2px solid var(--lapis); border-radius: 8px 14px 10px 16px / 14px 8px 16px 10px; box-shadow: var(--sombra); transform: rotate(-.8deg); }
+.mundo-bilhete::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(226, 168, 75, .6); border: 1px solid rgba(90, 58, 38, .2); transform: rotate(2deg); }
+.mundo-bilhete h1 { margin: 0 0 8px; }
+.mundo-bilhete h1 small { display: block; font: 600 1.1rem var(--titulo); color: var(--suave); margin-top: 6px; }
+.mundo-bilhete .lead { margin: 0; font-size: 1.05rem; }
+/* a trilha: três placas de madeira fincadas num caminho de terra, ligadas por pegadas */
+.mundo-missoes { margin-top: 56px; }
+.trilha-tit { font-size: 1.3rem; margin: 0 0 14px; }
+.sumario { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 34px; }
+.sumario::before { content: ""; position: absolute; left: 22px; top: 20px; bottom: 20px; width: 26px; background: url(../img/ic-trilha.webp) center top / 26px 40px repeat-y; opacity: .7; }
+.cap { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.cap-n { position: relative; z-index: 1; width: 70px; height: 70px; display: grid; place-items: center; border-radius: 48% 52% 50% 50% / 55% 50% 50% 45%; border: 2px solid var(--lapis);
+  background: var(--grao) 0 0 / 384px, var(--creme); font: 800 1.5rem var(--titulo); box-shadow: 0 3px 0 var(--lapis); }
 .cap.concluida .cap-n { background-color: var(--salvia); }
-.cap.emAndamento .cap-n { background-color: var(--ocre); }
-.cap-tx { padding: 14px 18px; background: var(--grao) 0 0 / 384px, var(--folha); border: 2px solid var(--lapis); border-radius: var(--canto); box-shadow: var(--sombra); }
-.cap-tit { margin: 0; font: 800 1.12rem var(--titulo); }
-.cap-sit { margin: 2px 0 0; font-size: .92rem; color: var(--suave); }
-.cap-dom { color: var(--terra-txt); }
-.cap-trava { font-size: .92rem; color: var(--suave); font-style: italic; }
-.mundo-sabe { padding: 22px 26px; }
-.mundo-sabe h2 { font-size: 1.15rem; margin-bottom: 6px; }
+.cap.emAndamento .cap-n, .cap.disponivel .cap-n, .cap.nova .cap-n { background-color: var(--ocre-cl); }
+.cap-tx { position: relative; padding: 16px 22px; color: #fff8ee; border: 2px solid var(--lapis); border-radius: 6px 10px 7px 11px / 10px 6px 11px 7px; box-shadow: 0 4px 0 rgba(59, 42, 31, .55);
+  background: var(--grao) 0 0 / 384px, repeating-linear-gradient(0deg, transparent 0 22px, rgba(59, 42, 31, .18) 22px 24px), #9a6a46; }
+.cap-tx::before, .cap-tx::after { content: ""; position: absolute; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #5a3a26; box-shadow: 0 1px 0 rgba(255, 255, 255, .25); }
+.cap-tx::before { left: 9px; } .cap-tx::after { right: 9px; }
+.cap-tit { margin: 0; font: 800 1.2rem var(--titulo); }
+.cap-sit { margin: 2px 0 0; font-size: 1rem; color: #f6e3cc; }
+.cap-dom { color: #ffe6a8; }
+.cap.travada .cap-tx { background-color: #b9a592; color: #3b2a1f; }
+.cap.travada .cap-sit { color: #4e3a2c; }
+.cap-trava { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; color: var(--suave); }
+.cap-trava img { width: 30px; height: 30px; }
+.mundo-sabe { position: relative; padding: 22px 26px; transform: rotate(.4deg); }
+.mundo-sabe h2 { font-size: 1.2rem; margin-bottom: 6px; }
 .mundo-sabe p { margin: 0; }
 .diario h1, .selos-pag h1 { margin-bottom: 4px; }
 .placas { display: grid; gap: 18px; margin-top: 18px; }
@@ -567,12 +578,15 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
   .arquivo li:last-child .pasta-obj img { max-width: 150px; }
   .pasta { min-height: 120px !important; }
   .volume { padding: 14px 14px 0; }
-  .mundo-cab { grid-template-columns: auto minmax(0, 1fr); padding: 20px 18px; }
-  .mundo-icone { width: 60px; height: 60px; }
-  .mundo-fig { display: none; }
-  .cap { grid-template-columns: 46px minmax(0, 1fr); padding-right: 0; }
-  .cap-n { width: 46px; height: 46px; font-size: 1.1rem; }
-  .sumario::before { left: 25px; }
+  .mundo-lugar { aspect-ratio: 4 / 3; object-position: 50% 50%; }
+  .mundo-fig { width: 40%; margin: 0 3% 21% 0; }
+  .mundo-fig.tonho { width: 24%; margin-bottom: 20%; }
+  .mundo-fig.jaci { width: 60%; margin-bottom: 21%; }
+  .mundo-bilhete { grid-area: auto; width: auto; margin: -70px 8px 0; padding: 20px 18px; transform: rotate(-.5deg); }
+  .mundo-missoes { margin-top: 10px; }
+  .cap { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+  .cap-n { width: 52px; height: 52px; font-size: 1.2rem; }
+  .sumario::before { left: 13px; }
   .cap > .btn, .cap > .cap-trava { grid-column: 2; justify-self: start; }
   .foco-topo { padding: 8px 12px; gap: 8px; }
   .foco-topo .marca { display: none; }
@@ -649,3 +663,52 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
   .piso-botoes { padding-left: 78px; }
   .palco { padding-bottom: 40px; }
 }
+/* computador: a coluna do lado acompanha a rolagem, então a Capybara nunca fica atrás da barra de botões */
+.capy-cabeca { display: none; }
+@media (min-width: 1021px) {
+  .foco-lado { position: sticky; top: 84px; align-self: start; max-height: calc(100dvh - 180px); }
+  .lado-base { position: static; margin-top: 0; }
+  .lado-base .capy-vivo { max-width: 200px; }
+}
+/* celular e tablet: só a cabeça e os ombros, sentada na barra; o balão "…" pulsa quando há recado */
+@media (max-width: 1020px) {
+  .lado-base .capy-vivo, body:has(.lab) .lado-base .capy-vivo { display: none; }
+  .capy-cabeca { display: block; position: relative; width: 74px; height: 74px; padding: 0; border: 0; background: none; cursor: pointer; margin: 0 0 0 2px; }
+  .capy-cabeca img { width: 100%; height: 100%; display: block; }
+  .lado-base { left: 6px; bottom: calc(4px + env(safe-area-inset-bottom)); }
+  .lado-base.recolhido.tem-recado .capy-cabeca::after { content: ""; position: absolute; top: -10px; right: -12px; width: 34px; height: 28px;
+    background: var(--creme); border: 2px solid var(--lapis); border-radius: 50% 50% 50% 8px; box-shadow: 0 2px 0 var(--lapis); animation: recado 1.6s ease-in-out 3; }
+  .lado-base.recolhido.tem-recado .capy-cabeca::before { content: "…"; position: absolute; z-index: 1; top: -15px; right: -2px; font: 700 1.25rem var(--sans); color: var(--terra-txt); }
+  .lado-base .capy-vivo::after, .lado-base .capy-vivo::before { display: none; }
+  .piso-botoes { padding-left: 76px; flex-wrap: nowrap; }
+}
+@keyframes recado { 50% { transform: scale(1.18); } }
+/* placar como caderneta aberta: capa sálvia por trás, duas páginas pautadas, dobra no meio e fita marcadora */
+.placar.caderneta { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 12px; margin: 30px auto 0; max-width: 1060px;
+  background: var(--grao) 0 0 / 384px, var(--salvia-esc); border: 2px solid var(--lapis); border-radius: 14px 18px 14px 18px / 18px 14px 18px 14px; box-shadow: var(--sombra); }
+.placar.caderneta::after { content: ""; position: absolute; top: -6px; right: 22%; width: 22px; height: 64px; background: var(--terra-esc); border: 2px solid var(--lapis); border-top: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+.cad-pag { padding: 18px 26px 20px; background: var(--grao) 0 0 / 384px, repeating-linear-gradient(transparent 0 31px, rgba(63, 107, 76, .22) 31px 33px), #fbf6ea; border: 2px solid var(--lapis); }
+.cad-esq { border-radius: 8px 2px 2px 8px; box-shadow: inset -18px 0 18px -16px rgba(59, 42, 31, .45); display: grid; gap: 12px; align-content: center; }
+.cad-dir { border-radius: 2px 8px 8px 2px; border-left: 0; box-shadow: inset 18px 0 18px -16px rgba(59, 42, 31, .45); display: grid; gap: 10px; align-content: center; }
+.cad-tit { margin: 0; font: 800 1.15rem var(--titulo); }
+.semana { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.semana li { display: grid; justify-items: center; gap: 4px; }
+.dia-casa { width: 100%; max-width: 46px; aspect-ratio: 1; border: 2px dashed rgba(90, 58, 38, .5); border-radius: 8px; display: grid; place-items: center; }
+.semana li.hoje .dia-casa { border-style: solid; border-color: var(--terra-esc); }
+.semana li.feito .dia-casa { border-style: solid; border-color: var(--lapis); background: #fff8ec; }
+.dia-casa img { width: 86%; height: auto; transform: rotate(-8deg); }
+.dia-nome { font-size: .95rem; color: var(--suave); }
+.semana li.hoje .dia-nome { color: var(--terra-txt); font-weight: 700; }
+.meta-depois { margin: 0; color: var(--suave); }
+@media (max-width: 760px) {
+  .placar.caderneta { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+  .cad-esq { border-radius: 8px 8px 2px 2px; box-shadow: inset 0 -18px 18px -16px rgba(59, 42, 31, .45); }
+  .cad-dir { border-radius: 2px 2px 8px 8px; border-left: 2px solid var(--lapis); border-top: 0; box-shadow: inset 0 18px 18px -16px rgba(59, 42, 31, .45); }
+  .cad-pag { padding: 16px 16px 18px; }
+  .placar.caderneta::after { top: auto; bottom: -44px; right: 14%; border-top: 2px solid var(--lapis); }
+  .placar.caderneta { margin-bottom: 40px; }
+}
+/* placas da trilha com a mesma largura, botão numa coluna própria */
+.cap { grid-template-columns: 70px minmax(0, 1fr) 200px; }
+.cap > .btn, .cap > .cap-trava { justify-self: start; }
+@media (max-width: 760px) { .cap { grid-template-columns: 52px minmax(0, 1fr); } }

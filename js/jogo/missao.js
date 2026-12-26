@@ -61,7 +61,9 @@ export function telaMissao(C, raiz, id) {
     caixa.classList.add('no-pe');
     queueMicrotask(() => { if (!F.corpo.isConnected) return; const ap = F.corpo.querySelector('.lab-metas') || F.corpo.querySelector('h1'); if (ap) ap.after(caixa); else F.corpo.append(caixa); });
   };
-  const base = h('div', { class: 'lado-base' }, balao, vivo.el);
+  // no celular a Capybara aparece só de cabeça e ombros, sentada na barra de botões; tocar nela abre o recado
+  const cabeca = h('button', { type: 'button', class: 'capy-cabeca', 'aria-label': L('Ouvir a Capybara', 'Hear Capybara') }, h('img', { src: 'img/capybara-cabeca.webp', alt: '', width: '256', height: '256' }));
+  const base = h('div', { class: 'lado-base' }, balao, vivo.el, cabeca);
   F.lado.append(etiquetas, base);
   let conferirAtual = null;
   // o laboratório avisa: todas as metas cumpridas (confere sozinho, sem um "Verificar" burocrático) ou uma meta de cuidado quebrou
@@ -109,7 +111,8 @@ export function telaMissao(C, raiz, id) {
     if (Math.abs(scrollY - rolagem) > 60) base.classList.add('recolhido');
   };
   addEventListener('scroll', aoRolar, { passive: true });
-  vivo.el.addEventListener('click', () => { base.classList.remove('tem-recado'); mostrarBalao(); });
+  const tocar = () => { base.classList.remove('tem-recado'); if (base.classList.contains('recolhido') || !empilhado.matches) mostrarBalao(); else base.classList.add('recolhido'); };
+  vivo.el.addEventListener('click', tocar); cabeca.addEventListener('click', tocar);
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
 
   function ir(n) {
@@ -163,6 +166,12 @@ export function telaMissao(C, raiz, id) {
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       x.el, certezaEl, retorno);
+    // a pergunta de certeza só aparece depois que a pessoa mexe na resposta (uma coisa de cada vez)
+    if (certezaEl) {
+      certezaEl.hidden = true;
+      const revelar = () => { if (!certezaEl.hidden || resolvido) return; certezaEl.hidden = false; if (empilhado.matches) mostrarRetorno(certezaEl); };
+      ['change', 'input', 'click'].forEach(ev => x.el.addEventListener(ev, () => setTimeout(revelar, 0)));
+    }
     dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('Faça no aparelho, com calma. A lista “O que fazer” vai se marcando sozinha. Errou? Recomeçar zera tudo.', 'Do it on the device, calmly. The “What to do” list ticks itself. Made a slip? Start over resets everything.') : (ex.tipo === 'numero' ? L('Faça a conta no papel antes de digitar: liste os valores e conte.', 'Work it out on paper before typing: list the values and count them.') : ex.tipo === 'ordenar' ? L('Pense na ordem em que as coisas acontecem de verdade.', 'Think about the order things really happen in.') : ex.tipo === 'classificar' ? L('Um item de cada vez: em que gaveta ele cabe?', 'One item at a time: which drawer does it fit?') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.'))), true);
 
     const bDica = botao(t('pedirDica'), 'couro', () => {

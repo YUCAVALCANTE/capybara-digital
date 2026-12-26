@@ -104,7 +104,14 @@ function telaInicio() {
   const nivelBarra = h('i');
   nivelBarra.style.width = `${(nivelFrac * 100).toFixed(0)}%`;
   if (nivelFrac <= 0) nivelBarra.classList.add('vazia'); // pelo CSSOM: a CSP não deixa atributo style
-  const placar = h('section', { class: 'placar folha', 'aria-label': L('Seu placar', 'Your score') },
+  // a caderneta: na página da esquerda os números; na da direita a semana, com um selo carimbado em cada dia de estudo
+  const hj = E.hoje(), ini = E.inicioDaSemana(hj), estudados = new Set(st.dias || []);
+  const SEM = getLang() === 'pt' ? ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const semana = h('ol', { class: 'semana', 'aria-label': L(`Esta semana: ${E.diasNaSemana()} dia(s) de estudo`, `This week: ${E.diasNaSemana()} study day(s)`) },
+    SEM.map((nome, i) => h('li', { class: `${estudados.has(ini + i) ? 'feito' : ''}${ini + i === hj ? ' hoje' : ''}`, 'aria-hidden': 'true' },
+      h('span', { class: 'dia-casa' }, estudados.has(ini + i) ? h('img', { src: 'img/selo-dia.webp', alt: '', width: 64, height: 64 }) : null), h('span', { class: 'dia-nome' }, nome))));
+  const placar = h('section', { class: 'placar caderneta', 'aria-label': L('Seu placar', 'Your score') },
+    h('div', { class: 'cad-pag cad-esq' },
     h('dl', {},
       h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0))),
       h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n}`, h('small', {}, t(`nivelNome${nv.n}`)))),
@@ -112,9 +119,13 @@ function telaInicio() {
     h('div', { class: 'regua-bloco' },
       h('p', { class: 'regua-rot', id: 'regua-rot' }, nv.prox ? L(`${(st.xp || 0) - nv.atual}/${nv.prox - nv.atual} XP · faltam ${nv.prox - (st.xp || 0)} para o nível ${nv.n + 1}`, `${(st.xp || 0) - nv.atual}/${nv.prox - nv.atual} XP · ${nv.prox - (st.xp || 0)} to level ${nv.n + 1}`) : L('Nível máximo', 'Top level')),
       h('div', { class: 'regua-nivel', role: 'progressbar', 'aria-labelledby': 'regua-rot', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(nivelFrac * 100)) }, nivelBarra)),
+    ),
+    h('div', { class: 'cad-pag cad-dir' },
+      h('p', { class: 'cad-tit' }, L('Esta semana', 'This week')), semana,
+    totalFeitas(C) === 0 ? h('p', { class: 'small meta-depois' }, L('Depois da primeira missão, você pode escolher uma meta de dias por semana.', 'After your first mission, you can pick a weekly goal.')) :
     h('div', { class: 'meta' }, h('span', { id: 'meta-rot' }, L('Meta da semana: quantos dias você quer estudar?', 'Weekly goal: how many days do you want to study?')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); rota(); } }, L(`${n} dias`, `${n} days`)))),
-      h('p', { class: 'small' }, meta ? t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }) : L('Nenhuma meta escolhida ainda.', 'No goal chosen yet.'))));
+      h('p', { class: 'small' }, meta ? t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta }) : L('Nenhuma meta escolhida ainda.', 'No goal chosen yet.')))));
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
   // a estante do telecentro: lombadas de caderno, cada uma um atalho
@@ -184,27 +195,28 @@ function telaMundo(n) {
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'mundo-aberto' },
-      h('section', { class: 'mundo-cab folha' },
-        h('img', { class: 'mundo-icone', src: `img/mundo-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 80, height: 80 }),
-        h('div', { class: 'mundo-tit' },
+      // o lugar pintado por dentro, com quem conduz o mundo; o bilhete com o nome fica preso por cima, como na entrada
+      h('section', { class: 'mundo-cena' },
+        h('img', { class: 'mundo-lugar', src: `img/lugar-${String(m.numero).padStart(2, '0')}.webp`, alt: '', width: 1200, height: 480 }),
+        (() => { const q = C.missoes[m.missoes[0]].quem || 'capybara'; const [w, ht] = { capybara: [615, 450], tonho: [510, 729], jaci: [1035, 372] }[q] || [615, 450];
+          return h('img', { class: `mundo-fig ${q}`, src: `img/${q}-corpo.webp`, alt: '', width: w, height: ht }); })(),
+        h('div', { class: 'mundo-bilhete' },
           h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${t('mundo', { n: String(m.numero).padStart(2, '0') })}`),
           h('h1', { tabindex: '-1' }, nomeMundo(m.numero), h('small', {}, tx(m.tema))),
-          (() => { const ld = rico(m.missao, 'p', { class: 'lead' }); ld.prepend(h('b', {}, L('Objetivo: ', 'Goal: '))); return ld; })()),
-        // quem acompanha o mundo: quem conduz a primeira missão dele (Capybara, Seu Tonho ou Jaci)
-        (() => { const q = C.missoes[m.missoes[0]].quem || 'capybara'; const [w, ht] = { capybara: [615, 450], tonho: [510, 729], jaci: [1035, 372] }[q] || [615, 450];
-          return h('img', { class: `mundo-fig ${q}`, src: `img/${q}-corpo.webp`, alt: '', width: w, height: ht }); })()),
+          (() => { const ld = rico(m.missao, 'p', { class: 'lead' }); ld.prepend(h('b', {}, L('Objetivo: ', 'Goal: '))); return ld; })())),
+      // as três missões são placas de madeira fincadas na trilha; a fechada mostra um cadeado e o que a abre
       h('section', { class: 'mundo-missoes', 'aria-labelledby': 'sum-t' },
-        h('h2', { id: 'sum-t', class: 'visualmente-oculto' }, t('sumario')),
+        h('h2', { id: 'sum-t', class: 'trilha-tit' }, L('A trilha deste lugar', 'This place\'s trail')),
         h('ol', { class: 'sumario' }, m.missoes.map((id, i) => {
           const mi = C.missoes[id], sit = situacao(C, id);
           const d = dominio(C, id);
-          return h('li', { class: `cap folha ${sit}` },
+          return h('li', { class: `cap ${sit}` },
             h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)),
             h('div', { class: 'cap-tx' },
               h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null),
-              h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit),
+              h('p', { class: 'cap-sit' }, sit === 'travada' ? L('Fechada', 'Locked') : t(sit),
                 d ? h('span', { class: 'cap-dom' }, ' · ', h('span', { 'aria-hidden': 'true' }, '★'.repeat(d) + '☆'.repeat(3 - d)), h('span', { class: 'visualmente-oculto' }, L(`marca da missão ${d} de 3`, `mission mark ${d} of 3`))) : null)),
-            sit === 'travada' ? h('span', { class: 'cap-trava' }, L('Depois da anterior', 'After the previous one'))
+            sit === 'travada' ? h('span', { class: 'cap-trava' }, h('img', { src: 'img/ic-cadeado.webp', alt: '', width: 96, height: 96 }), L('Abre depois da anterior', 'Opens after the previous one'))
               : h('a', { class: `btn ${sit === 'concluida' ? 'couro' : 'ouro'} mini`, href: `#/missao/${id}`, 'aria-label': `${t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')}: ${tx(mi.titulo)}` },
                 t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')));
         }))),

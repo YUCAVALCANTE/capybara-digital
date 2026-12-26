@@ -88,7 +88,7 @@ def mapa_computador():
     for x, y in ((215, 420), (720, 420), (40, 700), (215, 236), (930, 600), (380, 300), (560, 520)):
         f.append(capim(x, y))
     for n, (x, y) in PONTOS.items():
-        f += lugar(n, x, y + 22, .9)
+        f += lugar(n, x, y + 22, 1.24)
     return f, (0, 0, W, H), PONTOS
 
 TRILHA_C = "M68 138 L195 138 L322 138 L322 344 L195 344 L68 344 L68 618 L195 618 L322 618 L322 828 L195 828 L68 828"
@@ -114,5 +114,5 @@ def mapa_celular():
     for x, y in ((20, 236), (376, 560), (20, 716), (140, 896), (260, 896), (300, 40)):
         f.append(capim(x, y))
     for n, (x, y) in PONTOS_C.items():
-        f += lugar(n, x, y + 18, .78)
+        f += lugar(n, x, y + 18, .92)
     return f, (0, 0, W, H), PONTOS_C

@@ -100,118 +100,128 @@ def jornal(x, y, w, h, cor=CR, r=0):
     return [{"svg": f'<g transform="rotate({r} {x} {y})"><rect x="{x-w/2:.1f}" y="{y-h:.1f}" width="{w}" height="{h}" fill="{cor}" stroke="{K}" stroke-width="1.8"/><path d="M{x-w/2+3:.1f} {y-h+5:.1f} h{w-6:.1f} M{x-w/2+3:.1f} {y-h+10:.1f} h{w*.4:.1f} M{x-w/2+3:.1f} {y-h+14:.1f} h{w*.4:.1f}" stroke="#8a6a50" stroke-width="1.6" fill="none"/></g>', "volume": False}]
 
 # ---------------------------------------------------------------- os prédios
-def p01():  # telecentro e biblioteca: computador na janela grande, livro no letreiro
-    f = [sombra()] + paredes(-52, 52, -58)
-    f += telhado(-52, 52, -58, 30)
-    f += [R(-44, -48, 52, 34, MA2, 2.6, rx=2), R(-41, -45, 46, 28, VI, None, rx=1, vol=False)] + monitor(-18, -19, 1.05)
-    f += porta(30, 20, 34)
-    f += placa(0, -88, 48, 26) + livro_aberto(0, -102, 1.05)
+def p01():  # telecentro e biblioteca: o computador enorme na janela, livro aberto no letreiro
+    f = [sombra()] + paredes(-54, 54, -64)
+    f += telhado(-54, 54, -64, 28)
+    f += [R(-48, -58, 66, 48, MA2, 2.6, rx=2), R(-45, -55, 60, 42, VI, None, rx=1, vol=False)] + monitor(-15, -16, 1.6)
+    f += porta(36, 20, 36)
+    f += placa(0, -92, 50, 24) + livro_aberto(0, -104, 1.0)
     return f
 
-def p02():  # cartório / arquivo: frontão, duas colunas, gaveteiro na vitrine
-    f = [sombra()] + paredes(-50, 50, -62, cor="#efe5cf")
-    f += [P("M-58 -62 L0 -92 L58 -62Z", OC2, 2.8), P("M-44 -66 L0 -86 L44 -66Z", OC, None, vol=False), R(-58, -66, 116, 7, "#d9c49d", 2.4, rx=1, vol=False)]
-    f += [R(-46, -58, 9, 46, CR, 2.2, rx=1), R(37, -58, 9, 46, CR, 2.2, rx=1)]
-    f += porta(-14, 20, 36, MA2)
-    f += [R(4, -50, 30, 38, VI, 2.4, rx=1, vol=False)] + gaveteiro(19, -14, 20, 30)
+def p02():  # arquivo: o prédio É um gaveteiro gigante, com uma gaveta aberta cheia de pastas
+    f = [sombra()]
+    f += [R(-46, -96, 92, 96, OC, 3, rx=4), R(-52, -104, 104, 10, OC2, 2.8, rx=2)]
+    for k in range(3):
+        y = -90 + k * 30
+        f.append(R(-38, y, 76, 24, "#f1c27d", 2.4, rx=2, vol=False))
+        f.append(R(-10, y + 9, 20, 6, MA2, 1.8, rx=3, vol=False))
+    # a gaveta do meio puxada para fora, com pastas de cor espetadas
+    f += [P("M-42 -62 L-30 -50 H48 L38 -62Z", "#f6d9a4", 2.4, vol=False)]
+    for k, c in enumerate((SA, TE, CR, SA2)):
+        f.append(P(f"M{-24+k*16} -54 L{-22+k*16} -76 H{-10+k*16} L{-8+k*16} -54Z", c, 2, vol=False))
+    f += porta(30, 14, 22, MA2)
     return f
 
-def p03():  # casa com antena: mastro alto com as ondas do sinal
+def p03():  # casa com antena: torre alta com as ondas do sinal bem grandes
     f = [sombra(52)] + paredes(-44, 44, -50)
-    f += telhado(-44, 44, -50, 28, SA2)
-    f += [T("M22 -66 V-112", K, 3), T("M14 -100 L22 -112 L30 -100 M16 -88 H28", K, 2.2),
-          T("M10 -116 C14 -122 30 -122 34 -116 M4 -122 C12 -132 32 -132 40 -122", TE, 3.8)]
-    f += janela(-34, -42, 24, 20) + porta(14, 18, 30, TE2)
+    f += telhado(-44, 44, -50, 26, SA2)
+    f += [T("M24 -64 V-104", K, 3.4), T("M14 -90 L24 -104 L34 -90 M17 -78 H31", K, 2.4), E(24, -106, 3.4, 3.4, TE, K, 1.8)]
+    f += [T("M14 -110 C18 -118 30 -118 34 -110 M6 -114 C12 -128 36 -128 42 -114 M-2 -116 C6 -136 42 -136 50 -116", TE, 4)]
+    f += janela(-34, -42, 26, 22) + porta(16, 18, 30, TE2)
     return f
 
-def p04():  # agência dos Correios: fachada ocre, envelope no letreiro, caixa de correio na calçada
-    f = [sombra()] + paredes(-48, 48, -60, cor=OC)
-    f += [R(-54, -68, 108, 12, OC2, 2.8, rx=2)]
-    f += [R(-36, -84, 72, 20, CR, 2.6, rx=3)] + envelope(0, -69, 30, 13)
-    f += porta(-18, 22, 36, SA2) + janela(8, -48, 30, 24)
-    f += [R(40, -30, 16, 16, TE, 2.4, rx=4), T("M43 -24 h10", K, 2.4), T("M48 -14 V0", K, 3)]
+def p04():  # agência dos Correios: fachada ocre e a caixa de correio grande na calçada, com uma carta entrando
+    f = [sombra(60)] + paredes(-56, 24, -64, cor=OC)
+    f += [R(-62, -72, 92, 12, OC2, 2.8, rx=2)]
+    f += [R(-50, -96, 68, 22, CR, 2.6, rx=3)] + envelope(-16, -78, 34, 16)
+    f += porta(-34, 22, 36, SA2) + janela(-10, -50, 26, 22)
+    # a caixa de correio: arco no topo, boca, carta entrando, pé
+    f += [T("M44 -14 V0", K, 4), P("M28 -14 V-56 C28 -72 60 -72 60 -56 V-14Z", TE, 3),
+          R(32, -52, 24, 6, "#5a2a1a", 1.8, rx=2, vol=False), T("M30 -40 H58", TE2, 2, .8)]
+    f += [{"svg": '<g transform="rotate(-12 44 -56)"><rect x="34" y="-70" width="20" height="14" fill="#f6efdc" stroke="#5a3a26" stroke-width="2"/><path d="M34 -70 L44 -62 L54 -70" fill="none" stroke="#5a3a26" stroke-width="1.8"/></g>', "volume": False}]
     return f
 
-def p05():  # gráfica e papelaria: toldo sálvia, folha e lápis no letreiro, pilha de papel na vitrine
-    f = [sombra()] + paredes(-50, 50, -66)
-    f += [R(-54, -72, 108, 8, MA2, 2.4, rx=1, vol=False)]
-    f += [R(-34, -96, 68, 24, CR, 2.6, rx=3)] + folha_lapis(-4, -84, .78)
-    f += toldo(-50, 50, -60, 12, SA, CR)
-    f += [R(-42, -40, 44, 28, VI, 2.4, rx=1, vol=False)]
-    for k in range(4):
-        f.append(R(-36 + (k % 2) * 3, -18 - k * 5, 30, 5, [CR, OC, CR, SA][k], 1.6, rx=0, vol=False))
-    f += porta(30, 20, 36, TE2)
+def p05():  # gráfica e papelaria: impressora grande na vitrine soltando folha, folha e lápis no letreiro
+    f = [sombra()] + paredes(-52, 52, -66)
+    f += [R(-56, -72, 112, 8, MA2, 2.4, rx=1, vol=False)]
+    f += [R(-34, -98, 68, 26, CR, 2.6, rx=3)] + folha_lapis(-2, -85, .95)
+    f += toldo(-52, 52, -62, 12, SA, CR)
+    f += [R(-46, -44, 56, 34, VI, 2.4, rx=1, vol=False)]
+    f += [R(-40, -30, 44, 16, "#d9cdb1", 2.2, rx=3), R(-34, -36, 32, 7, CR2, 1.8, rx=1, vol=False),
+          P("M-32 -14 L-30 -4 H-4 L-6 -14Z", CR, 1.8, vol=False), T("M-26 -10 h14", "#8a6a50", 1.4), E(-2, -24, 2, 2, SA2)]
+    f += porta(32, 20, 36, TE2)
     return f
 
-def p06():  # mercadinho: toldo listrado, balança e caderneta no balcão, caixotes de fruta
-    f = [sombra()] + paredes(-50, 50, -64)
-    f += [R(-36, -92, 72, 22, CR, 2.6, rx=3)] + balanca(-12, -73, .8) + caderneta(14, -73, .7)
-    f += toldo(-54, 54, -64, 14, TE, CR)
-    f += [R(-46, -26, 92, 6, MA, 2.4, rx=1)]
-    for k, c in enumerate((OC, TE, SA)):
-        x = -38 + k * 28
-        f += [R(x, -20, 22, 16, MA, 2.2, rx=1)] + [E(x + 5 + j * 6, -21, 3.4, 3.4, c, K, 1.4) for j in range(3)]
-    f += [R(-46, -44, 40, 16, VI, 2.2, rx=1, vol=False), R(8, -44, 36, 16, VI, 2.2, rx=1, vol=False)]
+def p06():  # mercadinho: toldo listrado, a balança grande no balcão e a caderneta pendurada
+    f = [sombra()] + paredes(-52, 52, -64)
+    f += [R(-36, -92, 72, 22, CR, 2.6, rx=3)] + caderneta(0, -73, .8)
+    f += toldo(-56, 56, -64, 14, TE, CR)
+    f += [R(-48, -24, 96, 7, MA, 2.4, rx=1)]
+    f += balanca(-18, -24, 1.45)
+    for k, c in enumerate((OC, TE)):
+        x = 8 + k * 22
+        f += [R(x, -16, 18, 14, MA, 2.2, rx=1)] + [E(x + 4 + j * 5, -17, 3, 3, c, K, 1.4) for j in range(3)]
+    f += [R(4, -46, 40, 14, VI, 2.2, rx=1, vol=False)]
     return f
 
-def p07():  # estação da nuvem: torre redonda com a nuvem no telhado
-    f = [sombra(54)] + paredes(-46, 46, -54, cor="#eef1ea")
-    f += [P("M-52 -54 C-40 -66 40 -66 52 -54Z", SA2, 2.8)]
-    f += [T("M0 -64 V-76", K, 3)] + nuvem(0, -88, 1.3)
-    f += [T("M-6 -92 V-80 M-12 -86 L-6 -92 L0 -86 M6 -80 V-92 M0 -86 L6 -80 L12 -86", SA2, 2.8)]
-    f += porta(0, 20, 32, SA2) + janela(-38, -44, 22, 18) + janela(18, -44, 22, 18)
+def p07():  # estação da nuvem: galpão de telhado curvo com uma nuvem grande de verdade pousada em cima
+    f = [sombra(60)] + paredes(-56, 56, -40, cor="#eef1ea")
+    f += [P("M-62 -40 C-50 -60 50 -60 62 -40Z", SA2, 2.8)]
+    f += [T("M-26 -54 V-62 M26 -54 V-62", K, 2.6)] + nuvem(0, -82, 2.15)
+    f += [T("M-10 -88 V-74 M-16 -82 L-10 -88 L-4 -82 M8 -74 V-88 M2 -80 L8 -74 L14 -80", SA2, 3)]
+    f += porta(0, 22, 30, SA2) + janela(-46, -32, 24, 16) + janela(22, -32, 24, 16)
     return f
 
-def p08():  # chaveiro: quiosque estreito com a chave gigante pendurada
-    f = [sombra(46)] + paredes(-38, 34, -60, cor="#f1e7d2")
-    f += telhado(-38, 34, -60, 22, TE)
-    f += [T("M34 -56 H50 V-50", K, 2.6)] + chave(50, -38, 1.05, 90)
-    f += [R(-30, -50, 40, 24, VI, 2.4, rx=1, vol=False)]
-    for k in range(4):
-        f.append(T(f"M{-24+k*9} -46 v6", K, 1.8))
-        f += chave(-24 + k * 9, -34, .32, 90)
-    f += porta(20, 18, 28, MA2)
+def p08():  # chaveiro: quiosque estreito e a chave enorme pendurada no braço de ferro, cadeado na vitrine
+    f = [sombra(54)] + paredes(-50, 14, -60, cor="#f1e7d2")
+    f += telhado(-50, 14, -60, 20, TE)
+    f += [T("M14 -74 H40 V-66", K, 3)] + chave(40, -36, 1.9, 90)
+    f += [R(-42, -50, 36, 26, VI, 2.4, rx=1, vol=False),
+          T("M-30 -34 V-40 C-30 -48 -18 -48 -18 -40 V-34", K, 2.6), R(-34, -36, 20, 14, OC, 2.2, rx=2), E(-24, -29, 1.8, 2.4, K)]
+    f += porta(2, 16, 28, MA2)
     return f
 
-def p09():  # posto de atendimento da prefeitura: bandeira, colunas, senha de atendimento no letreiro
+def p09():  # posto da prefeitura: bandeira, colunas e o totem de senha de atendimento na porta
     f = [sombra()] + paredes(-52, 52, -58, cor="#f3ead6")
-    f += [R(-58, -66, 116, 10, TE2, 2.6, rx=1), P("M-30 -66 L0 -84 L30 -66Z", TE, 2.6)]
-    f += [T("M44 -66 V-112", K, 2.6), P("M44 -112 C54 -114 60 -106 70 -108 V-94 C60 -92 54 -100 44 -98Z", SA, 2.2, vol=False)]
-    for x in (-42, -24, 18, 36):
+    f += [R(-58, -66, 116, 10, TE2, 2.6, rx=1), P("M-30 -66 L0 -86 L30 -66Z", TE, 2.6)]
+    f += [T("M-46 -66 V-112", K, 2.6), P("M-46 -112 C-36 -114 -30 -106 -20 -108 V-94 C-30 -92 -36 -100 -46 -98Z", SA, 2.2, vol=False)]
+    for x in (-42, -26):
         f.append(R(x, -56, 7, 44, CR, 2, rx=1))
-    f += porta(-3, 22, 38, SA2)
-    f += [R(-12, -80, 18, 10, CR, 1.8, rx=1, vol=False), T("M-8 -75 h10", TE2, 2)]
+    f += porta(-6, 22, 38, SA2)
+    # o totem: corpo alto com tela e a fita do papelzinho de senha saindo
+    f += [R(22, -54, 22, 54, SA2, 2.6, rx=4), R(26, -48, 14, 12, VI, 1.8, rx=1, vol=False),
+          R(27, -30, 12, 3, K, None, rx=1, vol=False), P("M28 -28 H38 L37 -16 L33 -18 L29 -16Z", CR, 1.8, vol=False),
+          T("M30 -24 h6", TE2, 1.6)]
     return f
 
-def p10():  # banca de peixe: toldo, peixes pendurados, anzol no letreiro
+def p10():  # banca de peixe: toldo, peixes no balcão e o anzol grande no letreiro (golpe = isca)
     f = [sombra()]
     f += [R(-48, -60, 6, 60, MA2, 2.2, rx=1), R(42, -60, 6, 60, MA2, 2.2, rx=1)]
     f += [R(-50, -30, 100, 30, MA, 2.6, rx=2), T("M-50 -20 H50 M-50 -10 H50", MA2, 1.6, .6)]
     f += [R(-46, -36, 92, 7, CR, 2.2, rx=1, vol=False)] + peixe(-24, -40, .8, SA) + peixe(4, -40, .8, VI2) + peixe(30, -40, .8, SA)
     f += toldo(-54, 54, -72, 12, SA2, CR)
-    for x in (-30, 0, 28):
-        f += [T(f"M{x} -60 V-54", K, 1.6)] + peixe(x, -48, .55, VI2 if x else SA)
-    f += [R(-30, -100, 60, 24, CR, 2.6, rx=3)] + peixe(-6, -88, .7, SA) + anzol(16, -88, .85)
+    f += [R(-34, -112, 68, 34, CR, 2.6, rx=3)] + peixe(-12, -92, .8, SA) + anzol(18, -96, 1.5)
+    f += [T("M-20 -72 V-78 M20 -72 V-78", MA2, 2.2)]
     return f
 
-def p11():  # banca de jornal: quiosque com jornais à mostra, lupa grande no letreiro
-    f = [sombra(52)] + paredes(-44, 44, -64, cor=SA)
-    f += [P("M-52 -64 L-40 -76 H40 L52 -64Z", SA2, 2.8)]
-    f += [R(-36, -100, 72, 24, CR, 2.6, rx=3)] + lupa(-4, -90, .95) + jornal(18, -80, 14, 14, CR)
-    f += [R(-38, -54, 76, 42, CR, 2.4, rx=1, vol=False)]
+def p11():  # banca de jornal: jornais à mostra e a lupa enorme no letreiro (checar a notícia)
+    f = [sombra(52)] + paredes(-46, 46, -62, cor=SA)
+    f += [P("M-54 -62 L-42 -74 H42 L54 -62Z", SA2, 2.8)]
+    f += [R(-40, -112, 80, 34, CR, 2.6, rx=3)] + jornal(16, -84, 18, 20, CR, 6) + lupa(-8, -98, 1.45)
+    f += [R(-40, -54, 80, 42, CR, 2.4, rx=1, vol=False)]
     for k in range(5):
-        f += jornal(-30 + k * 15, -32, 13, 18, [CR, OC, "#f3d9a0", CR, OC][k], [-4, 3, -2, 4, -3][k])
+        f += jornal(-32 + k * 16, -32, 14, 18, [CR, OC, "#f3d9a0", CR, OC][k], [-4, 3, -2, 4, -3][k])
     for k in range(4):
         f += jornal(-26 + k * 17, -14, 14, 14, [OC, CR, "#f3d9a0", CR][k], [2, -3, 4, -2][k])
     return f
 
-def p12():  # oficina: portão de enrolar, robozinho de lata no letreiro
-    f = [sombra()] + paredes(-52, 52, -58, cor="#ece4d4")
-    f += [P("M-58 -58 L-58 -68 L58 -74 L58 -58Z", MA2, 2.8)]
-    f += [R(-40, -46, 50, 46, "#c9c2b0", 2.6, rx=1)] + [T(f"M-40 {-40+k*7} H10", "#8f887a", 1.8) for k in range(6)]
-    f += janela(20, -44, 24, 20) + [R(16, -18, 32, 6, MA, 2, rx=1, vol=False)]
-    f += [R(-24, -110, 48, 34, CR, 2.6, rx=3)] + robo(0, -80, 1.05)
-    f += [T("M-14 -76 V-70 M14 -76 V-72", MA2, 2.2)]
+def p12():  # oficina: portão de enrolar e o robô de lata grande parado na porta
+    f = [sombra(60)] + paredes(-60, 22, -60, cor="#ece4d4")
+    f += [P("M-64 -60 L-64 -70 L28 -76 L28 -60Z", MA2, 2.8)]
+    f += [R(-50, -48, 52, 48, "#c9c2b0", 2.6, rx=1)] + [T(f"M-50 {-42+k*7} H2", "#8f887a", 1.8) for k in range(6)]
+    f += [R(6, -46, 12, 14, VI, 2, rx=1, vol=False)]
+    f += robo(38, 0, 2.0)
+    f += [T("M27 -20 L20 -29 M49 -20 L56 -13", K, 3.2)]
     return f
 
 PREDIOS = {1: p01, 2: p02, 3: p03, 4: p04, 5: p05, 6: p06, 7: p07, 8: p08, 9: p09, 10: p10, 11: p11, 12: p12}

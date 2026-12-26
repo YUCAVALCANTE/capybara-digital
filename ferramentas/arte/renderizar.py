@@ -32,6 +32,13 @@ def fazer_bichos():
     return out
 
 
+def fazer_cabeca():
+    f, vb = bichos.capybara_cabeca()
+    im = pintar(f, vb, 512, escala_traco=1.2, textura=1.0)
+    salvar_webp(im, IMG / "capybara-cabeca.webp", 256)
+    print("capybara-cabeca.webp")
+
+
 def fazer_retratos():
     for nome, fn in (("capybara", bichos.capybara), ("tonho", bichos.tonho), ("jaci", bichos.jaci)):
         f, vb_corpo = fn("retrato" if nome == "jaci" else "corpo")
@@ -97,6 +104,14 @@ def fazer_icones():
     print("mundo-01..12.webp")
 
 
+def fazer_lugares():
+    import lugares
+    for n, fn in lugares.LUGARES.items():
+        im = pintar(fn(), lugares.RECORTE, 1200, fundo=FUNDO_SALA, textura=.6).convert("RGB")
+        salvar_webp(im, IMG / f"lugar-{n:02d}.webp", q=82)
+    print("lugar-01..12.webp")
+
+
 def fazer_objetos():
     for nome, fn in objetos.OBJETOS.items():
         im = pintar(fn(), objetos.VB, 640, escala_traco=1.1, textura=.7)
@@ -104,14 +119,24 @@ def fazer_objetos():
     im = pintar(objetos.prateleira(), (0, 0, 1600, 90), 1600, textura=.7)
     salvar_webp(im, IMG / "prateleira.webp")
     print("obj-*.webp, prateleira.webp")
+    im = pintar(objetos.caderneta(), (0, 0, 560, 360), 1120, escala_traco=1.1, textura=.7)
+    salvar_webp(im, IMG / "caderneta.webp", 560)
+    im = pintar(objetos.selo_dia(), (-40, -40, 80, 80), 256, textura=.6)
+    salvar_webp(im, IMG / "selo-dia.webp", 64)
+    for nome, fn in objetos.ICONES.items():
+        im = pintar(fn(), (-50, -50, 100, 100), 384, escala_traco=1.0, textura=.4)
+        salvar_webp(im, IMG / f"ic-{nome}.webp", 96)
+    print("caderneta.webp, selo-dia.webp, ic-*.webp")
 
 
 if __name__ == "__main__":
     o = set(sys.argv[1:]) or {"cena", "bichos", "mapa", "icones", "retratos", "grao", "objetos"}
     if "bichos" in o: fazer_bichos()
     if "retratos" in o: fazer_retratos()
+    if "cabeca" in o or "bichos" in o: fazer_cabeca()
     if "icones" in o: fazer_icones()
     if "cena" in o: fazer_cena()
     if "mapa" in o: fazer_mapa()
     if "grao" in o: fazer_grao()
     if "objetos" in o: fazer_objetos()
+    if "lugares" in o: fazer_lugares()
