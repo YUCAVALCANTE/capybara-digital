@@ -194,16 +194,21 @@ def p09():  # posto da prefeitura: bandeira, colunas e o totem de senha de atend
           T("M30 -24 h6", TE2, 1.6)]
     return f
 
-def p10():  # golpes: banca de feira com a faixa "PRÊMIO!" falsa (selo torto) e o orelhão tocando com o fone fora do gancho
+def p10():  # golpes: banca de feira com o bilhete premiado falso (estrela grande, sem texto) e o orelhão tocando
     f = [sombra()]
     f += [R(-50, -60, 6, 60, MA2, 2.2, rx=1), R(10, -60, 6, 60, MA2, 2.2, rx=1)]
     f += [R(-52, -30, 70, 30, MA, 2.6, rx=2), T("M-52 -20 H18 M-52 -10 H18", MA2, 1.6, .6)]
     f += toldo(-56, 22, -72, 12, TE, CR)
-    # a faixa do prêmio, pendurada torta, com a estrela-selo falsificada
-    f += [T("M-46 -72 L-44 -80 M12 -72 L10 -84", MA2, 2)]
-    f += [{"svg": '<g transform="rotate(-5 -17 -96)"><rect x="-54" y="-110" width="74" height="26" rx="3" fill="#f6efdc" stroke="#5a3a26" stroke-width="2.6"/>'
-                  '<text x="-17" y="-91" text-anchor="middle" font-family="DejaVu Serif, serif" font-weight="bold" font-size="14" fill="#a6492a">PRÊMIO!</text></g>', "volume": False}]
-    f += [P("M-54 -116 L-51 -109 L-43 -109 L-49 -104 L-47 -96 L-54 -101 L-61 -96 L-59 -104 L-65 -109 L-57 -109Z", OC, 2, vol=False)]
+    # o bilhete premiado pendurado torto no toldo: canhoto picotado, borda dentada e a estrela grande no meio
+    f += [T("M-44 -72 L-42 -84 M8 -72 L6 -88", MA2, 2)]
+    f += [{"svg": '<g transform="rotate(-6 -17 -100)">'
+                  '<path d="M-56 -118 H22 V-110 A4 4 0 0 0 22 -102 V-94 A4 4 0 0 0 22 -86 V-80 H-56 V-86 A4 4 0 0 0 -56 -94 V-102 A4 4 0 0 0 -56 -110Z" fill="#f3d9a0" stroke="#5a3a26" stroke-width="2.6" stroke-linejoin="round"/>'
+                  '</g>', "volume": True},
+          {"svg": '<g transform="rotate(-6 -17 -100)"><path d="M6 -116 V-82" fill="none" stroke="#c98a3e" stroke-width="2" stroke-dasharray="3 3"/>'
+                  '<path d="M-52 -114 H2 V-84 H-52Z" fill="none" stroke="#c98a3e" stroke-width="1.6" stroke-dasharray="4 3"/></g>', "volume": False},
+          {"svg": '<g transform="rotate(-6 -17 -100)"><path d="M-25 -116 L-20.5 -105 L-9 -104.5 L-18 -97.5 L-15 -86 L-25 -92.5 L-35 -86 L-32 -97.5 L-41 -104.5 L-29.5 -105Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2.2" stroke-linejoin="round"/></g>', "volume": False},
+          {"svg": '<g transform="rotate(-6 -17 -100)"><circle cx="14" cy="-99" r="4" fill="#c8664a" stroke="#5a3a26" stroke-width="1.6"/></g>', "volume": False}]
+    f += [T("M-64 -122 l-6 -5 M-60 -128 l-2 -8 M28 -122 l7 -4", TE2, 2.2)]   # o bilhete "brilha" (chamariz)
     # orelhão terracota com o fone pendurado e as ondas do toque
     f += [T("M40 -2 V-56", K, 3), P("M24 -58 C24 -84 56 -84 56 -58 Z", TE, 2.6), R(33, -54, 14, 20, CR2, 2, rx=2, vol=False),
           T("M36 -48 h8 M36 -43 h8 M36 -38 h8", MA2, 1.4), T("M47 -40 C52 -30 50 -22 44 -18", K, 1.8),
@@ -221,13 +226,26 @@ def p11():  # banca de jornal: jornais à mostra e a lupa enorme no letreiro (ch
         f += jornal(-26 + k * 17, -14, 14, 14, [OC, CR, "#f3d9a0", CR][k], [2, -3, 4, -2][k])
     return f
 
-def p12():  # oficina: portão de enrolar e o robô de lata grande parado na porta
-    f = [sombra(60)] + paredes(-60, 22, -60, cor="#ece4d4")
-    f += [P("M-64 -60 L-64 -70 L28 -76 L28 -60Z", MA2, 2.8)]
-    f += [R(-50, -48, 52, 48, "#c9c2b0", 2.6, rx=1)] + [T(f"M-50 {-42+k*7} H2", "#8f887a", 1.8) for k in range(6)]
-    f += [R(6, -46, 12, 14, VI, 2, rx=1, vol=False)]
-    f += robo(38, 0, 2.0)
-    f += [T("M27 -20 L20 -29 M49 -20 L56 -13", K, 3.2)]
+def p12():  # IA: balcão de atendimento da biblioteca; no letreiro, uma tela de conversa (balões de pergunta e resposta)
+    f = [sombra(60)] + paredes(-56, 56, -64, cor="#e9e4cf")
+    f += [P("M-62 -64 L-50 -76 H50 L62 -64Z", SA2, 2.8), R(-62, -66, 124, 5, MA2, 2, rx=1, vol=False)]
+    # letreiro: a tela de conversa num suporte
+    f += [T("M-14 -76 V-82 M14 -76 V-82", MA2, 2.4), R(-34, -120, 68, 40, "#e9dfc6", 2.6, rx=5), R(-30, -116, 60, 32, "#fbfaf4", 1.6, rx=3, vol=False),
+          P("M-26 -112 H2 A3 3 0 0 1 5 -109 V-103 A3 3 0 0 1 2 -100 H-18 L-23 -96 L-22 -100 H-26 A3 3 0 0 1 -29 -103 V-109 A3 3 0 0 1 -26 -112Z", "#f2d6c9", 1.8, vol=False),
+          T("M-23 -106 h20", TE2, 1.8),
+          P("M-4 -99 H24 A3 3 0 0 1 27 -96 V-91 A3 3 0 0 1 24 -88 H20 L21 -84 L16 -88 H-4 A3 3 0 0 1 -7 -91 V-96 A3 3 0 0 1 -4 -99Z", SA, 1.8, vol=False),
+          T("M-1 -94 h21", SA2, 1.8)]
+    # vitrine: as estantes de livros da biblioteca lá dentro
+    f += [R(-50, -54, 54, 42, VI, 2.4, rx=1, vol=False)]
+    for k, y in enumerate((-50, -36, -22)):
+        f += [R(-48, y + 10, 50, 2.5, MA2, None, rx=0, vol=False)]
+        f += [R(-46 + j * 6, y + (j % 3), 5, 10 - (j % 3), [TE, OC, SA2, CR, TE2, SA, OC2, MA][(j + k) % 8], 1.2, rx=0.5, vol=False) for j in range(8)]
+    # o balcão de atendimento na entrada, com a tela pequena e a pilha de livros
+    f += porta(30, 20, 40, SA2)
+    f += [R(-54, -14, 64, 14, MA, 2.4, rx=2), R(-56, -17, 68, 5, MA2, 2, rx=1, vol=False)]
+    f += [R(-40, -31, 18, 13, "#e9dfc6", 2, rx=2), R(-37, -28.5, 12, 8, "#fbfaf4", None, rx=1, vol=False),
+          T("M-36 -26 h6 M-32 -23 h6", TE2, 1.4), R(-33, -18, 4, 2, K, None, rx=0, vol=False)]
+    f += [R(-8, -22, 14, 5, TE, 1.6, rx=1, vol=False), R(-6, -26, 12, 4, OC, 1.6, rx=1, vol=False)]
     return f
 
 PREDIOS = {1: p01, 2: p02, 3: p03, 4: p04, 5: p05, 6: p06, 7: p07, 8: p08, 9: p09, 10: p10, 11: p11, 12: p12}

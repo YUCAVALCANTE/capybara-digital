@@ -142,6 +142,24 @@ def bemtevi(x, y, s=1.0, vira=1):
               f'<path d="M-6 16 v6 M0 15 v6" stroke="#5a3a26" stroke-width="2"/></g>', True)]
 
 
+def quati_em_pe(x, y, s=1.0, vira=1, braco=None):
+    """Quati em pé nas patas de trás, de lado (focinho para +x). braco: o 'd' do braço erguido (padrão: para trás, alto)."""
+    braco = braco or "M-10 -90 C-26 -110 -34 -134 -36 -158 C-30 -162 -24 -160 -24 -154 C-22 -132 -14 -112 0 -98Z"
+    return _bicho(x, y, s, vira, [
+        ('<path d="M18 -6 C40 -30 46 -64 38 -92 C44 -96 50 -94 48 -86 C56 -60 50 -24 26 0Z" fill="#9c7350" stroke="#5a3a26" stroke-width="2.2"/>', True),
+        ('<ellipse cx="40" cy="-40" rx="7" ry="3.6" transform="rotate(-60 40 -40)" fill="#5a3a26"/>', False),
+        ('<ellipse cx="44" cy="-66" rx="7" ry="3.6" transform="rotate(-80 44 -66)" fill="#5a3a26"/>', False),
+        ('<rect x="-14" y="-14" width="12" height="18" rx="5" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False),
+        ('<rect x="6" y="-14" width="12" height="18" rx="5" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False),
+        ('<path d="M-18 -10 C-24 -50 -20 -96 -4 -114 C10 -126 28 -118 28 -98 C30 -66 24 -30 20 -10Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.6"/>', True),
+        ('<path d="M-14 -40 C-6 -60 12 -62 18 -44 C14 -24 -8 -22 -14 -40Z" fill="#efe2c6"/>', False),
+        ('<path d="M-6 -112 C-6 -136 14 -146 28 -138 L52 -132 L48 -124 C40 -122 32 -118 26 -112Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.4"/>', True),
+        ('<path d="M30 -126 C38 -126 44 -126 50 -127 L48 -124 C42 -122 36 -122 30 -122Z" fill="#efe2c6"/>', False),
+        ('<path d="M4 -138 L8 -150 L16 -140Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2"/>', False),
+        ('<circle cx="20" cy="-130" r="2.8" fill="#2a1a10"/>', False), ('<circle cx="52" cy="-129" r="2.6" fill="#2a1a10"/>', False),
+        (f'<path d="{braco}" fill="#a8805a" stroke="#5a3a26" stroke-width="2.2"/>', True)])
+
+
 # ------------------------------------------------------------------ peças repetidas
 def monitor_mesa(x, y, s=1.0, tela_cor="#fbfaf4", conteudo="email"):
     """Monitor antigo de pé sobre uma mesa (y = tampo), com conteúdo de riscos."""
@@ -385,27 +403,20 @@ def l10():  # GOLPES: feira na praça, o ambulante com o bilhete premiado falso 
     for k in range(4):
         f.append(G(f'<g transform="rotate({[-8, 4, -3, 6][k]} {500 + k * 26} 322)"><rect x="{486 + k * 26}" y="308" width="34" height="20" fill="#f3d9a0" stroke="#5a3a26" stroke-width="1.6"/></g>'))
     # o ambulante: um quati em pé, de lado, com o braço erguido segurando o bilhete premiado gigante
-    f += _bicho(668, 432, 1.0, 1, [
-        ('<path d="M18 -6 C40 -30 46 -64 38 -92 C44 -96 50 -94 48 -86 C56 -60 50 -24 26 0Z" fill="#9c7350" stroke="#5a3a26" stroke-width="2.2"/>', True),
-        ('<ellipse cx="40" cy="-40" rx="7" ry="3.6" transform="rotate(-60 40 -40)" fill="#5a3a26"/>', False),
-        ('<ellipse cx="44" cy="-66" rx="7" ry="3.6" transform="rotate(-80 44 -66)" fill="#5a3a26"/>', False),
-        ('<rect x="-14" y="-14" width="12" height="18" rx="5" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False),
-        ('<rect x="6" y="-14" width="12" height="18" rx="5" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False),
-        ('<path d="M-18 -10 C-24 -50 -20 -96 -4 -114 C10 -126 28 -118 28 -98 C30 -66 24 -30 20 -10Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.6"/>', True),
-        ('<path d="M-14 -40 C-6 -60 12 -62 18 -44 C14 -24 -8 -22 -14 -40Z" fill="#efe2c6"/>', False),
-        ('<path d="M-6 -112 C-6 -136 14 -146 28 -138 L52 -132 L48 -124 C40 -122 32 -118 26 -112Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.4"/>', True),
-        ('<path d="M30 -126 C38 -126 44 -126 50 -127 L48 -124 C42 -122 36 -122 30 -122Z" fill="#efe2c6"/>', False),
-        ('<path d="M4 -138 L8 -150 L16 -140Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2"/>', False),
-        ('<circle cx="20" cy="-130" r="2.8" fill="#2a1a10"/>', False), ('<circle cx="52" cy="-129" r="2.6" fill="#2a1a10"/>', False),
-        ('<path d="M-10 -90 C-26 -110 -34 -134 -36 -158 C-30 -162 -24 -160 -24 -154 C-22 -132 -14 -112 0 -98Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.2"/>', True)])
+    f += quati_em_pe(668, 432, 1.0, 1)
     f += [G('<g transform="rotate(-8 600 250)"><rect x="530" y="200" width="150" height="90" rx="6" fill="#f3d9a0" stroke="#5a3a26" stroke-width="3"/>'
             '<rect x="540" y="210" width="130" height="70" rx="3" fill="none" stroke="#c98a3e" stroke-width="2.4" stroke-dasharray="6 5"/>'
             '<path d="M605 222 L613 240 L632 241 L617 253 L622 272 L605 261 L588 272 L593 253 L578 241 L597 240Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2"/>'
             '<path d="M548 232 h24 M548 244 h18 M640 232 h20 M644 244 h16" stroke="#8a7a64" stroke-width="2.4"/></g>')]
-    # faixa da feira: "PRÊMIO!" (o único texto das cenas), pendurada torta entre as barracas
+    # faixa da feira pendurada torta entre as barracas: sem texto, só a estrela grande e as moedas (serve em PT e EN)
     f += [T("M520 126 C620 140 760 140 900 122", MA2, 2.4),
-          G('<g transform="rotate(-3 710 150)"><path d="M560 128 H880 L866 150 L880 172 H560 L574 150Z" fill="#f2d6c9" stroke="#5a3a26" stroke-width="2.8"/>'
-            '<text x="720" y="162" text-anchor="middle" font-family="DejaVu Serif, serif" font-weight="bold" font-size="34" fill="#a6492a" letter-spacing="3">PRÊMIO!</text></g>')]
+          G('<g transform="rotate(-3 710 150)"><path d="M560 128 H880 L866 150 L880 172 H560 L574 150Z" fill="#f2d6c9" stroke="#5a3a26" stroke-width="2.8"/></g>', True),
+          G('<g transform="rotate(-3 710 150)"><path d="M720.0 130.0 L725.2 143.9 L740.0 144.5 L728.4 153.7 L732.3 168.0 L720.0 159.8 L707.7 168.0 L711.6 153.7 L700.0 144.5 L714.8 143.9Z" fill="#e9b06a" stroke="#5a3a26" stroke-width="2.4" stroke-linejoin="round"/></g>'),
+          G('<g transform="rotate(-3 710 150)"><path d="M650.0 142.0 L652.7 149.3 L660.5 149.6 L654.4 154.4 L656.5 161.9 L650.0 157.6 L643.5 161.9 L645.6 154.4 L639.5 149.6 L647.3 149.3Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2" stroke-linejoin="round"/>'
+            '<path d="M790.0 142.0 L792.7 149.3 L800.5 149.6 L794.4 154.4 L796.5 161.9 L790.0 157.6 L783.5 161.9 L785.6 154.4 L779.5 149.6 L787.3 149.3Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2" stroke-linejoin="round"/></g>'),
+          G('<g transform="rotate(-3 710 150)"><circle cx="604" cy="150" r="11" fill="#e2a84b" stroke="#5a3a26" stroke-width="2"/><circle cx="604" cy="150" r="6" fill="none" stroke="#a6492a" stroke-width="1.6"/>'
+            '<circle cx="836" cy="150" r="11" fill="#e2a84b" stroke="#5a3a26" stroke-width="2"/><circle cx="836" cy="150" r="6" fill="none" stroke="#a6492a" stroke-width="1.6"/></g>'),
+          T("M720 116 v-10 M748 122 l8 -8 M692 122 l-8 -8", TE2, 3)]
     # em primeiro plano, o celular com a mensagem que imita o governo: selo oficial torto, faixa de cabeçalho
     # "oficial" desalinhada e um botão chamativo; o triângulo de alerta avisa que é golpe
     f += [G('<g transform="rotate(-7 330 280)">'
@@ -447,26 +458,44 @@ def l11():  # banca de jornal na esquina: jornais pendurados, revistas, a lupa e
     f += bemtevi(860, 18, 1.0, -1)
     return f
 
-def l12():  # oficina: o painel de ferramentas, a bancada clara com o robô de lata grande e a tela ligada, engrenagens
-    f = sala("#e6e1d4", chao=330, vp=(600, 160))
-    f += [R(50, 50, 260, 210, "#d9b98c", 2.8, rx=4)] + [E(70 + (k % 9) * 28, 70 + (k // 9) * 28, 2.2, 2.2, MA2) for k in range(63)]
-    for k in range(5):
-        f += [T(f"M{90 + k * 48} 84 V{150 + (k % 2) * 30}", MA2 if k % 2 else "#8f887a", 8)]
-    f += [E(110, 220, 18, 18, "none", K, 4), R(170, 206, 80, 20, OC, 2.2, rx=4)]
-    for (cx, cy, r) in ((930, 120, 50), (1010, 190, 30)):
-        dentes = " ".join(f"M{cx + (r - 4) * __import__('math').cos(a / 6 * 3.1416):.0f} {cy + (r - 4) * __import__('math').sin(a / 6 * 3.1416):.0f} L{cx + (r + 10) * __import__('math').cos(a / 6 * 3.1416):.0f} {cy + (r + 10) * __import__('math').sin(a / 6 * 3.1416):.0f}" for a in range(12))
-        f += [T(dentes, "#b5ad99", 12), E(cx, cy, r, r, "#c9c2b0", K, 2.6, vol=True), E(cx, cy, r * .35, r * .35, "#e6e1d4", K, 2)]
-    f += mesa(360, 840, 300, "#e6d2ac", MA2, 120)
-    f += [T("M520 112 V80", K, 3.4), E(520, 74, 10, 10, TE, K, 2.6),
-          R(460, 112, 120, 86, "#c9c2b0", 3, rx=16), R(476, 128, 88, 46, "#e6ebe6", 2.4, rx=8, vol=False),
-          E(500, 150, 11, 11, SA2, K, 2), E(540, 150, 11, 11, SA2, K, 2), E(503, 147, 3, 3, "#fff"), E(543, 147, 3, 3, "#fff"),
-          T("M506 186 h28", K, 3), R(446, 140, 14, 30, "#b5ad99", 2.4, rx=4), R(580, 140, 14, 30, "#b5ad99", 2.4, rx=4),
-          R(450, 204, 140, 96, "#c9c2b0", 3, rx=10), R(486, 222, 68, 42, "#4a4540", 2.4, rx=4, vol=False),
-          T("M494 244 L508 232 L520 248 L534 236 L546 244", SA, 3), E(470, 280, 6, 6, OC, K, 1.8), E(570, 280, 6, 6, TE, K, 1.8)]
-    f += [T("M450 220 C422 230 412 256 422 280 M590 220 C620 206 630 186 622 164", "#b5ad99", 14), T("M450 220 C422 230 412 256 422 280 M590 220 C620 206 630 186 622 164", K, 2.4, .6)]
-    f += tela(650, 160, 170, 126, "#e9dfc6", "#eef3ee") + riscos(674, 192, 110, 4, 16) + [P("M710 286 L720 300 H750 L760 286Z", "#d9cdb1", 2.2, vol=False)]
-    f += [T("M560 300 C600 330 680 320 720 300", "#3d3a36", 4)]
-    f += quati(220, 450, .85)
+def l12():  # IA: balcão de atendimento da biblioteca, estantes ao fundo e a tela grande de conversa; o quati consulta
+    f = sala("#e7e3d2", chao=330, vp=(600, 160))
+    # estantes de livros ao fundo, dos dois lados (biblioteca)
+    for x0 in (30, 880):
+        f += [R(x0, 40, 290, 290, MA, 2.8, rx=3), R(x0 + 12, 52, 266, 266, "#8f6644", 2, rx=2, vol=False)]
+        for k in range(4):
+            y = 52 + k * 66
+            f += [R(x0 + 12, y + 58, 266, 8, MA2, 1.8, rx=0, vol=False)]
+            j, x = 0, x0 + 16
+            while x < x0 + 270:
+                w = 14 + (j * 7 + k * 5) % 12
+                h = 40 + (j * 11 + k * 3) % 16
+                inc = (j + k) % 9 == 4
+                cor = [TE, OC, SA2, CR, "#a6492a", SA, OC2, "#e8c9a8"][(j * 3 + k) % 8]
+                if inc:
+                    f.append(G(f'<g transform="rotate(14 {x} {y + 58})"><rect x="{x}" y="{y + 58 - h}" width="{w}" height="{h}" rx="1.5" fill="{cor}" stroke="#5a3a26" stroke-width="1.6"/></g>'))
+                    x += w + 12
+                else:
+                    f += [R(x, y + 58 - h, w, h, cor, 1.6, rx=1.5, vol=False)]
+                    x += w + 2
+                j += 1
+    # a tela grande de conversa pendurada atrás do balcão: balões alternados (pergunta à esquerda, resposta à direita)
+    f += [T("M520 30 V58 M680 30 V58", "#8f887a", 3)]
+    f += tela(430, 58, 340, 200, "#e9dfc6", "#fbfaf4")
+    f += [P("M460 84 H600 A10 10 0 0 1 610 94 V118 A10 10 0 0 1 600 128 H492 L474 144 L478 128 H460 A10 10 0 0 1 450 118 V94 A10 10 0 0 1 460 84Z", "#f2d6c9", 2.2, vol=False)]
+    f += riscos(466, 100, 126, 2, 14, TE2, 3)
+    f += [P("M600 150 H740 A10 10 0 0 1 750 160 V200 A10 10 0 0 1 740 210 H724 L728 228 L708 210 H600 A10 10 0 0 1 590 200 V160 A10 10 0 0 1 600 150Z", SA, 2.2, vol=False)]
+    f += riscos(606, 166, 128, 3, 14, SA2, 3)
+    f += [E(470, 236, 5, 5, TXT), E(486, 236, 5, 5, TXT), E(502, 236, 5, 5, TXT)]
+    # o balcão de atendimento (frente de madeira clara) com a pilha de livros e a plaquinha de campainha
+    f += [R(350, 268, 500, 18, "#e6d2ac", 2.6, rx=3), R(362, 286, 476, 78, MA, 2.8, rx=2)]
+    f += [T("M362 312 H838 M362 338 H838", MA2, 1.8, .6)]
+    f += [R(660, 244, 70, 12, TE, 2, rx=2), R(666, 232, 60, 12, SA2, 2, rx=2), R(662, 220, 66, 12, OC, 2, rx=2)]
+    f += [E(800, 262, 18, 6, "#c9c2b0", K, 2), P("M786 262 C786 244 814 244 814 262Z", OC, 2.2), E(800, 242, 3, 3, K)]
+    # o quati em pé diante do balcão, consultando a tela: focinho erguido e a mão apontando os balões
+    f += [E(400, 432, 46, 8, "#3a2a1c", op=.16)]
+    f += quati_em_pe(400, 430, 1.1, 1, "M8 -98 C24 -104 42 -110 62 -118 C68 -119 71 -112 66 -108 C46 -98 28 -90 14 -84Z")
+    f += bemtevi(1100, 30, .9, -1)
     return f
 
 

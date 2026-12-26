@@ -1,5 +1,5 @@
 """Gera toda a arte do jogo em img/ (guache e lápis de cor sobre papel, ver material.py).
-Uso: python3 ferramentas/arte/renderizar.py [cena|bichos|mapa|icones|retratos] (sem argumento: tudo)."""
+Uso: python3 ferramentas/arte/renderizar.py [cena|bichos|mapa|icones|retratos|grao|objetos|lugares|extras] (sem argumento: tudo)."""
 import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -129,6 +129,16 @@ def fazer_objetos():
     print("caderneta.webp, selo-dia.webp, ic-*.webp")
 
 
+def fazer_extras():
+    import extras
+    salvar_webp(pintar(extras.sem_saida(), extras.SEM_SAIDA_VB, 1600, fundo=FUNDO_SALA, escala_traco=1.25, textura=1.0).convert("RGB"),
+                IMG / "sem-saida.webp", 1200, q=84)
+    salvar_webp(pintar(extras.certificado(), extras.CERT_VB, 1400, escala_traco=1.3, textura=.5), IMG / "certificado-papel.webp", 1400, q=86)
+    salvar_webp(pintar(extras.selo_cera(), extras.SELO_VB, 480, escala_traco=1.0, textura=.6), IMG / "selo-cera.webp", 240)
+    salvar_webp(pintar(extras.caderneta_pagina(), extras.CAD_VB, 1200, escala_traco=1.3, textura=.35), IMG / "caderneta-pagina.webp", 1200, q=86)
+    print("sem-saida.webp, certificado-papel.webp, selo-cera.webp, caderneta-pagina.webp")
+
+
 if __name__ == "__main__":
     o = set(sys.argv[1:]) or {"cena", "bichos", "mapa", "icones", "retratos", "grao", "objetos"}
     if "bichos" in o: fazer_bichos()
@@ -140,3 +150,4 @@ if __name__ == "__main__":
     if "grao" in o: fazer_grao()
     if "objetos" in o: fazer_objetos()
     if "lugares" in o: fazer_lugares()
+    if "extras" in o: fazer_extras()
