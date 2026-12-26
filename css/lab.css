@@ -455,3 +455,35 @@
   .arq-caminho ol { flex-wrap: nowrap; white-space: nowrap; padding: 4px 10px; }
   .arq-barra > .lab-btn:first-child { white-space: nowrap; padding: 0 10px; }
 }
+
+/* ---------- rodada 4: janelas com cara de Windows/Gmail no traço da casa ---------- */
+.lab-barra-tit { display: flex; align-items: center; gap: 10px; }
+.lab-tit-tx { flex: 1 1 auto; min-width: 0; }
+.lab-controles { display: inline-flex; gap: 2px; margin-right: -6px; }
+.lab-controles i { position: relative; width: 34px; height: 26px; border-radius: 6px; }
+.lab-controles .c-min::before { content: ""; position: absolute; left: 11px; right: 11px; top: 13px; border-top: 2px solid var(--lapis); }
+.lab-controles .c-max::before { content: ""; position: absolute; left: 11px; top: 6px; width: 11px; height: 11px; border: 2px solid var(--lapis); border-radius: 2px; }
+.lab-controles .c-fechar::before, .lab-controles .c-fechar::after { content: ""; position: absolute; left: 10px; right: 10px; top: 12px; border-top: 2px solid var(--lapis); transform: rotate(45deg); }
+.lab-controles .c-fechar::after { transform: rotate(-45deg); }
+.lab-url { display: flex; align-items: center; gap: 8px; margin: 8px 12px 0; padding: 6px 14px; border: 2px solid rgba(90, 58, 38, .6); border-radius: 999px; background: #fffdf6; font: 400 .95rem var(--mono); color: #3b2a1f; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lab-cadeado { flex: none; width: 16px; height: 16px; background: var(--salvia-esc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.conta-trilha { margin: 10px 14px 0; color: var(--suave); }
+.conta-trilha b { color: var(--tinta); }
+.conta-sec { border: 2px solid rgba(90, 58, 38, .35); border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px; }
+.conta-metodo small, .lab-ajuda { font-size: 1rem; color: #5b4636; }
+.mail-busca { margin: 8px 12px; padding: 8px 14px 8px 40px; border-radius: 999px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a3a26' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E") 12px center / 20px no-repeat, #efe5d1; color: #6f5d4e; }
+.mail-lista .mail-item { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "av de hora" "av ass ass" "av tr tr"; column-gap: 12px; row-gap: 0; align-items: center; text-align: left; padding: 10px 12px; }
+.mail-avatar { grid-area: av; align-self: start; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--salvia); border: 2px solid var(--lapis); font: 800 1.1rem var(--titulo); color: #fff; }
+.mail-item b { grid-area: de; }
+.mail-item .mail-ass { grid-area: ass; }
+.mail-item .mail-trecho { grid-area: tr; color: #6f5d4e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
+.mail-item small { grid-area: hora; font-size: .95rem; color: #6f5d4e; }
+.arq-ferr .lab-btn .lab-ico { margin-right: 4px; }
+/* listas que rolam de lado no celular: esmaecem na borda para mostrar que há mais */
+@media (max-width: 760px) {
+  .arq-lado, .mail-pastas ul, .arq-caminho ol { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .lab-controles i { width: 26px; }
+  .lab-url { font-size: .85rem; }
+}

@@ -39,7 +39,7 @@ export function telaMissao(C, raiz, id) {
   const GENERICAS = new Set(['arqui', 'files', 'compu', 'celul', 'phone']);
   const raiz4 = w => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(p => p.length > 3).map(p => p.slice(0, 5)).filter(p => !GENERICAS.has(p));
   const notaTermos = (mostrar, ex) => {
-    limpar(etiquetas);
+    limpar(etiquetas); limpar(ladoMetas);
     const todos = mi.termos || [];
     if (!mostrar || !todos.length) return;
     let lista = todos;
@@ -59,12 +59,14 @@ export function telaMissao(C, raiz, id) {
     if (!matchMedia('(max-width: 1020px)').matches) { caixa.open = true; etiquetas.append(caixa); return; }
     // no celular a barra recolhida fica no pé da folha, como na arte aprovada (a folha é montada logo depois desta chamada)
     caixa.classList.add('no-pe');
-    queueMicrotask(() => { if (!F.corpo.isConnected) return; const ap = F.corpo.querySelector('.lab-metas') || F.corpo.querySelector('h1'); if (ap) ap.after(caixa); else F.corpo.append(caixa); });
+    queueMicrotask(() => { if (!F.corpo.isConnected) return; let ap = F.corpo.querySelector('.lab-metas') || F.corpo.querySelector('h1'); if (ap && ap.parentElement.classList.contains('enunciado-com')) ap = ap.parentElement; if (ap) ap.after(caixa); else F.corpo.append(caixa); });
   };
   // no celular a Capybara aparece só de cabeça e ombros, sentada na barra de botões; tocar nela abre o recado
-  const cabeca = h('button', { type: 'button', class: 'capy-cabeca', 'aria-label': L('Ouvir a Capybara', 'Hear Capybara') }, h('img', { src: 'img/capybara-cabeca.webp', alt: '', width: '256', height: '256' }));
+  const cabeca = h('button', { type: 'button', class: 'capy-cabeca', 'aria-label': L('Ouvir a Capybara', 'Hear Capybara') }, h('img', { src: 'img/retrato-capybara.webp', alt: '', width: '256', height: '256' }));
   const base = h('div', { class: 'lado-base' }, balao, vivo.el, cabeca);
-  F.lado.append(etiquetas, base);
+  // no computador, a lista "O que fazer" do laboratório sobe para a coluna do lado: o aparelho cabe inteiro na primeira tela
+  const ladoMetas = h('div', { class: 'lado-metas' });
+  F.lado.append(etiquetas, ladoMetas, base);
   let conferirAtual = null;
   // o laboratório avisa: todas as metas cumpridas (confere sozinho, sem um "Verificar" burocrático) ou uma meta de cuidado quebrou
   F.corpo.addEventListener('lab-pronto', () => { if (conferirAtual) conferirAtual(); });
@@ -169,6 +171,8 @@ export function telaMissao(C, raiz, id) {
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       x.el, certezaEl, retorno);
+    limpar(ladoMetas);
+    if (ex.tipo === 'lab' && !empilhado.matches) { const mt = x.el.querySelector('.lab-metas'); if (mt) { mt.open = true; ladoMetas.append(mt); } }
     // a pergunta de certeza só aparece depois que a pessoa mexe na resposta (uma coisa de cada vez)
     if (certezaEl) {
       certezaEl.hidden = true;
@@ -246,6 +250,7 @@ export function telaMissao(C, raiz, id) {
   }
 
   function regra() {
+    limpar(ladoMetas);
     limpar(F.corpo).append(kicker(), h('h1', { tabindex: '-1' }, t('regraDiario')),
       h('div', { class: 'lamina-regra' }, h('p', { class: 'lr-tit' }, tx(mi.titulo)), rico(mi.regra, 'p', { class: 'lr-regra' })));
     dizer(L('Essa vai para o diário. Você vai precisar dela.', 'This one goes in the journal. You\'ll need it.'));
@@ -278,7 +283,7 @@ export function telaMissao(C, raiz, id) {
         h('span', { class: 'fg-cont', 'aria-hidden': 'true' }, mundo.missoes.map((m, k) => h('i', { class: k < feitasMundo ? 'cheia' : '' })))),
       mundoFeito ? h('figure', { class: 'vitoria-fig' }, h('img', { src: 'img/tonho-feliz.webp', alt: '', width: 255, height: 364 }), h('figcaption', {}, h('b', {}, 'Seu Tonho: '), L('“Olha só, eu que fiz! Vou contar para a Luana.”', '“Look at that, I did it! I\'m telling Luana.”'))) : null,
       h('p', { class: 'vitoria-tx' }, mundoFeito ? L(`${nomeMundo(mundo.numero)} aceso no mapa de Igará.`, `${nomeMundo(mundo.numero)} lit up on the Igará map.`) : L(`${nomeMundo(mundo.numero)}: ${feitasMundo} de ${mundo.missoes.length} missões. ${faltamMundo === 1 ? 'Falta uma' : `Faltam ${faltamMundo}`} para acender o lugar no mapa.`, `${nomeMundo(mundo.numero)}: ${feitasMundo} of ${mundo.missoes.length} missions. ${faltamMundo} more to light the place up on the map.`)));
-    limpar(etiquetas); // no fim da missão as palavras do caso já não servem: sobra a Capybara comemorando
+    limpar(etiquetas); limpar(ladoMetas); // no fim da missão as palavras do caso já não servem: sobra a Capybara comemorando
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker' }, tx(mi.titulo)),
       h('h1', { tabindex: '-1' }, t('fimTitulo')),

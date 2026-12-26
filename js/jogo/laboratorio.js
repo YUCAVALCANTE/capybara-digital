@@ -116,7 +116,7 @@ export function laboratorio(ex) {
 
 // moldura de computador (janela com barra de título) ou de celular
 const janela = (titulo, ...corpo) => h('div', { class: 'lab-tela-pc' }, h('div', { class: 'lab-janela' },
-  h('div', { class: 'lab-barra-tit' }, h('span', { class: 'lab-bolinhas', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), h('span', {}, titulo)), ...corpo));
+  h('div', { class: 'lab-barra-tit' }, h('span', { class: 'lab-tit-tx' }, titulo), h('span', { class: 'lab-controles', 'aria-hidden': 'true' }, h('i', { class: 'c-min' }), h('i', { class: 'c-max' }), h('i', { class: 'c-fechar' }))), ...corpo));
 const fone = (...corpo) => h('div', { class: 'lab-fone' }, h('div', { class: 'lab-fone-topo', 'aria-hidden': 'true' }, h('span', {}, '9:41'), h('span', { class: 'lab-fone-camera' }), h('span', {}, '▮▮▮ 78%')), h('div', { class: 'lab-fone-tela' }, ...corpo));
 
 // =================================================================== arquivos
@@ -225,10 +225,10 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
       busca),
     h('div', { class: 'arq-ferr', role: 'toolbar', 'aria-label': L('Ações', 'Actions') },
       permite.has('criarPasta') && btn(h('span', {}, ico('pasta-mais'), L('Nova pasta', 'New folder')), () => { ui.painel = { tipo: 'nova' }; disparar({ a: 'menu', via: 'nova' }, { foco: 'painel' }); }, { 'data-k': 'nova' }),
-      permite.has('renomear') && btn(L('Renomear', 'Rename'), () => pedir('renomear', sel), { disabled: !sel, 'data-k': 'b-ren' }),
+      permite.has('renomear') && btn(h('span', {}, ico('lapis'), L('Renomear', 'Rename')), () => pedir('renomear', sel), { disabled: !sel, 'data-k': 'b-ren' }),
       permite.has('mover') && btn(L('Mover para…', 'Move to…'), () => pedir('mover', sel), { disabled: !sel, 'data-k': 'b-mov' }),
       permite.has('copiar') && btn(L('Copiar para…', 'Copy to…'), () => pedir('copiar', sel), { disabled: !sel, 'data-k': 'b-cop' }),
-      permite.has('apagar') && btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: sel, via: 'botao' }), { disabled: !sel, 'data-k': 'b-apa' }),
+      permite.has('apagar') && btn(h('span', {}, ico('lixeira'), L('Apagar', 'Delete')), () => disparar({ a: 'apagar', id: sel, via: 'botao' }), { disabled: !sel, 'data-k': 'b-apa' }),
       permite.has('compactar') && btn(L('Compactar…', 'Compress…'), () => { ui.painel = { tipo: 'zip' }; disparar({ a: 'menu', via: 'zip' }, { foco: 'painel' }); }, { 'data-k': 'b-zip' }),
       permite.has('desfazer') && btn(L('Desfazer', 'Undo'), () => disparar({ a: 'desfazer', via: 'botao' }), { 'data-k': 'b-des' }),
       permite.has('extensoes') && h('span', { class: 'lab-check-linha' }, h('input', { type: 'checkbox', id: chk, checked: e.extensoes, 'data-k': 'ext', onchange: ev => disparar({ a: 'extensoes', v: ev.target.checked }) }), h('label', { for: chk }, L('Mostrar extensões', 'Show extensions')))),
@@ -363,11 +363,12 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: aberta.id }), { 'data-k': 'apagar' }))) : (msgs.length ? h('div', { class: 'mail-vazio' }, h('span', { class: 'ico ico-balao', 'aria-hidden': 'true' }), h('p', {}, L('Toque numa mensagem da lista para ler aqui.', 'Tap a message in the list to read it here.'))) : null);
     centro = h('div', { class: 'mail-centro' },
       h('ul', { class: 'mail-lista', 'aria-label': L('Mensagens', 'Messages') }, msgs.length ? msgs.map(m => h('li', {}, h('button', { type: 'button', class: `mail-item${m.lida ? '' : ' nova'}${e.aberta === m.id ? ' sel' : ''}`, 'data-k': `m-${m.id}`, 'aria-pressed': String(e.aberta === m.id), onclick: () => disparar({ a: 'abrir', id: m.id }, { foco: 'rem' }) },
-        h('b', {}, tx(m.de.nome)), h('span', { class: 'mail-ass' }, tx(m.assunto)), h('small', {}, tx(m.data || '')))))
+        h('span', { class: 'mail-avatar', 'aria-hidden': 'true' }, (tx(m.de.nome).trim()[0] || '?').toUpperCase()), h('b', {}, tx(m.de.nome)), h('span', { class: 'mail-ass' }, tx(m.assunto)),
+        h('span', { class: 'mail-trecho', 'aria-hidden': 'true' }, tx(m.corpo || '').replace(/\s+/g, ' ').slice(0, 70)), h('small', {}, tx(m.data || '')))))
         : h('li', { class: 'lab-ajuda' }, L('Nenhuma mensagem aqui.', 'No messages here.'))),
       leitura);
   }
-  return janela(L(`E-mail · ${e.eu}`, `Email · ${e.eu}`), h('div', { class: 'mail' }, lateral, centro));
+  return janela(L(`E-mail · ${e.eu}`, `Email · ${e.eu}`), h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
 }
 
 // =================================================================== documento
@@ -495,7 +496,11 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
   medir();
   const metodo = (m, rot, desc) => btn(h('span', {}, h('b', {}, rot), h('small', {}, desc)), () => disparar({ a: 'duasEtapas', metodo: m }, { foco: 'codigo' }), { class: `conta-metodo${e.duasEtapas === m ? ' atual' : ''}`, 'data-k': `m-${m}`, 'aria-pressed': String(e.duasEtapas === m || e.pendente === m) });
   const cod = h('input', { type: 'text', inputmode: 'numeric', 'data-k': 'codigo', autocomplete: 'one-time-code' });
-  return janela(`${L('Segurança da conta', 'Account security')} · ${tx(e.servico)}`, h('div', { class: 'conta-app' },
+  const dominio = M.norm(tx(e.servico).replace(/\(.*?\)/g, '')).replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '') || 'conta';
+  return janela(`${L('Segurança da conta', 'Account security')} · ${tx(e.servico)}`,
+    h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://conta.${dominio}.com.br/seguranca`)),
+    h('p', { class: 'conta-trilha' }, L('Conta', 'Account'), h('span', { 'aria-hidden': 'true' }, ' › '), h('b', {}, L('Segurança', 'Security'))),
+    h('div', { class: 'conta-app' },
     e.alertas.length ? sec(L('Alertas', 'Alerts'), e.alertas.map(a => h('div', { class: `nav-aviso ${a.resposta ? '' : 'perigo'}` }, rico(a.t, 'p'),
       a.resposta ? h('p', {}, a.resposta === 'nao' ? L('Você disse que não foi você.', 'You said it wasn\'t you.') : L('Você disse que foi você.', 'You said it was you.'))
         : h('div', { class: 'mail-acoes' }, btn(L('Fui eu', 'It was me'), () => disparar({ a: 'alerta', id: a.id, v: 'sim' })), btn(L('Não fui eu', 'It wasn\'t me'), () => disparar({ a: 'alerta', id: a.id, v: 'nao' }), { 'data-k': `al-${a.id}` }))))) : null,
