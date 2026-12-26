@@ -495,9 +495,33 @@ body.em-foco .topo { display: none; }
 @keyframes carimba { 0% { opacity: 0; transform: scale(1.8) rotate(10deg); } 60% { opacity: 1; transform: scale(.92) rotate(-2deg); } 100% { transform: scale(1) rotate(0); } }
 html.sem-movimento .novas-lista .carimbo { animation: none; }
 @media (prefers-reduced-motion: reduce) { .novas-lista .carimbo { animation: none; } }
-.parecer { padding-left: 20px; }
-.parecer li { margin-bottom: 12px; padding: 10px 14px; border-left: 4px solid var(--salvia-esc); background: var(--creme); border-radius: 0 12px 12px 0; }
-.parecer li.parcial { border-left-color: var(--terra); }
+/* a Jaci no palco do projeto final */
+.jaci-viva { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1035 / 372; }
+.jaci-viva img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s; }
+.jaci-viva .jv-feliz { opacity: 0; } .jaci-viva.feliz .jv-feliz { opacity: 1; } .jaci-viva.feliz .jv-corpo { opacity: 0; }
+@media (max-width: 1020px) { .lado-base .jaci-viva { display: none; } }
+/* parecer: a ficha da bibliotecária, pautada, com margem vermelha e o carimbo da Jaci */
+.ficha-parecer { position: relative; margin: 16px 0; padding: 18px 22px 22px 58px; border: 2px solid var(--lapis); border-radius: 4px 10px 8px 4px; box-shadow: var(--sombra);
+  background: linear-gradient(90deg, transparent 40px, rgba(166, 73, 42, .45) 40px 42px, transparent 42px), repeating-linear-gradient(transparent 0 29px, rgba(46, 111, 134, .2) 29px 30px), var(--grao) 0 0 / 384px, #fdf9ef; }
+.ficha-parecer::before { content: ""; position: absolute; top: 12px; left: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--papel); border: 2px solid var(--lapis); }
+.fp-cab { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 2px solid var(--lapis); }
+.fp-cab img { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--lapis); }
+.fp-rot { margin: 0; font: 700 .9rem var(--mono); letter-spacing: .02em; color: var(--suave); text-transform: uppercase; }
+.fp-quem { margin: 0; font: 800 1.05rem var(--titulo); }
+.parecer { list-style: none; padding: 0; margin: 0; counter-reset: par; }
+.parecer li { padding: 6px 0 8px; border-bottom: 1px dashed rgba(90, 58, 38, .3); background: none; }
+.parecer li p { margin: 2px 0; line-height: 1.5; }
+.par-tit { display: flex; align-items: baseline; gap: 10px; }
+.par-tit b { font: 700 1rem var(--sans); }
+.par-pts { margin-left: auto; font: 700 1rem var(--mono); color: var(--salvia-txt); }
+.parecer li.parcial .par-pts { color: var(--terra-txt); }
+.par-marca { flex: none; width: 1.3em; font: 700 1.1rem var(--mono); color: var(--salvia-esc); }
+.parecer li.parcial .par-marca { color: var(--terra-esc); }
+.fp-total { margin: 12px 0 0; font: 800 1.15rem var(--titulo); }
+.fp-carimbo { position: absolute; right: 22px; bottom: 16px; padding: 6px 16px; border: 3px double var(--terra-esc); border-radius: 8px; color: var(--terra-esc);
+  font: 800 1.3rem var(--titulo); text-transform: uppercase; letter-spacing: .06em; transform: rotate(-9deg); opacity: .85; mix-blend-mode: multiply; }
+.ficha-parecer.aprovado .fp-carimbo { border-color: var(--salvia-esc); color: var(--salvia-esc); }
+@media (max-width: 560px) { .ficha-parecer { padding: 14px 14px 64px 46px; background-position: 0 0; } .ficha-parecer { background: linear-gradient(90deg, transparent 30px, rgba(166, 73, 42, .45) 30px 32px, transparent 32px), repeating-linear-gradient(transparent 0 29px, rgba(46, 111, 134, .2) 29px 30px), #fdf9ef; } .ficha-parecer::before { left: 8px; } }
 .par-tit { font-weight: 700; margin: 0 0 4px; }
 
 /* feira ainda montando (projeto travado) */
@@ -741,9 +765,14 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 /* computador: a coluna do lado acompanha a rolagem, então a Capybara nunca fica atrás da barra de botões */
 .capy-cabeca { display: none; }
 @media (min-width: 1021px) {
-  .foco-lado { position: sticky; top: 84px; align-self: start; max-height: calc(100dvh - 180px); }
-  .lado-base { position: static; margin-top: 0; }
-  .lado-base .capy-vivo { max-width: 200px; }
+  /* a coluna cabe entre o topo e a barra de botões (piso de ~78 px): balão rola por dentro e a Capybara encolhe com a altura da tela */
+  .foco-lado { position: sticky; top: 84px; align-self: start; max-height: calc(100dvh - 84px - 104px); }
+  /* os cartões (palavras, metas) encolhem e rolam por dentro; a Capybara e o balão ficam sempre à vista, menores em tela baixa */
+  .foco-lado > :not(.lado-base) { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .foco-lado > :not(.lado-base) > * { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  .foco-lado > .lado-base { flex: none; position: static; margin-top: 0; }
+  .lado-base .balao { max-height: 22dvh; overflow-y: auto; }
+  .lado-base .capy-vivo { max-width: min(200px, 18dvh); }
 }
 /* celular e tablet: só a cabeça e os ombros, sentada na barra; o balão "…" pulsa quando há recado */
 @media (max-width: 1020px) {
@@ -874,10 +903,17 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
   .lado-base { pointer-events: none; }
   .lado-base > * { pointer-events: auto; }
 }
-/* telas estreitas no laboratório: três botões não cabem ao lado da Capybara; "Recomeçar" vira só o símbolo (o nome
-   continua no botão para o leitor de tela), para a Dica não ficar escondida atrás dela */
+/* telas estreitas no laboratório: três botões ao lado da Capybara. "Recomeçar" continua escrito (letra e folga menores);
+   para a Dica não sumir, quem encolhe é a cabeça da Capybara na barra */
 @media (max-width: 400px) {
-  .piso-botoes .lab-recomecar { flex: 0 0 48px; min-width: 48px; padding: 0; font-size: 0; }
-  .piso-botoes .lab-recomecar::before { content: "↺"; font-size: 1.5rem; line-height: 1; }
-  .piso-botoes .btn { padding: 0 10px; }
+  .piso-botoes { gap: 6px; padding-left: 60px; }
+  .piso-botoes .btn { flex: 1 1 auto; min-width: 0; padding: 0 8px; font-size: .9rem; }
+  .piso-botoes .lab-recomecar { flex: 0 1 auto; }
+  .capy-cabeca { width: 56px; height: 56px; }
+}
+@media (max-width: 340px) {
+  .piso-dentro { padding-left: 8px; padding-right: 8px; }
+  .piso-botoes { gap: 4px; padding-left: 50px; }
+  .piso-botoes .btn { padding: 0 6px; letter-spacing: -.01em; }
+  .capy-cabeca { width: 48px; height: 48px; }
 }

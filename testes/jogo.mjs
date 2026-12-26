@@ -75,7 +75,7 @@ ok(await p.locator('.placas .placa').count() === 12 && await p.locator('.placas 
 await fazerProjeto(p, BASE);
 ok((await p.locator('.foco-corpo h1').textContent()).includes('aprovou'), 'projeto final aprovado com as melhores decisões');
 await p.goto(`${BASE}#/conquistas`);
-ok(await p.locator('.selos li.ganho').count() >= 6, 'selos ganhos');
+ok(await p.locator('.caderneta li.ganho').count() >= 6, 'selos ganhos');
 await p.goto(`${BASE}#/certificado`);
 await p.locator('.certificado').waitFor();
 ok((await p.locator('.cert-texto').textContent()).includes('36 missões'), 'certificado com as 36 missões');

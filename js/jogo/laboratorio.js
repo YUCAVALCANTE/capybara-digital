@@ -57,21 +57,27 @@ export function laboratorio(ex) {
   const contagem = h('span', { class: 'lab-metas-n' });
   const metas = h('details', { class: 'lab-metas', open: !matchMedia('(max-width: 760px)').matches },
     h('summary', { class: 'lab-metas-tit' }, L('O que fazer', 'What to do'), contagem), lista);
-  const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); avisou = false; for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
+  const recomecar = h('button', { type: 'button', class: 'btn couro lab-recomecar', onclick: () => { if (travado) return; e = M.criar(ex.aparelho, ex.cenario); avisou = false; mexeu = false; for (const k of Object.keys(ui)) if (k !== 'redesenhar') delete ui[k]; desenhar(); recado.textContent = L('Laboratório recomeçado do zero.', 'Lab restarted from scratch.'); } }, L('Recomeçar', 'Start over'));
   const raiz = h('div', { class: 'lab' }, metas, tela, recado);
   let avisou = false;
 
-  function pintarMetas() {
+  // metas "não" (cuidados) não começam marcadas: ficam neutras, com o escudo, até haver ação;
+  // quebrou, ficam em terracota; com o resto todo feito e nada quebrado, viram "cumprido"
+  let mexeu = false;
+  function pintarMetas(fim = false) {
     const sit = M.situacao(ex.aparelho, e, ex.metas);
-    lista.replaceChildren(...ex.metas.map((m, i) => h('li', { class: sit[i] ? 'feita' : m.nao ? 'cuidado' : '' },
+    const positivasOk = ex.metas.every((m, i) => m.nao || sit[i]);
+    const estado = (m, i) => !m.nao ? (sit[i] ? 'feita' : '') : !sit[i] ? 'cuidado quebrada' : (fim || (mexeu && positivasOk)) ? 'cuidado cumprida' : 'cuidado';
+    lista.replaceChildren(...ex.metas.map((m, i) => { const c = estado(m, i); return h('li', { class: c },
       h('span', { class: 'lab-check', 'aria-hidden': 'true' }), rico(m.t, 'span'),
-      h('span', { class: 'visualmente-oculto' }, sit[i] ? L(' (feito)', ' (done)') : m.nao ? L(' (cuidado)', ' (careful)') : L(' (a fazer)', ' (to do)')))));
+      h('span', { class: 'visualmente-oculto' }, c === 'feita' ? L(' (feito)', ' (done)') : c === 'cuidado cumprida' ? L(' (cuidado cumprido)', ' (care kept)') : c === 'cuidado quebrada' ? L(' (cuidado quebrado)', ' (care broken)') : m.nao ? L(' (cuidado)', ' (careful)') : L(' (a fazer)', ' (to do)'))); }));
     const feitas = ex.metas.filter((m, i) => sit[i] && !m.nao).length, total = ex.metas.filter(m => !m.nao).length;
     contagem.textContent = L(` · ${feitas} de ${total}`, ` · ${feitas} of ${total}`);
     return sit;
   }
   function disparar(acao, op = {}) {
     if (travado) return;
+    mexeu = true;
     const antes = ex.metas.map(m => M.cumpre(ex.aparelho, e, m));
     M.aplicar(ex.aparelho, e, acao);
     if (op.render !== false) desenhar(op.foco);
@@ -104,7 +110,7 @@ export function laboratorio(ex) {
     el: raiz, recomecar,
     focar: () => tela.querySelector('button, input, select, textarea'),
     conferir() {
-      const sit = pintarMetas();
+      const sit = pintarMetas(true);
       if (sit.every(Boolean)) return { ok: true, detalhe: 'lab ok' };
       const q = ex.metas.findIndex((m, i) => m.nao && !sit[i]);
       if (q >= 0) return { ok: false, msg: `${tx(ex.metas[q].alerta || ex.metas[q].t)} ${L('Recomece e tente sem isso.', 'Start over and try without that.')}`, detalhe: `lab nao ${q}` };
@@ -221,7 +227,7 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
   const busca = h('input', { type: 'search', class: 'arq-busca', 'data-k': 'busca', value: e.busca, placeholder: L('Buscar pelo nome', 'Search by name'), 'aria-label': L('Buscar arquivos pelo nome', 'Search files by name'),
     onkeydown: ev => { if (ev.key === 'Enter') disparar({ a: 'buscar', termo: ev.target.value }); }, onsearch: ev => disparar({ a: 'buscar', termo: ev.target.value }) });
   const chk = nid('ext');
-  return janela(L('Explorador de arquivos', 'File Explorer'),
+  return janela(h('span', { class: 'tit-com-ico' }, ico('pasta', 'tit-ico'), L('Explorador de arquivos', 'File Explorer')),
     h('div', { class: 'arq-barra' },
       btn(h('span', {}, '↑ ', L('Subir', 'Up')), () => disparar({ a: 'subir', via: 'botao' }), { disabled: pasta.id === 'raiz' && !e.busca, 'data-k': 'subir', 'aria-label': L('Subir uma pasta', 'Up one folder') }),
       h('nav', { class: 'arq-caminho', tabindex: '0', 'aria-label': L('Caminho da pasta', 'Folder path') }, h('ol', {}, caminho.map((n, i) => h('li', {}, i < caminho.length - 1
@@ -249,7 +255,8 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
       ondragover: ev => ev.preventDefault() }, itens.length ? itens.map(linha) : h('li', { class: 'arq-vazio' }, e.busca ? L('Nada com esse nome.', 'Nothing with that name.') : L('Pasta vazia.', 'Empty folder.'))),
     visor)),
     e.area ? h('p', { class: 'lab-ajuda arq-area' }, L(`Na área de transferência: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'recortado' : 'copiado'}). Ctrl+V cola na pasta aberta.`, `On the clipboard: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'cut' : 'copied'}). Ctrl+V pastes into the open folder.`)) : null,
-    e.area && permite.has('colar') ? btn(L('Colar aqui', 'Paste here'), () => disparar({ a: 'colar', via: 'botao' }), { 'data-k': 'b-colar' }) : null);
+    e.area && permite.has('colar') ? btn(L('Colar aqui', 'Paste here'), () => disparar({ a: 'colar', via: 'botao' }), { 'data-k': 'b-colar' }) : null,
+    h('div', { class: 'lab-tarefas', 'aria-hidden': 'true' }, h('span', { class: 'tf-iniciar' }, h('i'), h('i'), h('i'), h('i')), h('span', { class: 'tf-busca' }, L('Pesquisar', 'Search')), h('span', { class: 'tf-app atual' }, ico('pasta')), h('span', { class: 'tf-hora' }, '9:41')));
 }
 
 // =================================================================== navegador
@@ -313,11 +320,15 @@ function APARELHO_NAV(e, disparar, ex, ui) {
       h('h2', { class: 'nav-titulo' }, tx(pag.titulo)),
       enviado && pag.recibo ? h('div', { class: 'nav-recibo', role: 'status' }, rico(pag.recibo, 'p')) : blocos);
   }
+  const tituloAba = naBusca ? 'Buscaí' : pag ? tx(pag.titulo) : L('Página não encontrada', 'Page not found');
   return janela(L('Navegador', 'Browser'),
+    h('div', { class: 'nav-abas', 'aria-hidden': 'true' }, h('span', { class: 'nav-aba atual' }, h('i', { class: 'aba-fav' }), h('span', { class: 'aba-tx' }, tituloAba), h('b', {}, '×')), h('span', { class: 'nav-aba-mais' }, '+')),
     h('form', { class: 'nav-barra', onsubmit: ir },
       btn('←', () => disparar({ a: 'voltar' }), { 'aria-label': L('Voltar', 'Back'), disabled: !e.pilha.length, 'data-k': 'voltar' }),
       h('button', { type: 'button', class: 'lab-btn nav-cadeado', 'aria-label': L('Informações do site', 'Site information'), 'aria-expanded': String(!!e.info), 'data-k': 'info', onclick: () => disparar({ a: 'info' }), disabled: naBusca }, ico('ajustes')),
-      barra, h('button', { type: 'submit', class: 'lab-btn forte' }, L('Ir', 'Go'))),
+      h('span', { class: 'nav-recarregar', 'aria-hidden': 'true' }, '⟳'),
+      barra, h('button', { type: 'submit', class: 'lab-btn forte' }, L('Ir', 'Go')),
+      h('span', { class: 'nav-perfil', 'aria-hidden': 'true' }, h('i'))),
     info, corpo,
     e.baixados.length ? h('div', { class: 'nav-downloads', role: 'status' }, ico('baixar'), L('Baixado: ', 'Downloaded: '), e.baixados.map(b => b.arquivo).join(', ')) : null);
 }
@@ -374,7 +385,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
       leitura);
   }
   const dominioMail = (String(e.eu).split('@')[1] || 'correio.igara.net');
-  return janela([L('E-mail', 'Email'), h('span', { class: 'tit-extra' }, ` · ${e.eu}`)], h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://${dominioMail}`), h('span', { class: 'url-caminho' }, '/entrada')), h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
+  return janela([L('E-mail', 'Email'), h('span', { class: 'tit-extra' }, ` · ${e.eu}`)], h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', { class: 'url-tx' }, `https://${dominioMail}`, h('span', { class: 'url-caminho' }, L('/entrada', '/inbox')))), h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
 }
 
 // =================================================================== documento
@@ -382,12 +393,16 @@ const ESTILOS = [['normal', ['Texto normal', 'Normal text']], ['titulo1', ['Tít
 function APARELHO_DOC(e, disparar, ex, ui) {
   const sel = ui.sel || e.blocos[0]?.id;
   const bloco = e.blocos.find(b => b.id === sel);
-  const estilo = h('select', { 'data-k': 'estilo', disabled: !bloco, onchange: ev => disparar({ a: 'estilo', id: sel, v: ev.target.value }, { foco: 'estilo' }) },
-    ESTILOS.map(([v, r]) => h('option', { value: v, selected: bloco?.estilo === v || (!bloco?.estilo && v === 'normal') }, L(...r))));
+  // faixa de ferramentas como a de um editor de texto: um botão por estilo, o do parágrafo escolhido fica apertado
+  const ROT_CURTO = { normal: ['Normal', 'Normal'], titulo1: ['Título 1', 'Heading 1'], titulo2: ['Título 2', 'Heading 2'], lista: ['Lista', 'List'] };
+  const estilos = ESTILOS.map(([v]) => h('button', { type: 'button', class: `doc-ferr est-${v}`, 'data-k': `est-${v}`, disabled: !bloco, 'aria-pressed': String(!!bloco && (bloco.estilo || 'normal') === v),
+    onclick: () => disparar({ a: 'estilo', id: sel, v }, { foco: `est-${v}` }) }, h('span', { class: 'ferr-amostra', 'aria-hidden': 'true' }, v === 'lista' ? '•≡' : 'Aa'), L(...ROT_CURTO[v])));
+  const botImagem = h('button', { type: 'button', class: 'doc-ferr est-imagem', 'data-k': 'est-imagem', disabled: !e.imagens.length,
+    onclick: () => { const alvo = pagina.querySelector('.doc-img input'); alvo?.scrollIntoView({ block: 'center' }); alvo?.focus(); } }, h('span', { class: 'ferr-amostra ferr-img', 'aria-hidden': 'true' }), L('Imagem', 'Image'));
   const pagina = h('div', { class: 'doc-pagina' }, e.blocos.map(b => {
     const tag = b.estilo === 'titulo1' ? 'h3' : b.estilo === 'titulo2' ? 'h4' : 'p';
     const el = h('button', { type: 'button', class: `doc-bloco est-${b.estilo || 'normal'}${b.grande ? ' grande' : ''}${b.negrito ? ' negrito' : ''}${sel === b.id ? ' sel' : ''}`, 'data-k': `bl-${b.id}`, 'aria-pressed': String(sel === b.id),
-      'aria-label': `${tx(b.txt)}. ${L('Estilo', 'Style')}: ${L(...(ESTILOS.find(x => x[0] === (b.estilo || 'normal'))[1]))}`, onclick: () => { ui.sel = b.id; disparar({ a: 'estilo', id: b.id, v: b.estilo || 'normal' }, { foco: 'estilo' }); } },
+      'aria-label': `${tx(b.txt)}. ${L('Estilo', 'Style')}: ${L(...(ESTILOS.find(x => x[0] === (b.estilo || 'normal'))[1]))}`, onclick: () => { ui.sel = b.id; disparar({ a: 'estilo', id: b.id, v: b.estilo || 'normal' }, { foco: `est-${b.estilo || 'normal'}` }); } },
     h('span', { class: `doc-tag-${tag}` }, b.estilo === 'lista' ? '• ' : '', ...(b.erros || []).reduce((partes, er) => partes.flatMap(p => (typeof p === 'string' && !er.ok ? p.split(er.errado).flatMap((x, i, arr) => (i < arr.length - 1 ? [x, h('mark', { class: 'doc-erro' }, er.errado)] : [x])) : [p])), [tx(b.txt)])));
     return el;
   }),
@@ -399,7 +414,8 @@ function APARELHO_DOC(e, disparar, ex, ui) {
   const nome = h('input', { type: 'text', 'data-k': 'nomeExp', value: ui.nome ?? e.nome.replace(/\.\w+$/, ''), oninput: ev => { ui.nome = ev.target.value; } });
   const fmt = h('select', { 'data-k': 'fmt', onchange: ev => { ui.fmt = ev.target.value; } }, [['pdf', L('PDF (para enviar e imprimir; ninguém mexe sem querer)', 'PDF (to send and print; nobody edits it by accident)')], ['docx', L('DOCX (editável, do Word)', 'DOCX (editable, Word)')], ['odt', L('ODT (editável, do LibreOffice)', 'ODT (editable, LibreOffice)')]].map(([v, r]) => h('option', { value: v, selected: (ui.fmt || 'docx') === v }, r)));
   return janela(`${L('Documento', 'Document')} · ${e.nome}`,
-    h('div', { class: 'doc-barra', role: 'toolbar', 'aria-label': L('Formatação', 'Formatting') }, campo(L('Estilo do parágrafo escolhido', 'Style of the chosen paragraph'), estilo)),
+    h('div', { class: 'doc-barra', role: 'toolbar', 'aria-label': L('Estilo do parágrafo escolhido', 'Style of the chosen paragraph') }, h('p', { class: 'doc-dica' }, bloco ? L('Toque num parágrafo da página e escolha o estilo aqui.', 'Tap a paragraph on the page and pick its style here.') : L('Toque num parágrafo da página primeiro.', 'Tap a paragraph on the page first.')),
+      h('div', { class: 'doc-ferrs', tabindex: '0', role: 'group', 'aria-label': L('Estilos e imagem', 'Styles and image') }, ...estilos, h('span', { class: 'doc-sep', 'aria-hidden': 'true' }), botImagem)),
     pagina,
     erros.length || ex.corretor ? h('section', { class: 'doc-corretor', 'aria-label': L('Corretor', 'Spellcheck') }, h('p', { class: 'arq-painel-tit' }, L(`Corretor · ${erros.length} sugest${erros.length === 1 ? 'ão' : 'ões'}`, `Spellcheck · ${erros.length} suggestion${erros.length === 1 ? '' : 's'}`)),
       h('ul', {}, erros.map(x => h('li', {}, h('s', {}, x.er.errado), ' → ', h('b', {}, x.er.certo), ' ', btn(L('Aceitar', 'Accept'), () => disparar({ a: 'aceitar', id: x.b.id, i: x.i }), { 'data-k': `ac-${x.b.id}-${x.i}` }))))) : null,
@@ -454,8 +470,8 @@ function APARELHO_PLAN(e, disparar, ex, ui) {
 const PAPEIS = [['leitor', ['Leitor (só vê)', 'Viewer (can only see)']], ['comentador', ['Comentador (vê e comenta)', 'Commenter (sees and comments)']], ['editor', ['Editor (pode mudar e apagar)', 'Editor (can change and delete)']]];
 function APARELHO_NUV(e, disparar, ex, ui) {
   const f = e.arquivos.find(x => x.id === e.aberto);
-  const lista = h('ul', { class: 'nuv-lista', 'aria-label': L('Seus arquivos na nuvem', 'Your files in the cloud') }, e.arquivos.map(x => h('li', { class: 'nuv-item' },
-    ico(M.tipoArq(x)), h('span', { class: 'nuv-nome' }, tx(x.nome)),
+  const lista = h('ul', { class: 'nuv-lista', 'aria-label': L('Seus arquivos na nuvem', 'Your files in the cloud') }, e.arquivos.map(x => h('li', { class: `nuv-item${f === x ? ' aberto' : ''}` },
+    (() => { const tp = x.filhos || !/\.\w{2,5}$/.test(tx(x.nome)) ? 'pasta' : M.tipoArq(x); return h('span', { class: `nuv-mini mini-${tp}`, 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), ico(tp)); })(), h('span', { class: 'nuv-nome' }, tx(x.nome)),
     h('span', { class: `nuv-acesso ${x.link?.acesso === 'qualquer' ? 'aberto' : ''}` }, x.link?.acesso === 'qualquer' ? L('Qualquer pessoa com o link', 'Anyone with the link') : x.pessoas.length ? L(`Compartilhado com ${x.pessoas.length}`, `Shared with ${x.pessoas.length}`) : L('Só você', 'Only you')),
     btn(L('Compartilhar', 'Share'), () => disparar({ a: 'abrir', id: x.id }, { foco: 'convite' }), { 'data-k': `sh-${x.id}`, 'aria-label': `${L('Compartilhar', 'Share')} ${tx(x.nome)}` }),
     ex.permite?.includes('apagar') ? btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: x.id }), { 'aria-label': `${L('Apagar', 'Delete')} ${tx(x.nome)}` }) : null)));
@@ -480,7 +496,8 @@ function APARELHO_NUV(e, disparar, ex, ui) {
   }
   const bk = nid('bk');
   return janela(L('Nuvem · Meus arquivos', 'Cloud · My files'),
-    ex.permite?.includes('backup') ? h('div', { class: 'lab-check-linha nuv-backup' }, h('input', { type: 'checkbox', id: bk, role: 'switch', checked: e.backup, 'data-k': 'backup', onchange: ev => disparar({ a: 'backup', v: ev.target.checked }) }), h('label', { for: bk }, L('Cópia de segurança automática das fotos e conversas do celular', 'Automatic backup of the phone\'s photos and chats'))) : null,
+    ex.permite?.includes('backup') ? h('div', { class: 'nuv-backup' }, h('button', { type: 'button', class: `interruptor${e.backup ? ' ligado' : ''}`, role: 'switch', 'aria-checked': String(!!e.backup), 'aria-labelledby': bk, 'data-k': 'backup', onclick: () => disparar({ a: 'backup', v: !e.backup }, { foco: 'backup' }) },
+        h('span', { class: 'int-trilho', 'aria-hidden': 'true' }, h('span', { class: 'int-bola' })), h('span', { class: 'int-tx', 'aria-hidden': 'true' }, e.backup ? L('Ligada', 'On') : L('Desligada', 'Off'))), h('span', { id: bk, class: 'nuv-backup-tx' }, L('Cópia de segurança automática das fotos e conversas do celular', 'Automatic backup of the phone\'s photos and chats'))) : null,
     e.aparelhos.length ? h('p', { class: 'lab-ajuda' }, L('Sincronizando com: ', 'Syncing with: '), e.aparelhos.map(tx).join(', ')) : null,
     lista, dialogo,
     e.lixeira.length ? h('p', { class: 'lab-ajuda' }, L('Lixeira da nuvem: ', 'Cloud bin: '), e.lixeira.map(x => h('span', {}, tx(x.nome), ' ', btn(L('Restaurar', 'Restore'), () => disparar({ a: 'restaurar', id: x.id }))))) : null);
@@ -504,7 +521,7 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
   const cod = h('input', { type: 'text', inputmode: 'numeric', 'data-k': 'codigo', autocomplete: 'one-time-code' });
   const dominio = M.norm(tx(e.servico).replace(/\(.*?\)/g, '')).replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '') || 'conta';
   return janela([L('Segurança da conta', 'Account security'), h('span', { class: 'tit-extra' }, ` · ${tx(e.servico)}`)],
-    h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://${dominio}.net`), h('span', { class: 'url-caminho' }, '/conta/seguranca')),
+    h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', { class: 'url-tx' }, `https://${dominio}.net`, h('span', { class: 'url-caminho' }, L('/conta/seguranca', '/account/security')))),
     h('p', { class: 'conta-trilha' }, L('Conta', 'Account'), h('span', { 'aria-hidden': 'true' }, ' › '), h('b', {}, L('Segurança', 'Security'))),
     h('div', { class: 'conta-app' },
     e.alertas.length ? sec(L('Alertas', 'Alerts'), e.alertas.map(a => h('div', { class: `nav-aviso ${a.resposta ? '' : 'perigo'}` }, rico(a.t, 'p'),
@@ -537,7 +554,7 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
 const SINAIS = { urgencia: ['pressa', 'urgency'], ameaca: ['ameaça', 'threat'], link: ['link estranho', 'odd link'], dados: ['pede dados', 'asks for data'], remetente: ['remetente desconhecido', 'unknown sender'], pagamento: ['pede dinheiro', 'asks for money'], novoNumero: ['número novo', 'new number'], premio: ['prêmio fácil', 'easy prize'], instalar: ['manda instalar', 'asks to install'] };
 function APARELHO_CEL(e, disparar, ex, ui) {
   const voltar = destino => btn(h('span', {}, '‹ ', L('Voltar', 'Back')), () => disparar({ a: 'tela', v: destino }), { class: 'cel-voltar', 'data-k': 'cel-voltar' });
-  const APPS = [['mensagens', L('Mensagens', 'Messages'), 'balao'], ['ajustes', L('Ajustes', 'Settings'), 'ajustes'], ['apps', L('Aplicativos', 'Apps'), 'grade'], ['banco', L('Banco', 'Bank'), 'moeda'], ['telefone', L('Telefone', 'Phone'), 'fone']].filter(([k]) => (ex.telas || ['mensagens']).includes(k));
+  const APPS = [['mensagens', L('Mensagens', 'Messages'), 'balao'], ['ajustes', L('Ajustes', 'Settings'), 'engrenagem'], ['apps', L('Aplicativos', 'Apps'), 'grade'], ['banco', L('Banco', 'Bank'), 'moeda'], ['telefone', L('Telefone', 'Phone'), 'fone']].filter(([k]) => (ex.telas || ['mensagens']).includes(k));
   const escala = `cel-esc-${e.ajustes.texto}${e.ajustes.negrito ? ' cel-negrito' : ''}${e.ajustes.contraste ? ' cel-contraste' : ''}`;
   let corpo;
   if (e.tela === 'inicio') {
@@ -618,20 +635,27 @@ function APARELHO_CEL(e, disparar, ex, ui) {
 // =================================================================== assistente
 function APARELHO_IA(e, disparar, ex, ui) {
   const resp = e.respostas.find(r => r.id === e.resposta);
-  const pedido = e.pecas.filter(p => e.ligadas[p.id]).map(p => tx(p.t)).join(' ');
+  const ligadas = e.pecas.filter(p => e.ligadas[p.id]);
+  const balaoResp = resp ? h('article', { class: 'ia-msg ia-dele ia-resposta', tabindex: '-1', 'data-k': 'ia-resp', 'aria-label': L('Resposta do assistente', 'Assistant\'s answer') },
+    h('p', { class: 'ia-quem' }, L('Assistente', 'Assistant')),
+    resp.partes.map(p => (p.af ? h('div', { class: `ia-af${e.julgadas[p.af] ? ` julgada-${e.julgadas[p.af]}` : ''}` }, rico(p.t, 'p'),
+      e.abertas[p.af] ? h('div', { class: 'ia-fonte' }, h('p', {}, h('b', {}, L('Fonte: ', 'Source: ')), tx(p.fonte)),
+        h('div', { class: 'mail-acoes' }, btn(L('A resposta acertou', 'The answer was right'), () => disparar({ a: 'julgar', af: p.af, v: 'certa' }), { 'aria-pressed': String(e.julgadas[p.af] === 'certa'), 'data-k': `jc-${p.af}` }), btn(L('A resposta errou', 'The answer was wrong'), () => disparar({ a: 'julgar', af: p.af, v: 'errada' }), { 'aria-pressed': String(e.julgadas[p.af] === 'errada'), 'data-k': `je-${p.af}` })))
+        : btn(L('Conferir na fonte', 'Check the source'), () => disparar({ a: 'fonte', af: p.af }, { foco: `jc-${p.af}` }), { class: 'mini', 'data-k': `ft-${p.af}` }))
+      : rico(p.t, 'p')))) : null;
   return janela(L('Assistente de IA (simulado)', 'AI assistant (simulated)'), h('div', { class: 'ia' },
-    h('fieldset', { class: 'ia-pecas' }, h('legend', {}, L('Monte o pedido: marque as peças que entram', 'Build the request: tick the pieces that go in')),
-      e.pecas.map(p => { const id = nid('pc'); return h('div', { class: `lab-check-linha ia-peca${p.dado ? ' dado' : ''}` }, h('input', { type: 'checkbox', id, checked: !!e.ligadas[p.id], 'data-k': `pc-${p.id}`, onchange: ev => disparar({ a: 'peca', id: p.id, v: ev.target.checked }) }), h('label', { for: id }, h('small', {}, tx(p.tipo)), tx(p.t))); })),
-    h('div', { class: 'ia-previa' }, h('p', { class: 'lab-ajuda' }, L('Seu pedido:', 'Your request:')), h('p', { class: 'ia-pedido' }, pedido || '…')),
-    btn(L('Enviar pedido', 'Send request'), () => disparar({ a: 'perguntar' }, { foco: 'ia-resp' }), { class: 'forte', 'data-k': 'perguntar' }),
-    resp ? h('article', { class: 'ia-resposta', tabindex: '-1', 'data-k': 'ia-resp', 'aria-label': L('Resposta do assistente', 'Assistant\'s answer') },
-      h('p', { class: 'ia-quem' }, L('Assistente', 'Assistant')),
-      resp.partes.map(p => (p.af ? h('div', { class: `ia-af${e.julgadas[p.af] ? ` julgada-${e.julgadas[p.af]}` : ''}` }, rico(p.t, 'p'),
-        e.abertas[p.af] ? h('div', { class: 'ia-fonte' }, h('p', {}, h('b', {}, L('Fonte: ', 'Source: ')), tx(p.fonte)),
-          h('div', { class: 'mail-acoes' }, btn(L('A resposta acertou', 'The answer was right'), () => disparar({ a: 'julgar', af: p.af, v: 'certa' }), { 'aria-pressed': String(e.julgadas[p.af] === 'certa'), 'data-k': `jc-${p.af}` }), btn(L('A resposta errou', 'The answer was wrong'), () => disparar({ a: 'julgar', af: p.af, v: 'errada' }), { 'aria-pressed': String(e.julgadas[p.af] === 'errada'), 'data-k': `je-${p.af}` })))
-          : btn(L('Conferir na fonte', 'Check the source'), () => disparar({ a: 'fonte', af: p.af }, { foco: `jc-${p.af}` }), { class: 'mini', 'data-k': `ft-${p.af}` }))
-        : rico(p.t, 'p')))) : null,
-    e.rodadas > 1 ? h('p', { class: 'lab-ajuda' }, L(`Pedidos feitos: ${e.rodadas}. Refazer o pedido é normal: é assim que se usa.`, `Requests made: ${e.rodadas}. Redoing the request is normal: that's how it's used.`)) : null));
+    h('div', { class: 'ia-conversa', role: 'log', 'aria-label': L('Conversa', 'Conversation') },
+      h('div', { class: 'ia-msg ia-dele' }, h('p', { class: 'ia-quem' }, L('Assistente', 'Assistant')), h('p', {}, L('Olá! Em que posso ajudar? Quanto mais claro o pedido, melhor a resposta.', 'Hi! How can I help? The clearer the request, the better the answer.'))),
+      ui.ultimo && resp ? h('div', { class: 'ia-msg ia-meu' }, h('p', { class: 'ia-quem' }, L('Você', 'You')), h('p', {}, ui.ultimo)) : null,
+      balaoResp,
+      e.rodadas > 1 ? h('p', { class: 'ia-nota' }, L(`Pedidos feitos: ${e.rodadas}. Refazer o pedido é normal: é assim que se usa.`, `Requests made: ${e.rodadas}. Redoing the request is normal: that's how it's used.`)) : null),
+    h('div', { class: 'ia-compor' },
+      h('p', { class: 'ia-dica', id: 'ia-fichas-rot' }, L('Monte o pedido: toque nas fichas que entram na mensagem', 'Build the request: tap the cards that go in the message')),
+      h('div', { class: 'ia-fichas', role: 'group', 'aria-labelledby': 'ia-fichas-rot' }, e.pecas.map(p => h('button', { type: 'button', class: `ia-ficha${p.dado ? ' dado' : ''}${e.ligadas[p.id] ? ' dentro' : ''}`, 'aria-pressed': String(!!e.ligadas[p.id]), 'data-k': `pc-${p.id}`,
+        onclick: () => disparar({ a: 'peca', id: p.id, v: !e.ligadas[p.id] }, { foco: `pc-${p.id}` }) }, h('small', {}, tx(p.tipo)), h('span', {}, tx(p.t))))),
+      h('div', { class: 'ia-campo' },
+        h('div', { class: 'ia-pedido', 'aria-live': 'polite', 'aria-label': L('Mensagem', 'Message') }, ligadas.length ? ligadas.map(p => h('span', { class: `ia-no-campo${p.dado ? ' dado' : ''}` }, tx(p.t))) : h('span', { class: 'ia-vazio' }, L('Escreva uma mensagem…', 'Write a message…'))),
+        btn(h('span', {}, L('Enviar', 'Send'), h('span', { 'aria-hidden': 'true' }, ' ➤')), () => { ui.ultimo = ligadas.map(p => tx(p.t)).join(' '); disparar({ a: 'perguntar' }, { foco: 'ia-resp' }); }, { class: 'forte', 'data-k': 'perguntar', 'aria-label': L('Enviar pedido', 'Send request') })))));
 }
 
 const APARELHOS = { arquivos: APARELHO_ARQ, navegador: APARELHO_NAV, email: APARELHO_MAIL, documento: APARELHO_DOC, planilha: APARELHO_PLAN, nuvem: APARELHO_NUV, conta: APARELHO_CONTA, celular: APARELHO_CEL, assistente: APARELHO_IA };

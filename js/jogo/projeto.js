@@ -7,7 +7,7 @@ import { h, rico, fala, anunciar, limpar, rodape } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { contexto, montarExercicio } from './exercicios.js';
-import { capyVivo, baseCapy } from './mascote.js';
+import { jaciViva, baseCapy } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { totalFeitas, feita, proximaMissao } from './progresso.js';
@@ -17,9 +17,9 @@ export function telaProjeto(C, raiz) {
   const P = C.projeto;
   if (totalFeitas(C) < C.ordem.length) { feiraFechada(C, raiz); return; }
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
-  const vivo = capyVivo({ classe: 'no-palco' });
+  const vivo = jaciViva();
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(baseCapy(balao, vivo));
+  F.lado.append(baseCapy(balao, vivo, 'jaci'));
   const dizer = txt => limpar(balao).append(rico(txt));
   const escolhas = [];
   const antes = idsGanhas(C, E.estado());
@@ -28,7 +28,7 @@ export function telaProjeto(C, raiz) {
     F.progresso(0);
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)),
       fala('jaci', rico(P.cenario)), h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), rico(P.como)));
-    dizer(L('Dez passos e nenhuma dica: hoje quem ensina é você. Eu só olho e, no fim, dou o parecer.', 'Ten steps and no hints: today you are the one teaching. I just watch and, at the end, give my assessment.'));
+    dizer(L('Dez passos e nenhuma dica: hoje quem ensina é você. A Capybara fica de fora; eu, a Jaci, só olho e, no fim, a Jaci dá o parecer.', 'Ten steps and no hints: today you are the one teaching. Capybara sits this one out; I, Jaci, just watch and, at the end, Jaci gives the assessment.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => { i = 0; decisao(); } }, L('Começar o dia', 'Start the day')));
     F.corpo.querySelector('h1').focus();
   }
@@ -76,8 +76,14 @@ export function telaProjeto(C, raiz) {
       h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`)),
       essenciais ? null : h('p', { class: 'retorno aviso' }, L('Os quatro laboratórios são essenciais e algum ainda não foi cumprido: sem eles, o projeto não é aprovado.', 'All four labs are essential and one is not met yet: without them, the project isn\'t approved.')),
       avisoNovas(novas),
-      h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => { const p = pontos(d, k), m = maximo(d); return h('li', { class: p === m ? 'cheio' : 'parcial' },
-        h('p', { class: 'par-tit' }, `${tx(d.tema)} · ${p}/${m}`), rico(d.lab ? (p === m ? d.porque_ok : d.porque_nao) : d.opcoes[escolhas[k]].porque)); })));
+      // o parecer é a ficha da bibliotecária: papel pautado, uma linha por decisão, e o carimbo da Jaci no canto
+      h('section', { class: `ficha-parecer${aprovado ? ' aprovado' : ''}`, 'aria-label': L('Parecer da Jaci', 'Jaci\'s assessment') },
+        h('header', { class: 'fp-cab' }, h('img', { src: 'img/retrato-jaci.webp', alt: '', width: 256, height: 256 }),
+          h('div', {}, h('p', { class: 'fp-rot' }, L('Telecentro de Igará · Ficha de parecer', 'Igará telecentre · Assessment card')), h('p', { class: 'fp-quem' }, L('Avaliadora: Jaci, bibliotecária', 'Assessor: Jaci, librarian')))),
+        h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => { const p = pontos(d, k), m = maximo(d); return h('li', { class: p === m ? 'cheio' : 'parcial' },
+          h('p', { class: 'par-tit' }, h('span', { class: 'par-marca', 'aria-hidden': 'true' }, p === m ? '✓' : '~'), h('b', {}, tx(d.tema)), h('span', { class: 'par-pts' }, `${p}/${m}`)), rico(d.lab ? (p === m ? d.porque_ok : d.porque_nao) : d.opcoes[escolhas[k]].porque)); })),
+        h('p', { class: 'fp-total' }, L(`Total: ${nota} de 100`, `Total: ${nota} out of 100`)),
+        h('span', { class: 'fp-carimbo', 'aria-hidden': 'true' }, aprovado ? L('Aprovado', 'Approved') : L('Rever', 'Revise'))));
     dizer(aprovado ? L('Fonte oficial, arquivo no lugar, e-mail certo, golpes desviados e conta protegida. A Dona Cida tem barraca, e Igará tem mais um monitor.', 'Official source, file in place, the right email, scams dodged and account protected. Dona Cida has her stall, and Igará has one more helper.')
       : L('Leia o parecer de cada decisão e tente de novo. A nota que vale é a melhor.', 'Read the feedback on each decision and try again. Your best score is the one that counts.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn couro', onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o dia', 'Redo the day')),
