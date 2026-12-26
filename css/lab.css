@@ -443,7 +443,7 @@
   .arq-ferr:not(:has(.lab-btn:not([disabled]), input)) { display: none; }
   .arq-barra { flex-wrap: nowrap; }
   .arq-barra .arq-caminho { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
-  .arq-busca { width: 44px; min-width: 44px; padding-left: 36px !important; color: transparent; transition: width .2s;
+  .arq-busca { flex: 0 0 44px; width: 44px; min-width: 44px; padding-left: 36px !important; color: transparent; transition: width .2s;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a3a26' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E") 10px center / 22px no-repeat, #fffdf6 !important; }
   .arq-busca::placeholder { color: transparent; }
   .arq-busca:focus, .arq-busca:not(:placeholder-shown) { width: 100%; min-width: 0; color: inherit; flex: 1 1 100%; }
