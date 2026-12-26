@@ -712,3 +712,30 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 .cap { grid-template-columns: 70px minmax(0, 1fr) 200px; }
 .cap > .btn, .cap > .cap-trava { justify-self: start; }
 @media (max-width: 760px) { .cap { grid-template-columns: 52px minmax(0, 1fr); } }
+/* rodada 3 */
+.certeza[hidden] { display: none !important; }
+.certeza legend { float: none; display: block; width: 100%; margin: 0 0 8px; }
+.nota-pal > summary { position: relative; padding-right: 34px; }
+.nota-pal > summary::after { content: ""; position: absolute; right: 14px; top: 50%; width: 10px; height: 10px; margin-top: -8px; border-right: 2.5px solid var(--terra-txt); border-bottom: 2.5px solid var(--terra-txt); transform: rotate(45deg); transition: transform .2s; }
+.nota-pal[open] > summary::after { transform: rotate(225deg); margin-top: -2px; }
+@media (max-width: 1020px) {
+  .capy-cabeca { width: 60px; height: 60px; }
+  .lado-base { bottom: calc(5px + env(safe-area-inset-bottom)); }
+  .lado-base.recolhido.tem-recado .capy-cabeca::after { top: 0; right: -10px; width: 26px; height: 22px; }
+  .lado-base.recolhido.tem-recado .capy-cabeca::before { top: -6px; right: -3px; font-size: 1rem; }
+  .piso-botoes { padding-left: 70px; gap: 8px; }
+  .piso-botoes .btn { padding: 0 12px; }
+}
+@media (max-width: 760px) {
+  .lg-placa { flex-direction: column; gap: 0; padding: 2px 8px 4px; border-radius: 14px; text-align: center; }
+  .lg-placa .lg-n { width: 1.6em; height: 1.6em; margin-top: -14px; border: 2px solid var(--lapis); }
+}
+.faixa-lugar { display: block; width: calc(100% + 100px); max-width: none; height: 120px; object-fit: cover; object-position: 50% 62%; margin: -34px -38px 20px -62px; border-bottom: 2px solid var(--lapis); border-radius: 6px 12px 0 0; }
+.enunciado-com { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; }
+.enunciado-retrato { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--lapis); box-shadow: 0 2px 0 var(--lapis); margin-top: 6px; }
+.nota-jaci { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--lapis); vertical-align: middle; margin: -4px 8px -4px -4px; }
+@media (max-width: 760px) {
+  .faixa-lugar { display: none; }
+  .enunciado-com { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+  .enunciado-retrato { width: 48px; height: 48px; }
+}

@@ -1,240 +1,461 @@
-"""Os 12 lugares de Igará por dentro (ou a fachada de perto), para o topo da tela de cada mundo: img/lugar-NN.webp.
-1200 x 480, o assunto no terço do meio (o celular recorta o centro), o quarto da direita mais calmo (as personagens
-entram por cima pelo CSS). Sem personagens e sem texto legível: os textos são só riscos."""
+"""Os 12 lugares de Igará para o topo da tela de cada mundo: img/lugar-NN.webp (1200 x 480).
+Rodada 3 do crítico: cada lugar tem ponto de vista e ambiente próprios (sala em perspectiva, varanda, rua, praça,
+feira, esquina), com figurantes pequenos da fauna brasileira. O assunto fica no terço do meio (o celular recorta o
+centro em 4:3, x 280..920); o canto de baixo à direita (x > 860, y > 350) é chão claro e calmo, porque o CSS põe a
+personagem ali por cima. Sem texto legível: os textos são só riscos."""
 from bichos import P, T, E, K
-from cena import R, mover, parede, janela, vaso, luminaria, quadro, mesa_telecentro
+from cena import R, janela, vaso, luminaria
 import predios as PR
 
 W, H = 1200, 480
 TE, TE2, SA, SA2, OC, OC2, CR, MA, MA2, VI = "#c8664a", "#a6492a", "#8fb79a", "#3f6b4c", "#e9b06a", "#c98a3e", "#f6efdc", "#a8774f", "#7a5236", "#a9cfd3"
 TXT = "#8a7a64"
+PISO, PISO2 = "#efe2c6", "#d9c49e"     # chão claro das salas
+CALC, CALC2 = "#ebe0c9", "#cdbb98"     # calçada
 
 
-def sala(rodape=300, chao=380):
-    return parede(W, H, rodape, chao)
-
-def rua(chao=380, ceu="#dfe9df"):
-    f = [R(-10, -10, W + 20, H + 20, ceu, None, rx=0, vol=False)]
-    for k in range(5):
-        y = 40 + k * 50
-        f.append(T(f"M-20 {y} C300 {y-16} 700 {y+14} 1220 {y-8}", "#eef3ee", 22, .5))
-    f.append(R(-10, chao, W + 20, H - chao + 10, "#d9c7a4", 2.6, rx=0))
-    for k in range(12):
-        x = k * 110 + (k % 2) * 30
-        f.append(T(f"M{x} {chao + 30 + (k % 3) * 22} h60", "#c2ab84", 3, .7))
-    return f
+def G(conteudo, vol=False):
+    return {"svg": conteudo, "volume": vol}
 
 def riscos(x, y, w, n, passo=12, cor=TXT, sw=2.4):
     return [T(" ".join(f"M{x} {y + i * passo} h{w - (i % 3) * w * .18:.0f}" for i in range(n)), cor, sw, .8)]
 
-def balcao(x0, x1, y, alt=90, cor=MA):
-    return [R(x0, y, x1 - x0, alt, cor, 2.8, rx=3), R(x0 - 12, y - 14, x1 - x0 + 24, 18, MA2, 2.6, rx=3),
-            T(" ".join(f"M{x} {y + 10} V{y + alt - 6}" for x in range(int(x0) + 40, int(x1) - 20, 70)), MA2, 2.2, .6)]
+def tela(x, y, w, h, moldura="#e9dfc6", fundo="#fbfaf4"):
+    return [R(x, y, w, h, moldura, 2.8, rx=10), R(x + 7, y + 7, w - 14, h - 14, fundo, 1.8, rx=5, vol=False)]
 
-def tela(x, y, w, h, moldura="#3d3a36", fundo="#fbfaf4"):
-    return [R(x, y, w, h, moldura, 2.8, rx=12), R(x + 8, y + 8, w - 16, h - 16, fundo, 2, rx=6, vol=False)]
+
+# ------------------------------------------------------------------ ambientes
+def sala(cor, chao=330, vp=(600, 170), pinceladas="#ffffff"):
+    """Parede lisa de cal com pinceladas e o piso claro em perspectiva (lajotas que fogem para o ponto vp)."""
+    f = [R(-10, -10, W + 20, chao + 12, cor, None, rx=0, vol=False)]
+    for k in range(8):
+        y = 30 + k * (chao - 40) / 8
+        f.append(T(f"M-20 {y:.0f} C{W*.3:.0f} {y-14:.0f} {W*.6:.0f} {y+12:.0f} {W+20} {y-6:.0f}", pinceladas, 24, .22))
+    f.append(R(-10, chao, W + 20, H - chao + 10, PISO, 2.6, rx=0))
+    f.append(R(-10, chao - 7, W + 20, 9, MA2, 2, rx=1, vol=False))
+    vx, vy = vp
+    linhas = []
+    for k in range(-8, 21):
+        x0 = k * 70
+        x1 = vx + (x0 - vx) * (H + 10 - vy) / (chao - vy)
+        linhas.append(f"M{x0} {chao} L{x1:.0f} {H + 10}")
+    f.append(T(" ".join(linhas), PISO2, 2, .7))
+    y, d = chao, 18
+    hs = []
+    while y < H:
+        y += d; d *= 1.35
+        hs.append(f"M-10 {y:.0f} H{W + 10}")
+    f.append(T(" ".join(hs), PISO2, 2, .6))
+    return f
+
+def ceu(cor="#e3ece6", nuvens=True):
+    f = [R(-10, -10, W + 20, H + 20, cor, None, rx=0, vol=False)]
+    for k in range(5):
+        y = 30 + k * 46
+        f.append(T(f"M-20 {y} C300 {y-16} 700 {y+14} 1220 {y-8}", "#f2f6f1", 20, .45))
+    if nuvens:
+        f += PR.nuvem(150, 70, 2.4, "#f7f9f5") + PR.nuvem(1060, 52, 2.0, "#f7f9f5")
+    return f
+
+def calcada(y0=360, rua=None):
+    """Calçada clara de pedra portuguesa (riscos em onda) e, se pedir, a faixa da rua de terra atrás."""
+    f = []
+    if rua:
+        f.append(R(-10, rua, W + 20, y0 - rua, "#d9c7a4", 2.4, rx=0))
+    f.append(R(-10, y0, W + 20, H - y0 + 10, CALC, 2.6, rx=0))
+    f.append(R(-10, y0 - 4, W + 20, 8, "#cdbb98", 2, rx=1, vol=False))
+    ondas = []
+    for r in range(4):
+        y = y0 + 26 + r * 30
+        ondas.append(f"M-20 {y} " + " ".join(f"q30 {-10 if (i + r) % 2 else 10} 60 0" for i in range(22)))
+    f.append(T(" ".join(ondas), CALC2, 2.2, .55))
+    return f
+
+def casario(y, cores=(TE, OC, SA, CR, "#e8c9a8", SA2), alt=(110, 90, 130, 100, 120, 95), x0=-20, larg=150):
+    """Fileira de casinhas ao fundo, pequenas e chapadas, para a rua não ficar vazia."""
+    f = []
+    x = x0
+    for k in range(9):
+        c = cores[k % len(cores)]; a = alt[k % len(alt)]
+        f.append(R(x, y - a, larg - 6, a, c, 2.4, rx=2))
+        f.append(P(f"M{x-6} {y-a} L{x+larg/2-3:.0f} {y-a-34} L{x+larg} {y-a}Z", [TE2, MA, TE, MA2][k % 4], 2.4))
+        f.append(R(x + 20, y - a + 24, 30, 30, VI, 2, rx=1, vol=False))
+        f.append(R(x + larg - 60, y - 52, 26, 52, [SA2, MA2, TE2][k % 3], 2, rx=1, vol=False))
+        x += larg
+    return f
+
+def arvore(x, y, s=1.0):
+    return [T(f"M{x} {y} C{x-4} {y-60*s:.0f} {x+6} {y-100*s:.0f} {x} {y-130*s:.0f}", MA2, 9 * s),
+            E(x - 34 * s, y - 140 * s, 52 * s, 40 * s, SA, K, 2.6, vol=True), E(x + 30 * s, y - 150 * s, 50 * s, 42 * s, SA, K, 2.6, vol=True),
+            E(x, y - 182 * s, 54 * s, 40 * s, "#a6c8ad", K, 2.6, vol=True)]
+
+
+# ------------------------------------------------------------------ figurantes da fauna (pequenos, ao fundo)
+def _bicho(x, y, s, vira, partes):
+    """Cada parte num elemento próprio (o material separa preenchimento e lápis por elemento)."""
+    return [G(f'<g transform="translate({x} {y}) scale({s * vira} {s})">{p}</g>', v) for p, v in partes]
+
+def quati(x, y, s=1.0, vira=1):
+    """Quati (Nasua nasua): corpo comprido castanho, focinho fino e alto, cauda anelada levantada."""
+    pt = [('<path d="M-28 -12 C-48 -38 -54 -72 -40 -94 C-34 -98 -28 -96 -30 -88 C-42 -70 -38 -42 -18 -18Z" fill="#9c7350" stroke="#5a3a26" stroke-width="2.2"/>', True)]
+    pt += [(f'<ellipse cx="{cx}" cy="{cy}" rx="6" ry="3.4" transform="rotate({r} {cx} {cy})" fill="#5a3a26"/>', False) for cx, cy, r in ((-27, -24, -30), (-38, -44, -10), (-41, -64, 5), (-37, -82, 25))]
+    pt += [(f'<rect x="{lx}" y="-10" width="9" height="16" rx="4" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False) for lx in (-28, -16, 6, 16)]
+    pt += [('<path d="M-34 -8 C-36 -28 10 -32 22 -20 C30 -24 44 -24 54 -17 L48 -11 C38 -12 30 -8 24 -5 C10 2 -30 4 -34 -8Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.4" stroke-linejoin="round"/>', True),
+           ('<path d="M26 -26 L30 -35 L36 -26Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2"/>', False),
+           ('<path d="M34 -16 C40 -15 46 -14 52 -15 L48 -11 C42 -11 38 -12 34 -13Z" fill="#efe2c6"/>', False),
+           ('<circle cx="34" cy="-20" r="2.4" fill="#2a1a10"/>', False), ('<circle cx="54" cy="-16" r="2.2" fill="#2a1a10"/>', False)]
+    return _bicho(x, y, s, vira, pt)
+
+def jabuti(x, y, s=1.0, vira=1):
+    """Jabuti-piranga (Chelonoidis carbonarius): casco alto escuro com escudos ocre, manchas vermelhas nas patas e na cabeça."""
+    pt = [('<path d="M30 -10 C40 -16 52 -13 56 -6 C52 -1 42 -1 32 -3Z" fill="#6f5b45" stroke="#5a3a26" stroke-width="2.2"/>', True),
+          ('<circle cx="48" cy="-9" r="3" fill="#c8664a"/>', False), ('<circle cx="51" cy="-8" r="1.3" fill="#2a1a10"/>', False)]
+    pt += [(f'<rect x="{lx}" y="-6" width="11" height="14" rx="5" fill="#6f5b45" stroke="#5a3a26" stroke-width="1.8"/>', False) for lx in (-30, -14, 10, 22)]
+    pt += [(f'<circle cx="{lx + 5.5}" cy="2" r="2.4" fill="#c8664a"/>', False) for lx in (-30, -14, 10, 22)]
+    pt += [('<path d="M-36 -4 C-34 -42 30 -44 34 -4Z" fill="#4e3e30" stroke="#5a3a26" stroke-width="2.6"/>', True),
+           ('<path d="M-20 -14 l8 -10 h12 l6 10 l-6 9 h-12Z" fill="#e9b06a" stroke="#5a3a26" stroke-width="1.6"/>', False),
+           ('<path d="M8 -14 l6 -9 h9 l5 9 l-5 8 h-9Z" fill="#e9b06a" stroke="#5a3a26" stroke-width="1.6"/>', False),
+           ('<path d="M-31 -10 l5 -9 h6 l4 9 l-4 6 h-6Z" fill="#e9b06a" stroke="#5a3a26" stroke-width="1.6"/>', False),
+           ('<rect x="-37" y="-6" width="72" height="5" rx="2" fill="#6f5b45" stroke="#5a3a26" stroke-width="1.6"/>', False)]
+    return _bicho(x, y, s, vira, pt)
+
+def arara(x, y, s=1.0, vira=1):
+    """Arara-vermelha (Ara macao): vermelha, asa com faixa ocre e sálvia, cauda comprida, bico claro curvo."""
+    return [G(f'<g transform="translate({x} {y}) scale({s * vira} {s})">'
+              f'<path d="M-4 20 C-8 50 -12 70 -20 96 C-10 74 0 54 4 22Z" fill="#a6492a" stroke="#5a3a26" stroke-width="2"/>'
+              f'<path d="M-12 -18 C-4 -30 14 -28 16 -14 C20 0 14 22 2 26 C-8 28 -16 14 -14 -2Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2.4"/>'
+              f'<path d="M-10 -2 C-2 0 8 6 10 20 C2 22 -6 16 -10 6Z" fill="#e9b06a" stroke="#5a3a26" stroke-width="1.8"/>'
+              f'<path d="M-6 12 C0 16 6 20 8 26 C0 26 -6 22 -8 16Z" fill="#3f6b4c" stroke="#5a3a26" stroke-width="1.6"/>'
+              f'<path d="M12 -20 C20 -20 24 -12 20 -6 C18 -10 15 -12 12 -12Z" fill="#efe6d2" stroke="#5a3a26" stroke-width="1.8"/>'
+              f'<ellipse cx="6" cy="-18" rx="4.5" ry="3.5" fill="#f6efdc" stroke="#5a3a26" stroke-width="1.2"/><circle cx="6.5" cy="-18" r="1.6" fill="#2a1a10"/>'
+              f'<path d="M-6 26 l-3 6 M2 26 l2 6" stroke="#5a3a26" stroke-width="2.4"/></g>', True)]
+
+def bemtevi(x, y, s=1.0, vira=1):
+    """Bem-te-vi (Pitangus sulphuratus): peito ocre, cabeça escura com a faixa branca."""
+    return [G(f'<g transform="translate({x} {y}) scale({s * vira} {s})">'
+              f'<path d="M-16 4 L-30 12 L-16 12Z" fill="#7a5236" stroke="#5a3a26" stroke-width="1.8"/>'
+              f'<path d="M-18 6 C-16 -10 6 -14 12 -4 C14 8 4 16 -6 16 C-14 16 -18 12 -18 6Z" fill="#e9b06a" stroke="#5a3a26" stroke-width="2.2"/>'
+              f'<path d="M-18 4 C-12 -6 0 -6 6 2 C0 8 -12 10 -18 4Z" fill="#7a5236" stroke="#5a3a26" stroke-width="1.6"/>'
+              f'<path d="M0 -16 C8 -18 16 -12 14 -4 C8 -6 2 -6 -2 -8Z" fill="#3b2a1f" stroke="#5a3a26" stroke-width="1.8"/>'
+              f'<path d="M1 -10 C6 -11 11 -9 14 -7" stroke="#f6efdc" stroke-width="2.4" fill="none"/>'
+              f'<path d="M14 -8 L22 -7 L14 -5Z" fill="#3b2a1f"/><circle cx="9" cy="-12" r="1.3" fill="#f6efdc"/>'
+              f'<path d="M-6 16 v6 M0 15 v6" stroke="#5a3a26" stroke-width="2"/></g>', True)]
+
+
+# ------------------------------------------------------------------ peças repetidas
+def monitor_mesa(x, y, s=1.0, tela_cor="#fbfaf4", conteudo="email"):
+    """Monitor antigo de pé sobre uma mesa (y = tampo), com conteúdo de riscos."""
+    w, h = 150 * s, 110 * s
+    f = [P(f"M{x-18*s:.0f} {y} L{x-12*s:.0f} {y-14*s:.0f} H{x+12*s:.0f} L{x+18*s:.0f} {y}Z", "#d9cdb1", 2.2)]
+    f += tela(x - w / 2, y - 14 * s - h, w, h, "#e9dfc6", tela_cor)
+    x0, y0 = x - w / 2 + 12 * s, y - 14 * s - h + 12 * s
+    f.append(R(x0, y0, w - 24 * s, 14 * s, SA, None, rx=2, vol=False))
+    if conteudo == "email":
+        for k in range(3):
+            f.append(R(x0, y0 + (22 + k * 22) * s, w - 24 * s, 16 * s, "#fff1cf" if k == 0 else "#f1ece0", 1.2, rx=2, vol=False))
+    else:
+        f += riscos(x0 + 4 * s, y0 + 26 * s, (w - 34 * s), 4, 14 * s, TXT, 2.2 * s)
+    return f
+
+def mesa(x0, x1, y, cor="#d9b98c", pe=MA2, alt=90):
+    return [R(x0, y, x1 - x0, 16, cor, 2.6, rx=3), R(x0 + 10, y + 16, 10, alt, pe, 2.2, rx=2), R(x1 - 20, y + 16, 10, alt, pe, 2.2, rx=2)]
+
+def cadeira(x, y, s=1.0, cor=SA2):
+    return [R(x - 22 * s, y - 70 * s, 44 * s, 40 * s, cor, 2.4, rx=6), R(x - 24 * s, y - 32 * s, 48 * s, 10 * s, cor, 2.2, rx=3),
+            T(f"M{x-18*s:.0f} {y-22*s:.0f} L{x-22*s:.0f} {y} M{x+18*s:.0f} {y-22*s:.0f} L{x+22*s:.0f} {y}", MA2, 4 * s)]
+
+def alerta(x, y, s=1.0):
+    """Triângulo de alerta terracota com o ponto de exclamação (ícone, sem letras)."""
+    return [P(f"M{x} {y-22*s:.0f} L{x+22*s:.0f} {y+16*s:.0f} H{x-22*s:.0f}Z", TE, 2.4),
+            T(f"M{x} {y-8*s:.0f} V{y+3*s:.0f} M{x} {y+9*s:.0f} V{y+10*s:.0f}", CR, 4 * s)]
 
 
 # ------------------------------------------------------------------ os lugares
-def l01():  # telecentro por dentro: o computador grande no meio, a janela do rio, a estante
-    f = sala()
-    f += janela(70, 60, 220, 170)
-    f += luminaria(600, -10, 40)
-    f += mesa_telecentro(440, 370, .82)
-    f += vaso(1080, 380, .8)
+def l01():  # telecentro por dentro: duas fileiras de mesas com computadores fugindo para o fundo, janela do rio
+    f = sala("#dfe8dc", chao=300, vp=(600, 140))
+    f += janela(70, 50, 210, 150)
+    f += luminaria(470, -10, 30) + luminaria(760, -10, 30)
+    f += [R(880, 70, 210, 150, MA2, 2.8, rx=4), R(894, 84, 182, 122, "#d9b98c", 2, rx=2, vol=False)]
+    for k, c in enumerate((CR, "#f3d9a0", "#dbe8dc", CR)):
+        f.append(R(906 + (k % 2) * 86, 94 + (k // 2) * 56, 74, 46, c, 1.8, rx=1, vol=False))
+    # fileira do fundo (menor) e da frente (maior), em perspectiva
+    f += mesa(420, 780, 268, "#d9b98c", MA2, 40)
+    for x in (480, 600, 720):
+        f += monitor_mesa(x, 268, .55)
+    f += mesa(300, 830, 340, "#d9b98c", MA2, 120)
+    for x, c in ((390, "#fbfaf4"), (565, "#fbfaf4"), (740, "#fbfaf4")):
+        f += monitor_mesa(x, 340, .95, c)
+        f += [R(x - 50, 344, 70, 10, "#efe6d2", 1.8, rx=3, vol=False), E(x + 40, 349, 8, 5, "#efe6d2", K, 1.6)]
+    f += cadeira(390, 470, .9) + cadeira(565, 470, .9, TE)
+    f += arara(330, 160, .9)
+    f += vaso(140, 400, .9)
     return f
 
-def l02():  # arquivo: três gaveteiros altos, uma gaveta aberta com as pastas coloridas, caixas na prateleira
-    f = sala()
-    f += [R(60, 70, 260, 14, MA, 2.4, rx=2, vol=False), R(60, 170, 260, 14, MA, 2.4, rx=2, vol=False)]
-    for k, c in enumerate((CR, OC, "#e3d8bf", SA)):
-        f += [R(76 + k * 60, 22 + (k % 2) * 6, 52, 48 - (k % 2) * 6, c, 2.2, rx=2), R(76 + k * 60, 122, 52, 48, [OC, CR, SA, "#e3d8bf"][k], 2.2, rx=2)]
-        f += [R(92 + k * 60, 38 + (k % 2) * 6, 20, 8, CR, 1.6, rx=1, vol=False), R(92 + k * 60, 138, 20, 8, CR, 1.6, rx=1, vol=False)]
-    for i, x in enumerate((420, 560, 700)):
-        f += [R(x, 140, 124, 240, OC if i != 1 else OC2, 2.8, rx=4)]
-        for k in range(4):
-            y = 152 + k * 56
-            if i == 1 and k == 1:
-                continue
-            f += [R(x + 10, y, 104, 48, "#f1c27d", 2.2, rx=2, vol=False), R(x + 46, y + 20, 32, 8, MA2, 1.6, rx=3, vol=False)]
-    # a gaveta aberta do meio, puxada para a frente, com pastas suspensas
-    f += [P("M548 208 L536 262 H696 L684 208Z", "#f6d9a4", 2.6, vol=False), R(536, 262, 160, 30, "#f1c27d", 2.4, rx=2)]
-    for k, c in enumerate((SA, TE, CR, SA2, OC, CR)):
-        f.append(P(f"M{552 + k * 22} 258 L{556 + k * 22} {196 - (k % 3) * 8} H{572 + k * 22} L{574 + k * 22} 258Z", c, 2, vol=False))
-    f += [R(600, 300, 32, 8, MA2, 1.6, rx=3, vol=False)]
-    f += vaso(1080, 380, .8)
-    return f
-
-def l03():  # casa: o roteador com as antenas e o sinal, o notebook aberto no navegador
-    f = sala()
-    f += janela(80, 60, 200, 160)
-    # mesa com o notebook
-    f += [R(420, 300, 360, 24, MA, 2.8, rx=4), R(440, 324, 16, 70, MA2, 2.4, rx=2), R(744, 324, 16, 70, MA2, 2.4, rx=2)]
-    f += [P("M480 300 L500 284 H700 L720 300Z", "#d9cdb1", 2.6)]
-    f += tela(500, 120, 200, 166, "#4a4540")
-    f += [R(508, 128, 184, 22, "#e6ebe6", None, rx=4, vol=False), R(520, 133, 120, 12, "#fbfaf4", 1.6, rx=6, vol=False),
-          E(512 + 0, 139, 0, 0, SA)]
-    f += riscos(522, 168, 150, 3, 14) + [R(522, 214, 66, 52, SA, 1.8, rx=3, vol=False), R(600, 214, 78, 52, "#f3d9a0", 1.8, rx=3, vol=False)]
-    # roteador sobre a mesa, com três antenas e as ondas grandes
-    f += [R(340, 262, 80, 30, "#e3d8bf", 2.6, rx=6)] + [E(356 + k * 14, 280, 3, 3, SA2) for k in range(4)]
-    f += [T("M352 262 L344 206 M380 262 V200 M408 262 L416 206", K, 3.4)]
-    f += [T("M354 186 C362 172 398 172 406 186 M340 174 C352 150 408 150 420 174 M326 162 C342 128 418 128 434 162", TE, 4.4)]
-    f += vaso(1080, 380, .8)
-    return f
-
-def l04():  # agência dos Correios: escaninhos ao fundo, balcão com cartas, balança e o tablet com o envelope
-    f = sala(rodape=290)
-    f += [R(70, 40, 300, 230, MA2, 2.8, rx=4)]
-    for r in range(4):
-        for c in range(5):
-            x, y = 82 + c * 57, 52 + r * 54
-            f.append(R(x, y, 50, 46, "#8f6644", 2, rx=2, vol=False))
-            if (r + c) % 3 != 1:
-                f.append(R(x + 6, y + 18 + (c % 2) * 4, 38, 26 - (c % 2) * 4, [CR, "#f3d9a0", "#e3eef0"][(r + c) % 3], 1.6, rx=1, vol=False))
-    f += balcao(380, 900, 290)
-    # pilha de cartas, uma caixa de papelão e o tablet
-    for k in range(5):
-        f.append({"svg": f'<g transform="rotate({[-6, 4, -2, 7, -4][k]} 470 {274 - k * 7})"><rect x="430" y="{262 - k * 7}" width="80" height="44" fill="{[CR, "#f3d9a0", CR, "#e3eef0", CR][k]}" stroke="{K}" stroke-width="2"/><path d="M430 {262 - k * 7} L470 {286 - k * 7} L510 {262 - k * 7}" fill="none" stroke="{K}" stroke-width="1.8"/></g>', "volume": False})
-    f += [R(550, 200, 120, 78, "#d9b98c", 2.6, rx=2), T("M550 222 H670 M610 200 V222", "#a8774f", 3)]
-    f += tela(700, 170, 150, 110, "#4a4540", "#eef3ee") + PR.envelope(775, 250, 74, 48)
-    f += vaso(1090, 380, .7)
-    return f
-
-def l05():  # gráfica e papelaria: a impressora grande soltando a folha, resmas coloridas, rolos de papel
-    f = sala()
-    f += [R(70, 60, 280, 14, MA, 2.4, rx=2, vol=False), R(70, 160, 280, 14, MA, 2.4, rx=2, vol=False)]
-    for k in range(6):
-        f += [R(80 + k * 44, 24, 36, 36, [TE, OC, SA, CR, "#e3eef0", OC][k], 2, rx=2)]
-        f += [E(100 + k * 44, 146, 18, 18, [CR, SA, OC, TE, CR, SA][k], K, 2.2, vol=True), E(100 + k * 44, 146, 6, 6, "#d9c7a4", K, 1.6)]
-    f += balcao(400, 860, 300)
-    # a impressora
-    f += [R(470, 190, 260, 110, "#e3d8bf", 2.8, rx=12), R(500, 170, 200, 26, "#d9cdb1", 2.4, rx=4),
-          R(490, 236, 220, 12, "#4a4540", None, rx=3, vol=False), E(690, 212, 6, 6, SA, K, 1.6), E(670, 212, 6, 6, OC, K, 1.6)]
-    f += [P("M512 242 L500 330 H700 L688 242Z", "#fbfaf4", 2.4, vol=False)] + riscos(530, 270, 140, 4, 13)
-    f += [R(530, 136, 140, 40, CR, 2.2, rx=1, vol=False)]
+def l02():  # sala do arquivo: gaveteiros altos em fileira, uma gaveta aberta com pastas, escada de rodinhas, jabuti
+    f = sala("#f1e6cc", chao=350, vp=(600, 200))
+    f += [R(40, 40, 230, 12, MA, 2.4, rx=2, vol=False), R(40, 140, 230, 12, MA, 2.4, rx=2, vol=False)]
     for k in range(4):
-        f += [R(760, 280 - k * 14, 80, 14, [CR, SA, OC, CR][k], 2, rx=1)]
-    f += vaso(1080, 380, .8)
-    return f
-
-def l06():  # mercadinho: balança grande no balcão, a caderneta aberta, a calculadora, potes e caixotes
-    f = sala()
-    for r in range(2):
-        f += [R(60, 120 + r * 100, 320, 12, MA, 2.4, rx=2, vol=False)]
+        f += [R(54 + k * 52, 0 + (k % 2) * 8, 44, 40 - (k % 2) * 8, [CR, "#e3d8bf", "#f3d9a0", SA][k], 2, rx=2),
+              R(54 + k * 52, 100, 44, 40, ["#f3d9a0", SA, CR, "#e3d8bf"][k], 2, rx=2)]
+    for i, x in enumerate((320, 450, 580, 710)):
+        f += [R(x, 70, 120, 290, [OC, OC2, OC, OC2][i], 2.8, rx=4)]
         for k in range(5):
-            x = 76 + k * 62
-            f += [R(x, 70 + r * 100, 44, 50, [CR, "#f3d9a0", "#e3eef0", CR, "#f3d9a0"][(k + r) % 5], 2.2, rx=6), R(x - 2, 64 + r * 100, 48, 10, [TE, SA, OC, SA2, TE][k], 2, rx=3, vol=False)]
-    f += balcao(400, 880, 300)
-    # balança de dois pratos
-    f += [T("M520 300 V200 M450 200 H590", K, 4), E(520, 196, 8, 8, OC, K, 2.2),
-          P("M420 244 Q450 270 480 244Z", OC, 2.6, vol=False), P("M560 244 Q590 270 620 244Z", OC, 2.6, vol=False),
-          T("M450 200 L424 244 M450 200 L476 244 M590 200 L564 244 M590 200 L616 244", K, 2),
-          R(490, 294, 60, 10, MA2, 2, rx=2, vol=False)]
-    f += [E(440, 236, 12, 10, TE, K, 2), E(456, 238, 10, 9, OC, K, 2), E(590, 238, 14, 8, SA, K, 2)]
-    # caderneta aberta e calculadora
-    f += [P("M650 296 L660 250 H740 L746 296Z", CR, 2.4, vol=False), P("M746 296 L740 250 H820 L834 296Z", CR, 2.4, vol=False)]
-    f += riscos(668, 264, 64, 3, 10, TXT, 2) + riscos(752, 264, 66, 3, 10, TXT, 2)
-    f += [R(760, 196, 56, 50, SA2, 2.4, rx=6), R(768, 202, 40, 12, "#cfe2d4", 1.4, rx=2, vol=False)] + [R(768 + (k % 3) * 14, 220 + (k // 3) * 12, 10, 8, CR, 1.2, rx=2, vol=False) for k in range(6)]
-    for k in range(2):
-        x = 900 + k * 80
-        f += [R(x, 330, 70, 50, MA, 2.4, rx=2)] + [E(x + 14 + j * 21, 328, 10, 10, [OC, TE, SA][j], K, 1.6) for j in range(3)]
+            y = 82 + k * 54
+            if i == 1 and k == 2:
+                continue
+            f += [R(x + 10, y, 100, 46, "#f1c27d", 2, rx=2, vol=False), R(x + 44, y + 19, 32, 8, MA2, 1.6, rx=3, vol=False),
+                  R(x + 46, y + 6, 28, 9, CR, 1.4, rx=1, vol=False)]
+    # gaveta aberta do segundo gaveteiro, puxada para a frente, com pastas suspensas coloridas
+    f += [P("M458 190 L440 250 H572 L554 190Z", "#f6d9a4", 2.6, vol=False), R(440, 250, 132, 32, "#f1c27d", 2.4, rx=2)]
+    for k, c in enumerate((SA, TE, CR, SA2, OC, CR)):
+        f.append(P(f"M{454 + k * 19} 246 L{458 + k * 19} {178 - (k % 3) * 8} H{472 + k * 19} L{474 + k * 19} 246Z", c, 1.8, vol=False))
+    f += [R(492, 262, 30, 8, MA2, 1.6, rx=3, vol=False)]
+    # uma pasta aberta caída no chão e a escada de rodinhas
+    f += [P("M610 420 L700 404 L716 440 L626 456Z", SA, 2.4, vol=False), P("M626 456 L716 440 L738 452 L648 470Z", CR, 2, vol=False)]
+    f += [T("M860 360 L900 120 M920 360 L950 120", MA2, 7), T("M872 300 H930 M880 250 H935 M888 200 H940 M894 150 H945", MA2, 5),
+          E(860, 366, 7, 7, K), E(922, 366, 7, 7, K)]
+    f += jabuti(190, 430, 1.1)
     return f
 
-def l07():  # a nuvem: uma nuvem grande no céu e as fotos penduradas no varal subindo para ela
-    f = rua(chao=400, ceu="#e3eee9")
-    f += [P("M480 200 C400 200 396 130 466 118 C462 50 560 26 606 80 C640 40 730 54 726 120 C792 124 796 200 726 200Z", "#f7faf6", 3.4),
-          T("M500 120 C510 96 540 86 566 92 M640 80 C660 76 690 86 700 104", "#dfe9df", 6, .9)]
-    f += [T("M560 150 V100 M540 120 L560 100 L580 120 M640 100 V150 M620 130 L640 150 L660 130", SA2, 6)]
-    # varal com fotos
-    f += [T("M200 400 V230 M1000 400 V230", MA2, 7), T("M200 236 C400 300 800 300 1000 236", K, 2.6)]
-    for k in range(7):
-        x = 270 + k * 100; y = 262 + (abs(3 - k) * -10) + 22
-        f.append({"svg": f'<g transform="rotate({[-6, 4, -3, 5, -4, 3, -5][k]} {x} {y})"><rect x="{x - 34}" y="{y}" width="68" height="78" fill="#fbfaf4" stroke="{K}" stroke-width="2.4"/><rect x="{x - 27}" y="{y + 7}" width="54" height="50" fill="{[VI, SA, OC, "#e3eef0", TE, SA, VI][k]}" stroke="{K}" stroke-width="1.6"/><path d="M{x - 27} {y + 50} L{x - 8} {y + 30} L{x + 6} {y + 44} L{x + 14} {y + 36} L{x + 27} {y + 50}" fill="{SA2}" stroke="{K}" stroke-width="1.4"/><circle cx="{x + 14}" cy="{y + 18}" r="5" fill="{OC}"/></g>', "volume": False})
-        f.append(R(x - 5, y - 8, 10, 16, MA, 1.6, rx=1, vol=False))
-    for k in range(3):
-        f.append(T(f"M{470 + k * 130} {250 - k * 4} V{200 - k * 10}", SA2, 3, .7))
-    f += [T("M60 400 l-6 -20 M60 400 v-24 M60 400 l8 -18 M1140 400 l-6 -18 M1140 400 v-22", SA2, 3.4)]
+def l03():  # varanda de casa: o roteador na janela com o sinal, a rede de dormir, os vasos e o bem-te-vi
+    f = ceu("#e6eee6", nuvens=False)
+    # parede da casa de frente, terracota clara, com janela grande no meio e o telhado da varanda
+    f += [R(-10, 40, W + 20, 300, "#ecc9b3", None, rx=0, vol=False)]
+    for k in range(6):
+        y = 60 + k * 44
+        f.append(T(f"M-20 {y} C300 {y-10} 700 {y+10} 1220 {y-6}", "#f3d8c6", 20, .4))
+    f += [P("M-20 40 L60 -6 H1140 L1220 40Z", TE, 2.8), T(" ".join(f"M{x} 40 L{x + 10} -2" for x in range(-10, 1220, 26)), TE2, 2, .7)]
+    f += [R(470, 100, 260, 190, MA2, 3, rx=6), R(486, 116, 228, 158, "#dfe9df", 2.4, rx=3, vol=False),
+          T("M600 116 V274 M486 195 H714", MA2, 4)]
+    f += [R(470, 286, 260, 16, MA, 2.4, rx=2)]
+    # roteador no peitoril com três antenas e as ondas grandes
+    f += [R(548, 250, 104, 36, "#efe6d2", 2.6, rx=6)] + [E(566 + k * 18, 270, 3.5, 3.5, SA2) for k in range(4)]
+    f += [T("M560 250 L550 196 M600 250 V190 M640 250 L650 196", K, 4)]
+    f += [T("M566 170 C578 150 622 150 634 170 M548 156 C566 122 634 122 652 156 M530 142 C552 96 648 96 670 142", TE2, 5)]
+    # pilares da varanda e a rede de dormir entre eles
+    f += [R(130, 30, 26, 330, MA, 2.6, rx=2), R(1040, 30, 26, 330, MA, 2.6, rx=2)]
+    f += [P("M156 120 C200 250 380 260 430 150 C380 230 210 230 156 120Z", OC, 2.6, vol=True),
+          T("M170 150 C230 230 360 236 412 170 M190 170 C240 222 350 226 396 186", TE, 4, .9),
+          T("M156 120 L178 160 M430 150 L410 182", K, 2)]
+    # chão de tábuas claras da varanda
+    f.append(R(-10, 350, W + 20, H - 340, "#ead7b2", 2.6, rx=0))
+    f.append(T(" ".join(f"M-10 {y} H{W + 10}" for y in (380, 414, 452)), "#d2b98c", 2.2, .7))
+    f += vaso(330, 360, .9) + vaso(770, 360, .7)
+    f += bemtevi(1000, 100, 1.4, -1)
     return f
 
-def l08():  # chaveiro: o painel de chaves no meio, o cadeado grande e a máquina de copiar chave
-    f = sala()
-    f += [R(380, 40, 440, 230, "#d9b98c", 2.8, rx=4)]
-    for r in range(4):
-        for c in range(9):
-            x, y = 410 + c * 47, 66 + r * 52
+def l04():  # rua em frente aos Correios: fachada ocre ao fundo, caixa de correio amarela, bicicleta com a bolsa de cartas
+    f = ceu()
+    f += casario(250, alt=(80, 70, 90, 76, 84, 70), larg=150)
+    f += calcada(330, rua=250)
+    # a agência: fachada ocre larga com a faixa sálvia, porta e vitrines
+    f += [R(340, 70, 520, 270, OC, 2.8, rx=3), R(330, 56, 540, 26, OC2, 2.6, rx=3), R(380, 92, 440, 40, SA2, 2.4, rx=3),
+          T("M420 112 h80 M540 112 h60 M640 112 h120", CR, 4, .8)]
+    f += PR.envelope(600, 128, 40, 26)
+    f += [R(370, 160, 130, 110, VI, 2.4, rx=2, vol=False), R(700, 160, 130, 110, VI, 2.4, rx=2, vol=False),
+          R(550, 170, 100, 170, SA2, 2.6, rx=3), E(632, 258, 4, 4, OC)]
+    for x in (390, 720):
+        for k in range(3):
+            f.append(R(x + k * 32, 230 - (k % 2) * 8, 28, 20, [CR, "#f3d9a0", CR][k], 1.6, rx=1, vol=False))
+    # caixa de correio amarela na calçada, com a boca e uma carta entrando
+    f += [R(450, 300, 18, 110, MA2, 2.4, rx=2), R(400, 230, 118, 100, "#e9b648", 3, rx=16), R(400, 248, 118, 12, OC2, 2, rx=2, vol=False),
+          R(424, 276, 70, 10, K, None, rx=4, vol=False)]
+    f += [G('<g transform="rotate(-12 470 268)"><rect x="440" y="252" width="56" height="34" fill="#f6efdc" stroke="#5a3a26" stroke-width="2.2"/><path d="M440 252 L468 272 L496 252" fill="none" stroke="#5a3a26" stroke-width="2"/></g>')]
+    # bicicleta do carteiro encostada, com a bolsa de cartas no bagageiro
+    f += [E(640, 420, 40, 40, "none", K, 4), E(770, 420, 40, 40, "none", K, 4), E(640, 420, 4, 4, K), E(770, 420, 4, 4, K),
+          T("M640 420 L690 368 L752 368 L770 420 M690 368 L712 420 L752 368 M712 420 L640 420 M752 368 L744 340 M730 340 H760 M690 368 L684 350 M672 348 H700", TE2, 5),
+          R(616, 330, 74, 46, OC2, 2.4, rx=6), T("M622 340 h56", K, 2), PR.envelope(640, 340, 28, 16)[0]]
+    f += quati(220, 440, .9)
+    return f
+
+def l05():  # papelaria e gráfica: varal de folhas, a impressora grande soltando a folha, resmas e lápis
+    f = sala("#efe5d4", chao=330, vp=(600, 160))
+    f += [T("M40 40 C400 90 800 90 1160 40", K, 2.4)]
+    for k in range(9):
+        x = 110 + k * 116; y = 62 + abs(4 - k) * -4 + 22
+        f.append(G(f'<g transform="rotate({[-5, 4, -3, 5, -2, 4, -4, 3, -5][k]} {x} {y})"><rect x="{x-30}" y="{y}" width="60" height="78" fill="{[CR, "#f3d9a0", "#dbe8dc", CR, "#f6e0d2", CR, "#f3d9a0", "#dbe8dc", CR][k]}" stroke="#5a3a26" stroke-width="2.2"/><path d="M{x-20} {y+18} h40 M{x-20} {y+30} h34 M{x-20} {y+42} h40 M{x-20} {y+54} h22" stroke="#8a7a64" stroke-width="2.2" opacity=".8"/></g>'))
+        f.append(R(x - 4, y - 8, 8, 16, MA, 1.4, rx=1, vol=False))
+    f += [R(60, 210, 250, 12, MA, 2.4, rx=2, vol=False)]
+    for k in range(5):
+        f += [R(70 + k * 46, 150 - (k % 2) * 10, 40, 60 + (k % 2) * 10, [TE, SA, OC, "#e3eef0", CR][k], 2, rx=2)]
+    f += mesa(360, 840, 320, "#e6d2ac", MA2, 120)
+    f += [R(430, 200, 330, 120, "#e3d8bf", 3, rx=14), R(470, 176, 250, 30, "#d9cdb1", 2.4, rx=5),
+          R(452, 252, 286, 14, "#4a4540", None, rx=3, vol=False), E(724, 224, 8, 8, SA, K, 1.8), E(700, 224, 8, 8, OC, K, 1.8),
+          R(470, 136, 160, 46, CR, 2.2, rx=1, vol=False)]
+    f += [P("M480 258 L462 372 H730 L712 258Z", "#fbfaf4", 2.4, vol=False)] + riscos(500, 290, 190, 5, 15)
+    f += [R(790, 268, 34, 52, TE, 2.2, rx=4)] + [T(f"M{796 + k * 9} 268 L{793 + k * 9} 222", [OC, SA2, TE2][k], 6) for k in range(3)]
+    f += bemtevi(1080, 34, 1.2, -1)
+    return f
+
+def l06():  # mercadinho: prateleiras de potes, cacho de banana, o balcão sálvia com a balança, a caderneta de fiado e a calculadora
+    f = sala("#f3e4c8", chao=330, vp=(600, 160))
+    for r in range(3):
+        y = 90 + r * 80
+        for x0, x1 in ((40, 330), (870, 1160)):
+            f += [R(x0, y, x1 - x0, 10, MA, 2.2, rx=2, vol=False)]
+            for k in range(int((x1 - x0) / 56)):
+                x = x0 + 10 + k * 56
+                f += [R(x, y - 46, 40, 46, [CR, "#f3d9a0", "#e3eef0", CR, "#f6e0d2"][(k + r) % 5], 2, rx=6),
+                      R(x - 2, y - 52, 44, 10, [TE, SA, OC, SA2, TE][(k + r) % 5], 1.8, rx=3, vol=False)]
+    f += [T("M520 0 V60", K, 2.4)] + [P(f"M{520 + dx} 60 C{510 + dx} 90 {518 + dx} 120 {534 + dx} 130 C{530 + dx} 110 {526 + dx} 86 {528 + dx} 60Z", "#efc75a", 2, vol=False) for dx in (-22, -10, 2, 14)]
+    # balcão pintado de sálvia, só no meio
+    f += [R(360, 250, 480, 120, SA, 2.8, rx=4), R(346, 236, 508, 20, "#e6d2ac", 2.6, rx=4),
+          T(" ".join(f"M{x} 262 V362" for x in range(400, 840, 60)), SA2, 2, .5)]
+    f += [T("M450 236 V140 M380 140 H520", K, 4), E(450, 136, 8, 8, OC, K, 2.2),
+          P("M352 184 Q380 210 408 184Z", OC, 2.6, vol=False), P("M492 184 Q520 210 548 184Z", OC, 2.6, vol=False),
+          T("M380 140 L356 184 M380 140 L404 184 M520 140 L496 184 M520 140 L544 184", K, 2), E(370, 176, 12, 10, TE, K, 2), E(388, 178, 10, 9, OC, K, 2)]
+    f += [P("M590 234 L600 186 H680 L686 234Z", CR, 2.4, vol=False), P("M686 234 L680 186 H760 L774 234Z", CR, 2.4, vol=False)]
+    f += riscos(608, 200, 64, 3, 10, TXT, 2) + riscos(692, 200, 66, 3, 10, TXT, 2)
+    f += [R(788, 176, 56, 58, SA2, 2.4, rx=6), R(796, 184, 40, 12, "#cfe2d4", 1.4, rx=2, vol=False)] + [R(796 + (k % 3) * 14, 202 + (k // 3) * 12, 10, 8, CR, 1.2, rx=2, vol=False) for k in range(6)]
+    f += [R(200, 380, 90, 60, MA, 2.4, rx=2)] + [E(220 + j * 25, 378, 12, 12, [OC, TE, SA][j], K, 1.6) for j in range(3)]
+    f += bemtevi(1020, 300 - 80 * 2 - 52, 1.1)
+    return f
+
+def l07():  # praça: o quiosque com a nuvem grande pousada no telhado, o varal de fotos subindo, a árvore com a arara
+    f = ceu("#e3eee9", nuvens=False)
+    f += casario(300, alt=(70, 60, 80, 66, 74, 62), larg=140)
+    f += calcada(300)
+    f += arvore(160, 380, 1.3) + arvore(1060, 360, 1.0)
+    # quiosque: base sálvia, telhado curvo e a nuvem grande em cima com as setas
+    f += [R(470, 200, 260, 170, SA, 2.8, rx=4), R(490, 220, 220, 80, VI, 2.2, rx=3, vol=False), R(570, 300, 60, 70, SA2, 2.4, rx=2),
+          P("M450 204 C520 170 680 170 750 204Z", TE, 2.8)]
+    f += [P("M470 160 C380 160 376 100 446 88 C442 26 540 0 586 50 C620 12 710 24 706 90 C772 94 776 160 706 160Z", "#f7faf6", 3.4),
+          T("M500 88 C510 66 540 58 566 64 M640 54 C660 50 690 60 700 76", "#dfe9df", 6, .9),
+          T("M556 130 V82 M536 102 L556 82 L576 102 M630 82 V130 M610 110 L630 130 L650 110", SA2, 6)]
+    # varal de fotos do quiosque até a árvore
+    f += [T("M470 230 C380 270 300 270 220 250", K, 2.4)]
+    for k in range(4):
+        x = 430 - k * 64; y = 252 + (k in (1, 2)) * 8
+        f.append(G(f'<g transform="rotate({[-6, 4, -3, 5][k]} {x} {y})"><rect x="{x-24}" y="{y}" width="48" height="56" fill="#fbfaf4" stroke="#5a3a26" stroke-width="2.2"/><rect x="{x-19}" y="{y+5}" width="38" height="36" fill="{[VI, SA, OC, "#e3eef0"][k]}" stroke="#5a3a26" stroke-width="1.4"/><path d="M{x-19} {y+36} L{x-6} {y+22} L{x+4} {y+32} L{x+10} {y+26} L{x+19} {y+36}" fill="#3f6b4c" stroke="#5a3a26" stroke-width="1.2"/></g>'))
+    f += [R(250, 380, 120, 14, MA, 2.4, rx=3), R(260, 394, 10, 30, MA2, 2, rx=2), R(350, 394, 10, 30, MA2, 2, rx=2)]
+    f += arara(120, 190, .9)
+    return f
+
+def l08():  # chaveiro de rua: o quiosque estreito com o painel de chaves, cadeados pendurados, a chave enorme no braço de ferro
+    f = ceu()
+    f += casario(280, alt=(90, 80, 104, 86, 96, 80), larg=150)
+    f += calcada(330, rua=280)
+    f += [R(420, 90, 360, 260, SA2, 2.8, rx=4), P("M400 92 L440 54 H760 L800 92Z", TE, 2.8), R(440, 110, 320, 170, "#d9b98c", 2.4, rx=3)]
+    for r in range(3):
+        for c in range(7):
+            x, y = 466 + c * 45, 128 + r * 50
             f.append(E(x, y, 3, 3, MA2))
             f += PR.chave(x, y + 22, .9, 90 + (c % 3 - 1) * 6)
-    f += balcao(360, 860, 300)
-    # cadeado grande e a máquina
-    f += [T("M470 250 V214 C470 176 540 176 540 214 V250", K, 9), T("M470 250 V214 C470 176 540 176 540 214 V250", "#c9c2b0", 5),
-          R(452, 244, 106, 60, OC, 2.8, rx=8), E(505, 266, 7, 9, K), P("M500 270 L496 288 H514 L510 270Z", K, None, vol=False)]
-    f += [R(640, 236, 150, 64, SA2, 2.8, rx=6), E(690, 230, 28, 28, "#c9c2b0", K, 2.6), E(690, 230, 8, 8, MA2), R(730, 214, 50, 16, "#c9c2b0", 2, rx=3)]
-    f += vaso(1080, 380, .8)
+    f += [R(440, 290, 320, 50, "#e6d2ac", 2.4, rx=3)]
+    f += [R(480, 268, 110, 30, "#c9c2b0", 2.4, rx=5), E(520, 262, 16, 16, "#d8d2c2", K, 2.2), E(520, 262, 5, 5, MA2)]
+    for k, x in enumerate((640, 690, 735)):
+        f += [T(f"M{x} 268 V{254 - k * 3} C{x} {236 - k * 3} {x + 30} {236 - k * 3} {x + 30} {254 - k * 3} V268", K, 5),
+              R(x - 8, 266, 46, 34, [OC, SA, TE][k], 2.4, rx=6), E(x + 15, 280, 4, 5, K)]
+    # braço de ferro com a chave enorme pendurada
+    f += [T("M780 120 H900 M860 120 V150", K, 5)] + PR.chave(880, 190, 4, 90)
+    f += jabuti(280, 440, 1.0)
     return f
 
-def l09():  # posto da prefeitura: guichês, a fila com os pedestais e a corda, o totem de senha
-    f = sala(rodape=310)
+def l09():  # posto da prefeitura: guichês, o painel de senha, a fila com pedestais e o totem de senha
+    f = sala("#e2ebe4", chao=320, vp=(600, 150))
+    f += [R(60, 30, 140, 70, "#4a4540", 2.8, rx=8), R(72, 42, 116, 46, "#2f2b28", None, rx=4, vol=False),
+          T("M88 54 h28 M88 66 h40 M138 54 h34 M138 66 h22", OC, 6)]
     for k in range(3):
-        x = 140 + k * 230
-        f += [R(x, 90, 190, 130, CR, 2.6, rx=4), R(x + 14, 104, 162, 90, VI, 2, rx=3, vol=False), E(x + 95, 70, 18, 18, [TE, SA, OC][k], K, 2.4)]
-        f += riscos(x + 30, 120, 80, 2, 14)
-    f += balcao(120, 860, 220, 160, "#d9c7a4")
-    for x in (300, 470, 640):
-        f += [T(f"M{x} 380 V300", K, 6), E(x, 296, 8, 8, OC, K, 2), E(x, 382, 18, 5, MA2, None)]
-    f += [T("M300 306 C385 336 385 336 470 306 M470 306 C555 336 555 336 640 306", TE, 6)]
-    # o totem
-    f += [R(760, 170, 90, 210, SA2, 2.8, rx=10), R(772, 184, 66, 56, "#e6ebe6", 2, rx=4, vol=False),
-          R(778, 192, 54, 12, SA, None, rx=2, vol=False), R(790, 262, 30, 6, K, None, rx=2, vol=False),
-          P("M792 266 H818 L816 304 L805 298 L794 304Z", CR, 2, vol=False), T("M798 278 h14 M798 286 h10", TE2, 2)]
+        x = 300 + k * 200
+        f += [R(x, 60, 170, 140, CR, 2.6, rx=4), R(x + 14, 74, 142, 96, VI, 2, rx=3, vol=False), E(x + 85, 44, 16, 16, [TE, SA, OC][k], K, 2.4)]
+    f += [R(280, 200, 620, 112, "#e6d2ac", 2.8, rx=4), R(268, 190, 644, 18, "#efe2c6", 2.4, rx=3)]
+    for x in (210, 340, 470):
+        f += [T(f"M{x} 450 V360", K, 6), E(x, 356, 8, 8, OC, K, 2), E(x, 452, 18, 5, MA2, None)]
+    f += [T("M210 366 C275 396 275 396 340 366 M340 366 C405 396 405 396 470 366", TE, 6)]
+    # bancos de espera à esquerda e o totem no meio-direita
+    f += [R(40, 380, 120, 14, SA2, 2.4, rx=3), R(48, 394, 10, 40, MA2, 2, rx=2), R(142, 394, 10, 40, MA2, 2, rx=2)]
+    f += [R(660, 250, 100, 200, SA2, 2.8, rx=12), R(674, 266, 72, 60, "#e6ebe6", 2, rx=4, vol=False),
+          R(680, 276, 60, 12, SA, None, rx=2, vol=False), R(694, 352, 32, 6, K, None, rx=2, vol=False),
+          P("M696 356 H724 L722 398 L710 392 L698 398Z", CR, 2, vol=False), T("M702 370 h16 M702 380 h12", TE2, 2)]
+    f += quati(560, 450, .8, -1)
     return f
 
-def l10():  # banca de peixe: o anzol pendurado no toldo, peixe no gelo e o celular com a mensagem suspeita
-    f = rua(chao=390)
-    f += [R(300, 120, 14, 280, MA2, 2.4, rx=2), R(886, 120, 14, 280, MA2, 2.4, rx=2)]
-    f += PR.toldo(280, 920, 92, 40, SA2, CR)
-    f += balcao(300, 900, 290, 100)
-    f += [R(320, 262, 560, 30, "#e3eef0", 2.4, rx=6)]
+def l10():  # GOLPES: feira na praça, o ambulante com o bilhete premiado falso e, na frente, o orelhão tocando com o alerta
+    f = ceu()
+    # barracas da feira ao fundo
+    for k, (x, c) in enumerate(((-30, TE), (250, SA2), (690, OC2), (960, TE))):
+        f += [R(x + 20, 170, 6, 150, MA2, 2, rx=1), R(x + 240, 170, 6, 150, MA2, 2, rx=1)]
+        f += PR.toldo(x, x + 266, 150, 44, c, CR)
+        f += [R(x + 20, 250, 226, 60, "#e6d2ac", 2.4, rx=3)] + [E(x + 50 + j * 36, 248, 14, 10, [OC, TE, SA, "#efc75a", TE, OC][j], K, 1.8) for j in range(6)]
+    f += calcada(310)
+    # o ambulante (um quati em pé) segurando o bilhete premiado gigante com estrela, e a mesinha com mais bilhetes
+    f += [R(470, 330, 140, 12, "#e6d2ac", 2.4, rx=2), T("M482 342 L474 420 M598 342 L606 420", MA2, 5)]
+    for k in range(4):
+        f.append(G(f'<g transform="rotate({[-8, 4, -3, 6][k]} {500 + k * 26} 322)"><rect x="{486 + k * 26}" y="308" width="34" height="20" fill="#f3d9a0" stroke="#5a3a26" stroke-width="1.6"/></g>'))
+    # o ambulante: um quati em pé, de lado, com o braço erguido segurando o bilhete premiado gigante
+    f += _bicho(668, 432, 1.0, 1, [
+        ('<path d="M18 -6 C40 -30 46 -64 38 -92 C44 -96 50 -94 48 -86 C56 -60 50 -24 26 0Z" fill="#9c7350" stroke="#5a3a26" stroke-width="2.2"/>', True),
+        ('<ellipse cx="40" cy="-40" rx="7" ry="3.6" transform="rotate(-60 40 -40)" fill="#5a3a26"/>', False),
+        ('<ellipse cx="44" cy="-66" rx="7" ry="3.6" transform="rotate(-80 44 -66)" fill="#5a3a26"/>', False),
+        ('<rect x="-14" y="-14" width="12" height="18" rx="5" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False),
+        ('<rect x="6" y="-14" width="12" height="18" rx="5" fill="#6f5238" stroke="#5a3a26" stroke-width="1.8"/>', False),
+        ('<path d="M-18 -10 C-24 -50 -20 -96 -4 -114 C10 -126 28 -118 28 -98 C30 -66 24 -30 20 -10Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.6"/>', True),
+        ('<path d="M-14 -40 C-6 -60 12 -62 18 -44 C14 -24 -8 -22 -14 -40Z" fill="#efe2c6"/>', False),
+        ('<path d="M-6 -112 C-6 -136 14 -146 28 -138 L52 -132 L48 -124 C40 -122 32 -118 26 -112Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.4"/>', True),
+        ('<path d="M30 -126 C38 -126 44 -126 50 -127 L48 -124 C42 -122 36 -122 30 -122Z" fill="#efe2c6"/>', False),
+        ('<path d="M4 -138 L8 -150 L16 -140Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2"/>', False),
+        ('<circle cx="20" cy="-130" r="2.8" fill="#2a1a10"/>', False), ('<circle cx="52" cy="-129" r="2.6" fill="#2a1a10"/>', False),
+        ('<path d="M-10 -90 C-26 -110 -34 -134 -36 -158 C-30 -162 -24 -160 -24 -154 C-22 -132 -14 -112 0 -98Z" fill="#a8805a" stroke="#5a3a26" stroke-width="2.2"/>', True)])
+    f += [G('<g transform="rotate(-8 600 250)"><rect x="530" y="200" width="150" height="90" rx="6" fill="#f3d9a0" stroke="#5a3a26" stroke-width="3"/>'
+            '<rect x="540" y="210" width="130" height="70" rx="3" fill="none" stroke="#c98a3e" stroke-width="2.4" stroke-dasharray="6 5"/>'
+            '<path d="M605 222 L613 240 L632 241 L617 253 L622 272 L605 261 L588 272 L593 253 L578 241 L597 240Z" fill="#c8664a" stroke="#5a3a26" stroke-width="2"/>'
+            '<path d="M548 232 h24 M548 244 h18 M640 232 h20 M644 244 h16" stroke="#8a7a64" stroke-width="2.4"/></g>')]
+    # orelhão em primeiro plano, à esquerda do meio, com o fone fora do gancho e o balão de alerta
+    f += [R(330, 220, 14, 240, "#7a7468", 2.4, rx=3),
+          P("M270 200 C270 120 404 120 404 200 C404 240 384 260 384 270 H290 C290 260 270 240 270 200Z", TE, 3),
+          P("M292 206 C292 150 382 150 382 206 C382 236 372 250 372 256 H302 C302 250 292 236 292 206Z", "#f2d6c9", 2.2, vol=False),
+          R(318, 186, 38, 56, "#7a7468", 2.2, rx=5), R(324, 194, 26, 14, "#cfc8b6", 1.4, rx=2, vol=False),
+          T("M314 220 C300 250 312 280 330 286", K, 2.2), R(300, 200, 12, 36, "#3d3a36", 2, rx=5)]
+    f += [T("M262 160 l-16 -10 M258 182 l-20 0 M262 204 l-16 10", TE2, 4)]
+    f += [P("M150 70 h130 a14 14 0 0 1 14 14 v62 a14 14 0 0 1 -14 14 h-70 l-26 22 v-22 h-34 a14 14 0 0 1 -14 -14 v-62 a14 14 0 0 1 14 -14Z", CR, 2.8)]
+    f += alerta(178, 116, 1.0) + [E(244, 106, 14, 14, SA, K, 2), P("M222 146 C222 122 266 122 266 146Z", SA, 2, vol=False)]
+    f += [T("M268 128 l10 -10 M268 112 l10 10", TE2, 4)]
+    return f
+
+def l11():  # banca de jornal na esquina: jornais pendurados, revistas, a lupa enorme sobre a notícia e o jabuti lendo
+    f = ceu()
+    f += casario(270, alt=(100, 86, 112, 94, 104, 88), larg=150)
+    f += calcada(320, rua=270)
+    f += [R(-10, 320, 300, 14, "#d9c7a4", 2, rx=0), T("M290 334 L300 480", CALC2, 3, .6)]   # a esquina: a rua que dobra
+    f += [R(330, 60, 540, 300, SA, 2.8, rx=4), P("M310 62 L350 22 H850 L890 62Z", SA2, 2.8), R(350, 82, 500, 170, "#e9e4cf", 2.4, rx=2, vol=False)]
+    f += [T("M360 100 H840", K, 2)]
     for k in range(7):
-        f += PR.peixe(360 + k * 74, 262, 2.1, [SA, VI, SA2, VI, SA, "#7fb0b5", SA][k])
-    # o anzol grande pendurado com uma isca
-    f += [T("M600 134 V200", K, 2.4)] + PR.anzol(600, 214, 3.2) + [P("M582 228 C578 218 590 212 596 222Z", TE, 2, vol=False)]
-    # o celular no balcão com um balão de mensagem e o ponto de alerta
-    f += [{"svg": '<g transform="rotate(-8 790 230)"><rect x="752" y="160" width="80" height="140" rx="12" fill="#3d3a36" stroke="#5a3a26" stroke-width="2.6"/><rect x="760" y="172" width="64" height="114" rx="6" fill="#fbfaf4"/><path d="M766 186 h44 a6 6 0 0 1 6 6 v24 a6 6 0 0 1 -6 6 h-30 l-10 8 v-8 h-4 a6 6 0 0 1 -6 -6 v-24 a6 6 0 0 1 6 -6Z" fill="#f3d9a0" stroke="#5a3a26" stroke-width="1.6"/><path d="M772 198 h32 M772 208 h22" stroke="#8a7a64" stroke-width="2.4"/><circle cx="816" cy="186" r="8" fill="#a6492a" stroke="#5a3a26" stroke-width="1.6"/><path d="M816 181 v6 M816 190 v1" stroke="#fff" stroke-width="2"/></g>', "volume": False}]
-    return f
-
-def l11():  # banca de jornal: jornais pendurados, revistas e a lupa enorme sobre a notícia
-    f = rua(chao=390)
-    f += [R(240, 60, 720, 330, SA, 2.8, rx=4), P("M220 60 L260 20 H940 L980 60Z", SA2, 2.8), R(260, 80, 680, 200, "#e9e4cf", 2.4, rx=2, vol=False)]
-    f += [T("M270 100 H930", K, 2)]
-    for k in range(9):
-        x = 290 + k * 72
-        f += PR.jornal(x, 172, 56, 66, [CR, "#f3d9a0", CR, "#e3eef0", CR, OC, CR, "#f3d9a0", CR][k], [-3, 2, -2, 3, -1, 2, -3, 1, 2][k])
+        x = 380 + k * 72
+        f += PR.jornal(x, 192, 56, 82, [CR, "#f3d9a0", CR, "#e3eef0", CR, "#f6e0d2", CR][k], [-3, 2, -2, 3, -1, 2, -3][k])
         f += [R(x - 4, 100, 8, 12, MA, 1.4, rx=1, vol=False)]
-    f += balcao(240, 960, 290, 100)
-    f += PR.jornal(560, 290, 220, 40, CR, -3)
-    f += [T("M650 250 L720 300", MA2, 16), E(600, 220, 52, 52, VI, K, 4.4), E(600, 220, 44, 44, "#dceef0", None, vol=False),
-          T("M574 206 h44 M574 222 h52 M574 238 h30", TXT, 3.4), T("M566 196 q10 -16 30 -18", "#fbfaf4", 4)]
+    f += [R(330, 260, 540, 100, "#e6d2ac", 2.6, rx=3)]
+    for k in range(5):
+        f += [R(360 + k * 60, 246 - (k % 2) * 6, 50, 30, [TE, OC, SA, CR, TE][k], 2, rx=2)]
+    f += PR.jornal(700, 290, 160, 36, CR, -3)
+    f += [T("M736 238 L800 290", MA2, 16), E(696, 210, 50, 50, VI, K, 4.4), E(696, 210, 42, 42, "#dceef0", None, vol=False),
+          T("M672 196 h44 M672 212 h52 M672 228 h30", TXT, 3.4), T("M664 186 q10 -16 30 -18", "#fbfaf4", 4)]
+    f += jabuti(560, 440, 1.0, -1)
+    f += bemtevi(860, 18, 1.0, -1)
     return f
 
-def l12():  # oficina: o robô de lata grande na bancada, a tela ligada e as ferramentas no painel
-    f = sala()
-    f += [R(60, 50, 280, 200, "#d9b98c", 2.8, rx=4)]
+def l12():  # oficina: o painel de ferramentas, a bancada clara com o robô de lata grande e a tela ligada, engrenagens
+    f = sala("#e6e1d4", chao=330, vp=(600, 160))
+    f += [R(50, 50, 260, 210, "#d9b98c", 2.8, rx=4)] + [E(70 + (k % 9) * 28, 70 + (k // 9) * 28, 2.2, 2.2, MA2) for k in range(63)]
     for k in range(5):
-        f += [T(f"M{90 + k * 52} 80 V{150 + (k % 2) * 30}", MA2 if k % 2 else "#8f887a", 8)]
-    f += [E(110, 210, 18, 18, "none", K, 4), R(180, 196, 80, 20, OC, 2.2, rx=4)]
-    f += [R(380, 300, 520, 26, MA, 2.8, rx=4), R(400, 326, 18, 60, MA2, 2.4, rx=2), R(862, 326, 18, 60, MA2, 2.4, rx=2)]
-    f += [T("M560 112 V80", K, 3.4), E(560, 74, 10, 10, TE, K, 2.6),
-          R(500, 112, 120, 86, "#c9c2b0", 3, rx=16), R(516, 128, 88, 46, "#e6ebe6", 2.4, rx=8, vol=False),
-          E(540, 150, 11, 11, SA2, K, 2), E(580, 150, 11, 11, SA2, K, 2), E(543, 147, 3, 3, "#fff"), E(583, 147, 3, 3, "#fff"),
-          T("M546 186 h28", K, 3), R(486, 140, 14, 30, "#b5ad99", 2.4, rx=4), R(620, 140, 14, 30, "#b5ad99", 2.4, rx=4),
-          R(490, 204, 140, 96, "#c9c2b0", 3, rx=10), R(526, 222, 68, 42, "#4a4540", 2.4, rx=4, vol=False),
-          T("M534 244 L548 232 L560 248 L574 236 L586 244", SA, 3), E(510, 280, 6, 6, OC, K, 1.8), E(610, 280, 6, 6, TE, K, 1.8)]
-    f += [T("M490 220 C462 230 452 256 462 280 M630 220 C660 206 670 186 662 164", "#b5ad99", 14), T("M490 220 C462 230 452 256 462 280 M630 220 C660 206 670 186 662 164", K, 2.4, .6)]
-    f += tela(700, 150, 170, 140, "#4a4540", "#eef3ee") + riscos(724, 186, 110, 4, 16) + [P("M760 290 L770 300 H800 L810 290Z", "#d9cdb1", 2.2, vol=False)]
-    f += vaso(1090, 380, .7)
+        f += [T(f"M{90 + k * 48} 84 V{150 + (k % 2) * 30}", MA2 if k % 2 else "#8f887a", 8)]
+    f += [E(110, 220, 18, 18, "none", K, 4), R(170, 206, 80, 20, OC, 2.2, rx=4)]
+    for (cx, cy, r) in ((930, 120, 50), (1010, 190, 30)):
+        dentes = " ".join(f"M{cx + (r - 4) * __import__('math').cos(a / 6 * 3.1416):.0f} {cy + (r - 4) * __import__('math').sin(a / 6 * 3.1416):.0f} L{cx + (r + 10) * __import__('math').cos(a / 6 * 3.1416):.0f} {cy + (r + 10) * __import__('math').sin(a / 6 * 3.1416):.0f}" for a in range(12))
+        f += [T(dentes, "#b5ad99", 12), E(cx, cy, r, r, "#c9c2b0", K, 2.6, vol=True), E(cx, cy, r * .35, r * .35, "#e6e1d4", K, 2)]
+    f += mesa(360, 840, 300, "#e6d2ac", MA2, 120)
+    f += [T("M520 112 V80", K, 3.4), E(520, 74, 10, 10, TE, K, 2.6),
+          R(460, 112, 120, 86, "#c9c2b0", 3, rx=16), R(476, 128, 88, 46, "#e6ebe6", 2.4, rx=8, vol=False),
+          E(500, 150, 11, 11, SA2, K, 2), E(540, 150, 11, 11, SA2, K, 2), E(503, 147, 3, 3, "#fff"), E(543, 147, 3, 3, "#fff"),
+          T("M506 186 h28", K, 3), R(446, 140, 14, 30, "#b5ad99", 2.4, rx=4), R(580, 140, 14, 30, "#b5ad99", 2.4, rx=4),
+          R(450, 204, 140, 96, "#c9c2b0", 3, rx=10), R(486, 222, 68, 42, "#4a4540", 2.4, rx=4, vol=False),
+          T("M494 244 L508 232 L520 248 L534 236 L546 244", SA, 3), E(470, 280, 6, 6, OC, K, 1.8), E(570, 280, 6, 6, TE, K, 1.8)]
+    f += [T("M450 220 C422 230 412 256 422 280 M590 220 C620 206 630 186 622 164", "#b5ad99", 14), T("M450 220 C422 230 412 256 422 280 M590 220 C620 206 630 186 622 164", K, 2.4, .6)]
+    f += tela(650, 160, 170, 126, "#e9dfc6", "#eef3ee") + riscos(674, 192, 110, 4, 16) + [P("M710 286 L720 300 H750 L760 286Z", "#d9cdb1", 2.2, vol=False)]
+    f += [T("M560 300 C600 330 680 320 720 300", "#3d3a36", 4)]
+    f += quati(220, 450, .85)
     return f
 
 
 LUGARES = {1: l01, 2: l02, 3: l03, 4: l04, 5: l05, 6: l06, 7: l07, 8: l08, 9: l09, 10: l10, 11: l11, 12: l12}
-# a pintura é feita em 1200 x 480 e recortada com zoom (o assunto fica maior e o vazio da parede some)
-RECORTE = (120, 64, 900, 360)
+# a pintura é feita em 1200 x 480 e sai inteira (cada cena já é composta para o quadro)
+RECORTE = (0, 0, 1200, 480)

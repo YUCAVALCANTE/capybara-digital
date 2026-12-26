@@ -55,7 +55,7 @@ export function telaMissao(C, raiz, id) {
     const vistas = lista.slice(0, 2), resto = lista.slice(2);
     const corpo = h('div', { class: 'nota-corpo' }, h('dl', { class: 'nota-termos' }, vistas.map(ficha)),
       resto.length ? h('details', { class: 'nota-mais' }, h('summary', {}, `+${resto.length} ${L(resto.length > 1 ? 'palavras' : 'palavra', resto.length > 1 ? 'words' : 'word')}`), h('dl', { class: 'nota-termos' }, resto.map(ficha))) : null);
-    const caixa = h('details', { class: 'nota-pal' }, h('summary', { class: 'nota-tit aba-papel' }, L('Palavras do caso', 'Words in this case'), h('span', { class: 'nota-n' }, ` · ${lista.length}`)), corpo);
+    const caixa = h('details', { class: 'nota-pal' }, h('summary', { class: 'nota-tit aba-papel' }, h('img', { class: 'nota-jaci', src: 'img/retrato-jaci.webp', alt: '', width: 256, height: 256 }), L('Palavras do caso', 'Words in this case'), h('span', { class: 'nota-n' }, ` · ${lista.length}`)), corpo);
     if (!matchMedia('(max-width: 1020px)').matches) { caixa.open = true; etiquetas.append(caixa); return; }
     // no celular a barra recolhida fica no pé da folha, como na arte aprovada (a folha é montada logo depois desta chamada)
     caixa.classList.add('no-pe');
@@ -160,8 +160,11 @@ export function telaMissao(C, raiz, id) {
     const certezaEl = (ex.tipo !== 'lab') ? h('fieldset', { class: 'certeza' }, h('legend', {}, t('certeza')),
       ...[1, 2, 3].map(n => { const idc = `cz-${n}`; const r = h('input', { type: 'radio', name: 'certeza', id: idc, value: String(n), class: 'visualmente-oculto', onchange: () => { certeza = n; } }); return h('label', { for: idc, class: 'cz' }, r, h('span', {}, t(`certeza${n}`))); })) : null;
     limpar(F.corpo).append(
+      // uma faixa do lugar pintado no alto da folha (no computador) e, quando a pergunta fala do Seu Tonho ou da Jaci, o retrato de quem é
+      h('img', { class: 'faixa-lugar', src: `img/lugar-${String(mundo.numero).padStart(2, '0')}.webp`, alt: '', width: 1200, height: 480 }),
       transf ? h('p', { class: 'kicker' }, t('casoNovo')) : kicker(),
-      rico(ex.enunciado, 'h1', { tabindex: '-1' }),
+      (() => { const txe = tx(ex.enunciado); const q = /Tonho/.test(txe) ? 'tonho' : /Jaci/.test(txe) ? 'jaci' : null;
+        return q ? h('div', { class: 'enunciado-com' }, h('img', { class: 'enunciado-retrato', src: `img/retrato-${q}.webp`, alt: '', width: 256, height: 256 }), rico(ex.enunciado, 'h1', { tabindex: '-1' })) : rico(ex.enunciado, 'h1', { tabindex: '-1' }); })(),
       transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),

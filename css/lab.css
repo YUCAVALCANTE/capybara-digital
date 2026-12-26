@@ -106,7 +106,7 @@
   border: 1.5px solid transparent; border-radius: 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; font: inherit; }
 .arq-bt .lab-ico { grid-row: 1 / span 2; }
 .arq-bt:hover { background: #f3ecdd; }
-.arq-item.sel .arq-bt { background: #d9ebf0; border-color: var(--rio-esc); }
+.arq-item.sel .arq-bt { background: var(--salvia-cl); border-color: var(--salvia-esc); }
 .arq-item.alvo .arq-bt { background: var(--salvia-cl); border-color: var(--salvia-esc); border-style: dashed; }
 .arq-nome { font-weight: 700; font-size: .95rem; overflow-wrap: anywhere; line-height: 1.25; }
 .arq-tipo { display: none; }
@@ -383,16 +383,75 @@
 .lab-metas > summary::after { content: ""; position: absolute; right: 4px; top: 10px; width: 10px; height: 10px; border-right: 2.5px solid var(--terra-txt); border-bottom: 2.5px solid var(--terra-txt); transform: rotate(45deg); translate: 0 -3px; transition: transform .2s; }
 .lab-metas[open] > summary::after { transform: rotate(225deg); translate: 0 3px; }
 .lab-metas-n { font-weight: 400; color: var(--suave); }
-@media (max-width: 760px) { .lab-metas:not([open]) .lab-metas-n { display: block; } }
+
 .lab-metas[open] > summary { margin-bottom: 8px; }
 .lab-metas .lab-metas-tit { margin: 0; }
 @media (max-width: 760px) {
   .lab { display: flex; flex-wrap: wrap; gap: 12px; }
   .lab > * { flex: 1 1 100%; min-width: 0; }
-  .lab > .lab-metas:not([open]), .lab > .nota-pal.no-pe:not([open]) { flex: 1 1 40%; margin: 0; }
+  .lab > .lab-metas, .lab > .nota-pal.no-pe { flex: 1 1 100%; margin: 0; }
   .lab > .nota-pal.no-pe { margin: 0; }
-  .lab-recomecar { font-size: 0 !important; width: 52px; flex: 0 0 52px !important; padding: 0 !important; }
-  .lab-recomecar::before { content: ""; width: 24px; height: 24px; background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.4-5.7'/%3E%3Cpath d='M4 4v4h4'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.4-5.7'/%3E%3Cpath d='M4 4v4h4'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+}
+
+/* ---------- rodada 3: menos molduras, aparelhos com a estrutura dos de verdade ---------- */
+.lab-tela-pc { padding: 0; border: 0; background: none; box-shadow: none; }
+.lab-tela-pc::after { display: none; }
+.lab-janela { box-shadow: var(--sombra); }
+/* arquivos: barra lateral + grade de ícones grandes */
+.arq-corpo { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 300px; }
+.arq-lado { border-right: 1.5px solid rgba(90, 58, 38, .4); background: var(--grao) 0 0 / 384px, #f3ead8; padding: 10px 8px; }
+.arq-lado ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.arq-lado-lix { margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(90, 58, 38, .35); }
+.arq-lugar { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; font: 600 1rem var(--sans); color: var(--tinta); text-align: left; cursor: pointer; }
+.arq-lugar:hover { background: rgba(143, 183, 154, .25); }
+.arq-lugar.atual { background: var(--salvia-cl); box-shadow: inset 4px 0 0 var(--salvia-esc); font-weight: 700; }
+.ico-computador { width: 26px; height: 22px; }
+.ico-computador::before { border: 0; border-radius: 0; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 20h8M12 16v4'/%3E%3C/svg%3E"); }
+.ico-computador::after { display: none; }
+.arq-principal { min-width: 0; }
+.arq-lista { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; padding: 12px; align-content: start; }
+.arq-lista > .arq-item { display: block; }
+.arq-lista > .arq-item > .arq-bt { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px; padding: 10px 6px 8px; border-radius: 12px; border: 2px solid transparent; background: none; }
+.arq-lista > .arq-item > .arq-bt:hover { background: rgba(143, 183, 154, .2); }
+.arq-lista > .arq-item.sel > .arq-bt { background: var(--salvia-cl); border-color: var(--salvia-esc); }
+.arq-lista > .arq-item .lab-ico { transform: scale(1.65); margin: 14px 0 12px; }
+.arq-lista > .arq-item .ico-pasta { width: 34px; height: 30px; }
+.arq-lista > .arq-item .arq-tipo { display: none; }
+.arq-lista > .arq-item .arq-nome { overflow-wrap: anywhere; font-weight: 600; }
+.arq-lista > .arq-vazio { grid-column: 1 / -1; }
+/* botões indisponíveis: legíveis (contraste) e, no celular, só aparecem quando há algo escolhido */
+.lab-btn[disabled] { color: #6f5d4e; border-color: #a8927c; background: #f1e8d8; box-shadow: none; opacity: 1; }
+/* e-mail: pastas numa lista lateral contínua, a escolhida destacada, como no Gmail */
+.mail-pastas { gap: 2px !important; }
+.mail-pastas ul { gap: 2px; }
+.mail-pastas li .lab-btn:not(.forte) { width: 100%; justify-content: flex-start; border: 0; border-radius: 0 999px 999px 0; box-shadow: none; background: none; font-weight: 600; }
+.mail-pastas li .lab-btn:not(.forte)[aria-pressed="true"], .mail-pastas li .lab-btn.atual { background: var(--salvia-cl); box-shadow: inset 4px 0 0 var(--salvia-esc); font-weight: 700; }
+.mail-pastas .lab-btn.forte { margin-bottom: 10px; border-radius: 16px; }
+/* ação principal do aparelho em sálvia escura; alerta em terracota clara com borda desenhada */
+.lab-btn.forte { background: var(--grao) 0 0 / 384px, var(--salvia-esc) !important; color: #fff; }
+.nav-aviso.alerta, .nav-aviso.perigo { background: var(--grao) 0 0 / 384px, var(--terra-cl); border: 2px solid var(--lapis); border-left: 6px solid var(--terra-esc); border-radius: 6px 10px 7px 11px / 10px 6px 11px 7px; }
+@media (max-width: 760px) {
+  .arq-corpo { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .arq-lado { border-right: 0; border-bottom: 1.5px solid rgba(90, 58, 38, .4); padding: 6px; overflow-x: auto; }
+  .arq-lado ul { display: flex; gap: 4px; width: max-content; }
+  .arq-lado-lix { margin: 0; padding: 0 0 0 6px; border-top: 0; border-left: 1.5px dashed rgba(90, 58, 38, .35); }
+  .arq-lugar { min-height: 42px; padding: 4px 10px; white-space: nowrap; }
+  .arq-lista { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); padding: 8px; }
+  .arq-ferr .lab-btn[disabled] { display: none; }
+  .arq-ferr:not(:has(.lab-btn:not([disabled]), input)) { display: none; }
+  .arq-barra { flex-wrap: nowrap; }
+  .arq-barra .arq-caminho { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+  .arq-busca { width: 44px; min-width: 44px; padding-left: 36px !important; color: transparent; transition: width .2s;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a3a26' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E") 10px center / 22px no-repeat, #fffdf6 !important; }
+  .arq-busca::placeholder { color: transparent; }
+  .arq-busca:focus, .arq-busca:not(:placeholder-shown) { width: 100%; min-width: 0; color: inherit; flex: 1 1 100%; }
+  .arq-barra:has(.arq-busca:focus, .arq-busca:not(:placeholder-shown)) { flex-wrap: wrap; }
+  .mail-pastas ul { display: flex; flex-wrap: nowrap; overflow-x: auto; }
+  .mail-pastas li .lab-btn:not(.forte) { white-space: nowrap; border-radius: 999px; }
+}
+@media (max-width: 760px) {
+  .arq-caminho ol { flex-wrap: nowrap; white-space: nowrap; padding: 4px 10px; }
+  .arq-barra > .lab-btn:first-child { white-space: nowrap; padding: 0 10px; }
 }

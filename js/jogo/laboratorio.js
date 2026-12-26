@@ -231,11 +231,18 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
       permite.has('apagar') && btn(L('Apagar', 'Delete'), () => disparar({ a: 'apagar', id: sel, via: 'botao' }), { disabled: !sel, 'data-k': 'b-apa' }),
       permite.has('compactar') && btn(L('Compactar…', 'Compress…'), () => { ui.painel = { tipo: 'zip' }; disparar({ a: 'menu', via: 'zip' }, { foco: 'painel' }); }, { 'data-k': 'b-zip' }),
       permite.has('desfazer') && btn(L('Desfazer', 'Undo'), () => disparar({ a: 'desfazer', via: 'botao' }), { 'data-k': 'b-des' }),
-      permite.has('lixeira') && btn(h('span', {}, ico('lixeira'), L(`Lixeira (${e.lixeira.length})`, `Bin (${e.lixeira.length})`)), () => { ui.lixeira = !ui.lixeira; disparar({ a: 'menu', via: 'lixeira' }, { foco: 'sair-lixeira' }); }, { 'data-k': 'b-lix', 'aria-pressed': String(!!ui.lixeira) }),
       permite.has('extensoes') && h('span', { class: 'lab-check-linha' }, h('input', { type: 'checkbox', id: chk, checked: e.extensoes, 'data-k': 'ext', onchange: ev => disparar({ a: 'extensoes', v: ev.target.checked }) }), h('label', { for: chk }, L('Mostrar extensões', 'Show extensions')))),
+    // barra lateral como no Windows: os lugares principais e a lixeira, sempre à mão
+    h('div', { class: 'arq-corpo' },
+    h('nav', { class: 'arq-lado', 'aria-label': L('Lugares', 'Places') }, h('ul', {},
+      [e.raiz, ...e.raiz.filhos.filter(n => n.filhos)].map(n => h('li', {}, h('button', { type: 'button', class: `arq-lugar${!ui.lixeira && pasta.id === n.id ? ' atual' : ''}`, 'aria-current': !ui.lixeira && pasta.id === n.id ? 'location' : null,
+        onclick: () => { ui.lixeira = false; disparar({ a: 'abrir', id: n.id, via: 'lado' }); } }, ico(n.id === 'raiz' ? 'computador' : 'pasta'), h('span', {}, tx(n.nome))))),
+      permite.has('lixeira') ? h('li', { class: 'arq-lado-lix' }, h('button', { type: 'button', class: `arq-lugar${ui.lixeira ? ' atual' : ''}`, 'data-k': 'b-lix', 'aria-pressed': String(!!ui.lixeira),
+        onclick: () => { ui.lixeira = !ui.lixeira; disparar({ a: 'menu', via: 'lixeira' }, { foco: 'sair-lixeira' }); } }, ico('lixeira'), h('span', {}, L(`Lixeira (${e.lixeira.length})`, `Bin (${e.lixeira.length})`)))) : null)),
+    h('div', { class: 'arq-principal' },
     painel, lixeira || h('ul', { class: 'arq-lista', 'data-k': 'lista', tabindex: '-1', 'aria-label': L('Conteúdo da pasta', 'Folder contents'),
       ondragover: ev => ev.preventDefault() }, itens.length ? itens.map(linha) : h('li', { class: 'arq-vazio' }, e.busca ? L('Nada com esse nome.', 'Nothing with that name.') : L('Pasta vazia.', 'Empty folder.'))),
-    visor,
+    visor)),
     e.area ? h('p', { class: 'lab-ajuda arq-area' }, L(`Na área de transferência: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'recortado' : 'copiado'}). Ctrl+V cola na pasta aberta.`, `On the clipboard: ${tx(A.no(e, e.area.id)?.n.nome || '')} (${e.area.modo === 'mover' ? 'cut' : 'copied'}). Ctrl+V pastes into the open folder.`)) : null,
     e.area && permite.has('colar') ? btn(L('Colar aqui', 'Paste here'), () => disparar({ a: 'colar', via: 'botao' }), { 'data-k': 'b-colar' }) : null);
 }
