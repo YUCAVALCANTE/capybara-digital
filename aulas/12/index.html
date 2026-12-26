@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Uso básico e crítico de IA: aula aberta de informática básica · Capybara.digital</title>
+<meta name="description" content="Mundo 12 do Capybara.digital: Usar IA no dia a dia sabendo que ela pode errar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/capybara-digital/aulas/12/">
+<meta name="theme-color" content="#f3efe4">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="../../fontes/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Uso básico e crítico de IA: aula aberta de informática básica · Capybara.digital">
+<meta property="og:description" content="Mundo 12 do Capybara.digital: Usar IA no dia a dia sabendo que ela pode errar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/capybara-digital/aulas/12/">
+<meta property="og:image" content="https://yucavalcante.com/capybara-digital/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=16">
+<link rel="stylesheet" href="../../css/aula.css?v=4">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Uso básico e crítico de IA",
+  "description": "Mundo 12 do Capybara.digital: Usar IA no dia a dia sabendo que ela pode errar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.",
+  "url": "https://yucavalcante.com/capybara-digital/aulas/12/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Assistente de IA",
+   "Alucinação",
+   "Conferir na fonte",
+   "Pedido (prompt)",
+   "Contexto",
+   "Refinar",
+   "Voz clonada",
+   "Deepfake",
+   "Palavra-código"
+  ],
+  "image": "https://yucavalcante.com/capybara-digital/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Capybara.digital · Curso de informática básica grátis",
+   "url": "https://yucavalcante.com/capybara-digital/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Capybara.digital",
+    "item": "https://yucavalcante.com/capybara-digital/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Uso básico e crítico de IA",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/12/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="../../">Capybara<b>.digital</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn couro mini" lang="en" href="../../ementa/?lang=en" aria-label="English: course syllabus">English</a><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Capybara.digital</a> › <a href="../">Aulas</a> › Mundo 12</nav>
+  <img class="aula-cena" src="../../img/lugar-12.webp" alt="" width="1200" height="480">
+  <header class="aula-topo">
+    <p class="kicker">Aula aberta · Mundo 12 · IA</p>
+    <h1>Uso básico e crítico de IA</h1>
+    <p class="sub">Ao final, você sabe usar IA no dia a dia sabendo que ela pode errar.</p>
+    <p><a class="btn ouro" href="../../#/mundo/12">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 12.1</p>
+      <h2 id="c0">O que é um assistente de IA</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-capybara.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Capybara, a guia</span> A neta deu ao Seu Tonho um aplicativo de inteligência artificial: “é só perguntar, vô”. Ele perguntou quando vence o IPTU e recebeu uma resposta bonita, cheia de certeza. A Capybara leu junto e sorriu: “Bem escrita, é. Agora vamos ver se está certa.”</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Um assistente de IA (um “chatbot”) aprendeu com uma quantidade enorme de textos a <strong>prever a próxima palavra</strong>. Por isso escreve muito bem e responde quase tudo. Mas ele não “sabe” as coisas como uma pessoa sabe:</p>
+      <ul class="lista-ideia"><li>Ele pode <strong>errar com toda a confiança</strong>: inventar uma data, um número, até uma lei. Isso tem nome: <strong>alucinação</strong>.</li><li>Ele pode estar <strong>desatualizado</strong>: aprendeu até certa data.</li><li>Muitos já <strong>pesquisam na internet</strong> e mostram links. Ajuda, mas não resolve: ele ainda pode resumir errado ou citar uma fonte que não diz aquilo. <strong>Abra a fonte.</strong></li></ul>
+      <p>Ótimo para: escrever um rascunho, explicar com outras palavras, dar ideias, resumir um texto que você mesmo colou. Perigoso para: datas, valores, regras, saúde, dinheiro e direitos, sem conferir. A responsabilidade pelo que você faz com a resposta é sua.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Assistente de IA</dt><dd>Programa que conversa por texto ou voz e escreve respostas prevendo palavras.</dd></div>
+          <div><dt>Alucinação</dt><dd>Quando a IA inventa uma informação e a apresenta como se fosse verdade.</dd></div>
+          <div><dt>Conferir na fonte</dt><dd>Abrir o documento ou site original e ver se ele diz mesmo o que a resposta afirma.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> A IA <strong>prevê palavras</strong>: escreve bem e pode <strong>errar com confiança</strong>. Datas, valores, saúde e direitos: <strong>abra a fonte</strong> antes de agir.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">What an AI assistant is. AI <strong>predicts words</strong>: it writes well and can <strong>be wrong with confidence</strong>. Dates, amounts, health and rights: <strong>open the source</strong> before acting.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 12.2</p>
+      <h2 id="c1">Pedir bem</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> A associação de moradores precisa avisar sobre a reunião da reforma da praça, e a Jaci quer que o Seu Tonho escreva o aviso com a ajuda da IA. Ele digitou “faz um texto aí” e recebeu três parágrafos que não diziam nem o dia. “O problema não foi a máquina”, disse a Jaci. “Foi o pedido.”</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>A IA não lê pensamento: ela trabalha com o que você escreve. Um bom pedido costuma ter quatro peças:</p>
+      <ul class="lista-ideia"><li><strong>Tarefa</strong>: o que você quer (um aviso, um resumo, uma lista).</li><li><strong>Contexto</strong>: os fatos que ela não tem como saber (dia, hora, lugar, assunto).</li><li><strong>Formato</strong>: tamanho e jeito (até 5 linhas, em tópicos, com a data em destaque).</li><li><strong>Público</strong>: para quem é (vizinhos idosos, criança, uma empresa), o que muda as palavras.</li></ul>
+      <p>Depois, <strong>revise</strong>: confira se os fatos que você deu voltaram iguais (a IA às vezes troca um número) e peça ajustes (“mais curto”, “tire a gíria”). Refazer o pedido é normal: é assim que se usa. E nunca coloque no pedido o que não diria a um desconhecido: CPF, senha, dados de saúde, documentos de outras pessoas.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Pedido (prompt)</dt><dd>O texto que você escreve para a IA: quanto mais claro, melhor a resposta.</dd></div>
+          <div><dt>Contexto</dt><dd>Os fatos que só você sabe e que a IA precisa para acertar.</dd></div>
+          <div><dt>Refinar</dt><dd>Pedir ajustes depois da primeira resposta: mais curto, mais simples, outro tom.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Pedido bom = <strong>tarefa + contexto + formato + público</strong>. Depois <strong>revise</strong> os fatos e peça ajustes. Dado sensível <strong>não entra</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Asking well. A good request = <strong>task + context + format + audience</strong>. Then <strong>review</strong> the facts and ask for tweaks. Sensitive data <strong>stays out</strong>.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 12.3</p>
+      <h2 id="c2">Conferir e proteger</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> Último desafio da jornada. A Dona Lurdes quer pedir a tarifa social de água e pediu ajuda à IA. Antes de enviar, ia colar o CPF e a conta de luz inteira no pedido. E, na mesma semana, uma vizinha recebeu um áudio com a voz do neto pedindo Pix. A Jaci juntou as duas histórias: “A IA ajuda muito. Também ajuda o golpista. Hoje você mostra que sabe usar, conferir e se proteger.”</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Três cuidados fecham a jornada:</p>
+      <ul class="lista-ideia"><li><strong>Proteja seus dados</strong>: o que você escreve para a IA fica guardado na empresa por um tempo, e muitas usam as conversas para treinar o sistema (às vezes com pessoas revisando trechos), a não ser que você desligue isso nos ajustes. Nada de CPF, senha, número de cartão, exames, documento de outra pessoa. Para pedir ajuda, descreva o caso sem os números (“tenho renda de um salário mínimo”).</li><li><strong>Confira tudo que vira ação</strong>: a IA pode citar uma lei que não existe, um valor errado, um site que não diz aquilo. Se você vai pedir, pagar ou decidir alguma coisa, abra a fonte oficial.</li><li><strong>Desconfie de voz e vídeo</strong>: hoje se <strong>clona a voz</strong> de alguém com poucos segundos de áudio de rede social, e se faz vídeo falso (<strong>deepfake</strong>). Pedido de dinheiro com pressa, mesmo na voz de quem você ama, se confirma <strong>ligando de volta</strong> para o número salvo. Combine com a família uma <strong>palavra-código</strong>: quem pede ajuda de verdade sabe a palavra.</li></ul>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Voz clonada</dt><dd>Áudio falso que imita a voz de alguém, feito com IA a partir de gravações curtas.</dd></div>
+          <div><dt>Deepfake</dt><dd>Vídeo ou foto falsos feitos com IA, que mostram alguém fazendo ou dizendo o que nunca fez.</dd></div>
+          <div><dt>Palavra-código</dt><dd>Palavra combinada com a família para confirmar que um pedido urgente é de verdade.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Para a IA: <strong>contexto sim, dados pessoais não</strong>. O que vira ação, <strong>confira na fonte</strong>. Voz ou vídeo pedindo dinheiro: <strong>ligue de volta</strong> e use a <strong>palavra-código</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Check and protect. For AI: <strong>context yes, personal data no</strong>. What becomes action, <strong>check the source</strong>. Voice or video asking for money: <strong>call back</strong> and use the <strong>code word</strong>.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../11/">‹ Mundo 11</a> <a href="../../#/projeto">Projeto final ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Capybara.digital faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. A vila de Igará, seus moradores, sites e endereços são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/capybara-digital/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/capybara-digital.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/capybara-digital">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

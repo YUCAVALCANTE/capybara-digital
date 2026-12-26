@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Planilhas básicas: aula aberta de informática básica · Capybara.digital</title>
+<meta name="description" content="Mundo 06 do Capybara.digital: Usar planilhas para listas e contas simples. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/capybara-digital/aulas/06/">
+<meta name="theme-color" content="#f3efe4">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="../../fontes/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Planilhas básicas: aula aberta de informática básica · Capybara.digital">
+<meta property="og:description" content="Mundo 06 do Capybara.digital: Usar planilhas para listas e contas simples. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/capybara-digital/aulas/06/">
+<meta property="og:image" content="https://yucavalcante.com/capybara-digital/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=16">
+<link rel="stylesheet" href="../../css/aula.css?v=4">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Planilhas básicas",
+  "description": "Mundo 06 do Capybara.digital: Usar planilhas para listas e contas simples. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.",
+  "url": "https://yucavalcante.com/capybara-digital/aulas/06/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Célula",
+   "Fórmula",
+   "Intervalo",
+   "Referência relativa",
+   "Referência absoluta",
+   "Preencher para baixo",
+   "Número como texto",
+   "#DIV/0!",
+   "Ordenar"
+  ],
+  "image": "https://yucavalcante.com/capybara-digital/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Capybara.digital · Curso de informática básica grátis",
+   "url": "https://yucavalcante.com/capybara-digital/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Capybara.digital",
+    "item": "https://yucavalcante.com/capybara-digital/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Planilhas básicas",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/06/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="../../">Capybara<b>.digital</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn couro mini" lang="en" href="../../ementa/?lang=en" aria-label="English: course syllabus">English</a><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Capybara.digital</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <img class="aula-cena" src="../../img/lugar-06.webp" alt="" width="1200" height="480">
+  <header class="aula-topo">
+    <p class="kicker">Aula aberta · Mundo 06 · Planilhas</p>
+    <h1>Planilhas básicas</h1>
+    <p class="sub">Ao final, você sabe usar planilhas para listas e contas simples.</p>
+    <p><a class="btn ouro" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 06.1</p>
+      <h2 id="c0">Células, linhas e colunas</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-capybara.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Capybara, a guia</span> O Seu Tonho anota as contas do mês num caderno e soma na calculadora, e todo mês a soma dá diferente. A Capybara abriu uma planilha no computador do telecentro: “a gente escreve uma vez como se faz a conta, e ela refaz sozinha sempre que um número mudar”.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Uma planilha é uma grade. As <strong>colunas</strong> têm letras (A, B, C), as <strong>linhas</strong> têm números (1, 2, 3), e cada quadradinho é uma <strong>célula</strong>, com um endereço: <strong>B3</strong> é a coluna B, linha 3.</p>
+      <ul class="lista-ideia"><li>Numa célula vai um <strong>valor</strong> (um texto como “Luz” ou um número como 132,40) ou uma <strong>fórmula</strong>.</li><li>Fórmula sempre começa com <strong>=</strong>. <code>=B2+B3</code> soma o que está em B2 e B3. Se B2 mudar, o resultado muda sozinho.</li><li><strong>Intervalo</strong> é um pedaço da grade: <code>B2:B5</code> quer dizer “de B2 até B5”.</li><li><code>=SOMA(B2:B5)</code> soma o intervalo inteiro. (Em inglês, a função se chama SUM; no Brasil, as planilhas usam SOMA e separam com ponto e vírgula.)</li></ul>
+      <p>A regra de ouro: na fórmula, use o <strong>endereço</strong> da célula, não o número digitado. <code>=132,40+58,90</code> dá a conta certa hoje e errada no mês que vem.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Célula</dt><dd>Cada quadradinho da planilha, com endereço de coluna e linha, como B3.</dd></div>
+          <div><dt>Fórmula</dt><dd>Conta escrita na célula, começando com =, que se refaz quando os números mudam.</dd></div>
+          <div><dt>Intervalo</dt><dd>Um pedaço da grade, como B2:B5 (de B2 até B5).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Endereço é <strong>coluna + linha</strong> (B3). Fórmula começa com <strong>=</strong> e usa <strong>endereços</strong>, não números digitados: aí ela se refaz sozinha.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Cells, rows and columns. An address is <strong>column + row</strong> (B3). A formula starts with <strong>=</strong> and uses <strong>addresses</strong>, not typed numbers: then it redoes itself.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 06.2</p>
+      <h2 id="c1">Copiar a fórmula para baixo</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> A Dona Cida vende pastel, caldo de cana e bolo na feira de Igará e pediu ajuda para fazer a conta do dia: preço vezes quantidade de cada produto, e depois os 10% que ela paga à associação pela barraca. A Jaci montou a planilha; falta ensinar a planilha a fazer a conta de cada linha sem digitar quatro fórmulas.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Quando várias linhas fazem a mesma conta, escreva a fórmula <strong>uma vez</strong> e <strong>copie para baixo</strong> (o “preencher para baixo”, ou arrastar a alcinha do canto da célula).</p>
+      <ul class="lista-ideia"><li>A planilha <strong>ajusta os endereços</strong> ao copiar: <code>=B2*C2</code> na linha 2 vira <code>=B3*C3</code> na linha 3. Isso se chama <strong>referência relativa</strong>: “a célula duas colunas à esquerda, na minha linha”.</li><li>Às vezes um endereço <strong>não pode andar</strong>, como a taxa que fica numa célula só. Aí se usa o <strong>cifrão</strong>: <code>$B$8</code> quer dizer “sempre B8”. É a <strong>referência absoluta</strong>.</li><li>Porcentagem: 10% é o mesmo que 0,1. <code>=D2*10%</code> dá dez por cento de D2.</li><li><code>=MÉDIA(D2:D5)</code> dá a média do intervalo; <code>=MÁXIMO</code> e <code>=MÍNIMO</code>, o maior e o menor.</li></ul>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Referência relativa</dt><dd>Endereço que muda ao copiar a fórmula, acompanhando a linha (B2 vira B3).</dd></div>
+          <div><dt>Referência absoluta</dt><dd>Endereço com cifrão, como $B$8, que não muda ao copiar.</dd></div>
+          <div><dt>Preencher para baixo</dt><dd>Copiar a fórmula de uma célula para as de baixo, ajustando os endereços.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Escreva a fórmula <strong>uma vez</strong> e <strong>copie para baixo</strong>: os endereços relativos acompanham a linha. O que não pode andar leva <strong>cifrão</strong> ($B$8).</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Copying the formula down. Write the formula <strong>once</strong> and <strong>copy it down</strong>: relative addresses follow the row. Whatever mustn&#x27;t move gets <strong>dollar signs</strong> ($B$8).</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 06.3</p>
+      <h2 id="c2">O caixa da venda</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> A Dona Cida voltou: a planilha de vendas da semana mostra um total que não bate com o dinheiro da caixinha, a média por dia aparece como <code>#DIV/0!</code> e ela quer um gráfico para mostrar na reunião da associação. A Jaci deixou o desafio inteiro com você, e só vai perguntar no fim: como você sabe que agora está certo?</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Erros de planilha têm cara conhecida:</p>
+      <ul class="lista-ideia"><li><strong>Número guardado como texto:</strong> fica encostado à esquerda (número de verdade encosta à direita) e às vezes tem um triângulo verde no canto. Acontece com dado copiado de outro lugar ou digitado com apóstrofo. A SOMA <strong>pula</strong> esse número, e o total fica menor, sem aviso. Corrige-se redigitando o número ou convertendo.</li><li><strong>#DIV/0!:</strong> a fórmula dividiu por zero ou por uma célula vazia. Preencha o divisor.</li><li><strong>#NOME?:</strong> nome de função escrito errado (SOMA com dois M, por exemplo). <strong>#VALOR!:</strong> conta com texto no meio.</li><li><strong>Ordenar</strong> a tabela por uma coluna (do maior para o menor) mostra o que mais vende. Ordene a tabela <strong>inteira</strong>, não só uma coluna, para cada produto continuar com o seu valor.</li><li><strong>Gráfico:</strong> colunas para <strong>comparar</strong> categorias; linha para <strong>mudança no tempo</strong>; pizza para <strong>partes de um todo</strong>, com poucas fatias.</li></ul>
+      <p>Para saber que está certo, confira com uma <strong>conta de controle</strong>: some na mão um pedaço, ou compare com o dinheiro da caixinha.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Número como texto</dt><dd>Número que a planilha tratou como palavra: a SOMA não conta.</dd></div>
+          <div><dt>#DIV/0!</dt><dd>Erro de divisão por zero ou por célula vazia.</dd></div>
+          <div><dt>Ordenar</dt><dd>Reorganizar as linhas da tabela pela ordem de uma coluna.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Total que não bate: procure <strong>número como texto</strong>. <code>#DIV/0!</code>: preencha o divisor. Ordene a <strong>tabela inteira</strong>. Confira com uma <strong>conta de controle</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The stall&#x27;s till. A total that doesn&#x27;t match: look for <strong>numbers stored as text</strong>. <code>#DIV/0!</code>: fill in the divisor. Sort the <strong>whole table</strong>. Check with a <strong>control sum</strong>.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 05</a> <a href="../07/">Mundo 07 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Capybara.digital faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. A vila de Igará, seus moradores, sites e endereços são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/capybara-digital/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/capybara-digital.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/capybara-digital">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -6,7 +6,7 @@
  "slogan": "Everyone belongs in the digital world.",
  "num": 31,
  "linha": "Code Fauna Studio",
- "versao_css": 3,
+ "versao_css": 6,
  "esquema": "light",
  "cores": {
   "fundo": "#f3efe4"
@@ -20,8 +20,8 @@
    "en": "Free basic computer skills course, from scratch · Capybara.digital"
   },
   "desc": {
-   "pt": "Curso grátis de inclusão digital e informática básica, jogando: 12 mundos de computador e celular, arquivos, internet, e-mail, documentos, planilhas, senhas, serviços públicos digitais, golpes e uso de IA. Em breve, em português e inglês.",
-   "en": "Free digital inclusion and basic computer skills course, played as a game: 12 worlds of computers and phones, files, the internet, email, documents, spreadsheets, passwords, digital public services, scams and using AI. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de inclusão digital e informática básica, jogando: 12 mundos de computador e celular, arquivos, internet, e-mail, documentos, planilhas, senhas, serviços públicos digitais, golpes e uso de IA. Em português e inglês.",
+   "en": "Free digital inclusion and basic computer skills course, played as a game: 12 worlds of computers and phones, files, the internet, email, documents, spreadsheets, passwords, digital public services, scams and using AI. In Portuguese and English."
   },
   "ensina": [
    "informática básica",
@@ -575,8 +575,8 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz quatro mundos com tutoriais em passos curtos e modo de leitura simples, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings four worlds with short-step tutorials and a plain-reading mode, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+   "pt": "São 12 mundos com passos curtos, nove aparelhos simulados para praticar sem risco, modo de leitura simples, revisão espaçada e feedback em português e inglês. Quem nunca usou um computador pode começar por estes quatro:",
+   "en": "There are 12 worlds with short steps, nine simulated devices to practise without risk, a plain-reading mode, spaced review and feedback in Portuguese and English. If you have never used a computer, start with these four:"
   },
   "mundos": [
    "Start",
