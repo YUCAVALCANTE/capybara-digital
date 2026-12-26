@@ -467,7 +467,7 @@ pagina = f'''<!doctype html>
     <div class="wrap">
       <h2><small>{T(L("Ciclo de jogo", "Game loop"))}</small>{T(L("Como funciona uma missão", "How a mission works"))}</h2>
       <div class="ciclo-wrap">{ciclo_svg}<ol class="ciclo" style="--passos:{nc}">{ciclo_html}</ol></div>
-      {T(L("Esse é o caminho do raciocínio, não um número fixo de telas: no jogo, cada passo pode ser uma pergunta ou a bancada, onde você escreve testes que rodam de verdade. Por isso uma missão tem de 4 a 7 passos, e a barra de cima mostra quantos são.", "This is the path of the reasoning, not a fixed number of screens: in the game each step can be a question or the bench, where you write tests that really run. That's why a mission has 4 to 7 steps, and the top bar shows how many."), "p", "ciclo-nota")}
+      {T(L("Esse é o caminho do raciocínio, não um número fixo de telas: no jogo, cada passo pode ser uma pergunta ou um aparelho simulado, onde você faz a tarefa de verdade, sem risco. Por isso uma missão tem 5 ou 6 passos, e a barra de cima mostra quantos são.", "This is the path of the reasoning, not a fixed number of screens: in the game each step can be a question or a simulated device, where you really do the task, with no risk. That's why a mission has 5 or 6 steps, and the top bar shows how many."), "p", "ciclo-nota")}
 {missao_html}
     </div>
   </section>
