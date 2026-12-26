@@ -1,7 +1,7 @@
 name: Testes
 
 # Roda a cada envio e a cada pull request: confere se os arquivos gerados estão em dia com o conteúdo, a sintaxe do
-# JavaScript e testa o jogo no Chromium: joga as 24 missões (as bancadas rodam os testes de verdade contra o código, os defeitos e os mutantes), o projeto final e o certificado, a conta com o Supabase
+# JavaScript e testa o jogo no Chromium: joga as 36 missões (os laboratórios de aparelhos simulados são resolvidos com as soluções do conteúdo), o projeto final e o certificado, a conta com o Supabase
 # simulado e a auditoria de acessibilidade (axe, WCAG 2.2 AA) em todas as telas, no computador, no iPhone e em 320 px.
 on:
   push:
@@ -32,10 +32,10 @@ jobs:
       - name: Manifest, ruleset e conteúdo são JSON válido
         run: |
           python3 -m json.tool manifest.webmanifest > /dev/null
-          python3 -m json.tool docs/github/ruleset-gecko-test.json > /dev/null
+          python3 -m json.tool docs/github/ruleset-capybara-digital.json > /dev/null
           python3 -m json.tool conteudo/jogo.json > /dev/null
-      - name: Bancadas (o texto inicial não cumpre a meta e a solução cumpre; comparadores e propriedades)
-        run: node testes/bancada.mjs
+      - name: Laboratórios (o cenário inicial não cumpre as metas e a solução cumpre; motor dos aparelhos)
+        run: node testes/laboratorio.mjs
       - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
         # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
         # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.

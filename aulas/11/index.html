@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Desinformação e fontes: aula aberta de informática básica · Capybara.digital</title>
+<meta name="description" content="Mundo 11 do Capybara.digital: Checar notícias e fontes antes de acreditar ou compartilhar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/capybara-digital/aulas/11/">
+<meta name="theme-color" content="#f3efe4">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="../../fontes/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Desinformação e fontes: aula aberta de informática básica · Capybara.digital">
+<meta property="og:description" content="Mundo 11 do Capybara.digital: Checar notícias e fontes antes de acreditar ou compartilhar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/capybara-digital/aulas/11/">
+<meta property="og:image" content="https://yucavalcante.com/capybara-digital/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=13">
+<link rel="stylesheet" href="../../css/aula.css?v=3">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Desinformação e fontes",
+  "description": "Mundo 11 do Capybara.digital: Checar notícias e fontes antes de acreditar ou compartilhar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.",
+  "url": "https://yucavalcante.com/capybara-digital/aulas/11/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Desinformação",
+   "Sátira",
+   "Fonte",
+   "Leitura lateral",
+   "Busca reversa de imagem",
+   "Contexto",
+   "Fonte primária",
+   "Agência de checagem",
+   "site:"
+  ],
+  "image": "https://yucavalcante.com/capybara-digital/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Capybara.digital · Curso de informática básica grátis",
+   "url": "https://yucavalcante.com/capybara-digital/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Capybara.digital",
+    "item": "https://yucavalcante.com/capybara-digital/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Desinformação e fontes",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/11/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="../../">Capybara<b>.digital</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn couro mini" lang="en" href="../../ementa/?lang=en" aria-label="English: course syllabus">English</a><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Capybara.digital</a> › <a href="../">Aulas</a> › Mundo 11</nav>
+  <img class="aula-cena" src="../../img/lugar-11.webp" alt="" width="1200" height="480">
+  <header class="aula-topo">
+    <p class="kicker">Aula aberta · Mundo 11 · Checar</p>
+    <h1>Desinformação e fontes</h1>
+    <p class="sub">Ao final, você sabe checar notícias e fontes antes de acreditar ou compartilhar.</p>
+    <p><a class="btn ouro" href="../../#/mundo/11">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 11.1</p>
+      <h2 id="c0">Corrente no grupo da família</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-tonho.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Seu Tonho, aprendiz</span> No grupo “Família Lima”, a Tia Cida mandou: “URGENTE!!! A água de Igará vai ser cortada por 30 dias. COMPARTILHE!!!”. O Seu Tonho já ia encher a caixa d&#x27;água e repassar para todo mundo. Parou, olhou para a Capybara e perguntou devagar: “Isso é verdade?”. Boa pergunta. É por ela que se começa.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Nem toda informação errada é igual:</p>
+      <ul class="lista-ideia"><li><strong>Desinformação</strong>: feita de propósito para enganar, assustar ou ganhar dinheiro e cliques.</li><li><strong>Erro</strong>: alguém se enganou ou repassou sem conferir, sem má intenção.</li><li><strong>Sátira</strong>: piada que imita notícia; o problema começa quando circula sem a pessoa saber que é piada.</li></ul>
+      <p>Sinais que pedem uma pausa: <strong>alarme</strong> (letra maiúscula, muitos pontos de exclamação), <strong>pedido para compartilhar</strong> “antes que apaguem”, <strong>fonte vaga</strong> (“um amigo que trabalha lá”), <strong>link</strong> para site desconhecido, ausência de data. Quanto mais forte a emoção que a mensagem provoca, mais vale <strong>parar</strong> antes de repassar. E dá para responder com gentileza, sem humilhar ninguém: “procurei e não achei; vamos esperar a fonte oficial?”.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Desinformação</dt><dd>Informação falsa espalhada de propósito.</dd></div>
+          <div><dt>Sátira</dt><dd>Texto de humor que imita notícia; não é para ser levado a sério.</dd></div>
+          <div><dt>Fonte</dt><dd>Quem disse, com nome e endereço: um órgão, um jornal, um documento.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Emoção forte + fonte vaga + “compartilhe já” = <strong>pare antes de repassar</strong>. Corrija com gentileza: conte o que procurou.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Chain message in the family group. Strong emotion + vague source + “share now” = <strong>stop before passing it on</strong>. Correct kindly: say what you looked for.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 11.2</p>
+      <h2 id="c1">De onde veio essa foto?</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> Rodou a cidade inteira: a foto de uma ponte desabada, com o título “Ponte de Igará cai durante a madrugada”. O Seu Tonho jura que passou pela ponte hoje cedo, inteirinha. A Jaci ajeitou os óculos: “Então a foto é de outro lugar ou de outro dia. Vamos descobrir de onde ela veio, sem sair desta mesa.”</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Quem checa notícia por profissão não fica lendo a página suspeita até o fim. Faz a <strong>leitura lateral</strong>: abre outra aba e pergunta <strong>quem está por trás</strong> daquilo. Um método simples, chamado <strong>SIFT</strong>, tem quatro passos:</p>
+      <ul class="lista-ideia"><li><strong>Pare</strong>: percebeu a emoção forte? Respire antes de acreditar ou repassar.</li><li><strong>Investigue a fonte</strong>: quem é esse site ou perfil? O que outros dizem dele?</li><li><strong>Ache uma cobertura melhor</strong>: veículos e órgãos conhecidos estão falando disso?</li><li><strong>Rastreie a origem</strong>: de onde veio a foto, o número, a frase? Qual é o original, com data e lugar?</li></ul>
+      <p>Para fotos, existe a <strong>busca reversa de imagem</strong>: você manda a própria imagem para o buscador, e ele mostra onde ela já apareceu antes. Foto velha usada como nova é um dos truques mais comuns: a imagem é verdadeira, o <strong>contexto</strong> é falso.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Leitura lateral</dt><dd>Sair da página suspeita e pesquisar em outra aba quem está por trás dela.</dd></div>
+          <div><dt>Busca reversa de imagem</dt><dd>Pesquisar usando a própria foto, para ver onde ela já apareceu.</dd></div>
+          <div><dt>Contexto</dt><dd>Onde, quando e por que algo aconteceu; a mesma foto muda de sentido fora dele.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Não leia só a página suspeita: abra <strong>outra aba</strong> e pergunte quem está por trás. Foto chocante pede <strong>busca reversa</strong> para achar o original.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Where did that photo come from?. Don&#x27;t just read the suspicious page: open <strong>another tab</strong> and ask who&#x27;s behind it. A shocking photo calls for a <strong>reverse search</strong> to find the original.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 11.3</p>
+      <h2 id="c2">Antes de compartilhar</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-capybara.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Capybara, a guia</span> Agora é a Dona Lurdes, da padaria, quem chega animada: “A prefeitura vai dar R$ 500 para quem se cadastrar até sexta! Já mandei para as minhas clientes!”. A Capybara puxou uma cadeira para ela. “Que tal a gente conferir juntas, antes de mais gente se cadastrar?”</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Conferir é mais rápido do que parece. Três atalhos:</p>
+      <ul class="lista-ideia"><li><strong>Fonte primária</strong>: vá a quem teria dado a notícia. Benefício da prefeitura estaria no <strong>site oficial</strong> dela; no buscador, <code>site:gov.br</code> mostra só páginas cujo endereço <strong>termina</strong> em gov.br.</li><li><strong>Agências de checagem</strong>: equipes que investigam boatos e publicam o resultado, com as provas. Procure o assunto + “checagem”.</li><li><strong>Data</strong>: notícia velha recirculando confunde muito. Confira o dia da publicação.</li></ul>
+      <p>Benefício falso tem um objetivo: levar você a um <strong>site de cadastro</strong> que coleta CPF, dados do banco e às vezes cobra uma “taxa”. Achou que era falso? Avise quem mandou, com o link da checagem, e com gentileza: errar acontece. Se você mesmo repassou, <strong>corrija no mesmo lugar</strong> onde compartilhou.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Fonte primária</dt><dd>Quem tem a informação na origem: o órgão, o documento, a pessoa que disse.</dd></div>
+          <div><dt>Agência de checagem</dt><dd>Equipe que investiga boatos e publica o que é verdade, com as provas.</dd></div>
+          <div><dt>site:</dt><dd>Comando do buscador que mostra só páginas de um domínio, como site:gov.br.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Antes de repassar: <strong>fonte primária</strong> (o site oficial), <strong>checagem</strong> e <strong>data</strong>. Repassou errado? <strong>Corrija no mesmo lugar</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Before you share. Before passing it on: <strong>primary source</strong> (the official site), <strong>fact-check</strong> and <strong>date</strong>. Shared something wrong? <strong>Correct it in the same place</strong>.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../10/">‹ Mundo 10</a> <a href="../12/">Mundo 12 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Capybara.digital faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. A vila de Igará, seus moradores, sites e endereços são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/capybara-digital/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/capybara-digital.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/capybara-digital">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

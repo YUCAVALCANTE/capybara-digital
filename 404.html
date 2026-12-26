@@ -3,18 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Página não encontrada · Capybara.digital</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3efe4">
 <link rel="icon" href="/capybara-digital/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/capybara-digital/css/estilo.css">
-<link rel="stylesheet" href="/capybara-digital/css/tema.css">
+<link rel="icon" href="/capybara-digital/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="/capybara-digital/css/jogo.css?v=13">
+<link rel="stylesheet" href="/capybara-digital/css/aula.css?v=3">
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
-<body>
-<main class="wrap" style="min-height:100vh;display:grid;place-content:center;gap:12px;max-width:40rem">
-  <p class="kicker">404 · Inclusão digital</p>
-  <h1 style="font-size:clamp(2.2rem,7vw,3.4rem)">Este caminho não existe.</h1>
-  <p class="lead">O endereço não leva a lugar nenhum. Volte para a ementa do Capybara.digital.<br><span lang="en">This address leads nowhere. Go back to the Capybara.digital syllabus.</span></p>
-  <p><a class="btn primario" href="/capybara-digital/">Voltar ao Capybara.digital</a></p>
+<body class="aula pagina-404">
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="/capybara-digital/">Capybara<b>.digital</b></a>
+  </div>
+</header>
+<main id="aula" class="aula-in fora">
+  <img class="fora-capy" src="/capybara-digital/img/capybara-pensa.webp" alt="" width="615" height="450">
+  <div class="aula-topo fora-bilhete">
+    <p class="kicker">404 · Endereço sem lugar</p>
+    <h1>Este caminho não leva a nenhum lugar de Igará.</h1>
+    <p class="sub">Pode ter sido um erro de digitação no endereço. A Capybara sabe o caminho de volta.<br><span lang="en">This address leads nowhere. Capybara knows the way back.</span></p>
+    <p><a class="btn ouro" href="/capybara-digital/">Voltar ao Capybara.digital</a> <a class="btn couro" href="/capybara-digital/aulas/">Ver as aulas</a></p>
+  </div>
 </main>
+<footer class="rodape">
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
 </body>
 </html>

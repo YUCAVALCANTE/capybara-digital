@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Contas, senhas e autenticação: aula aberta de informática básica · Capybara.digital</title>
+<meta name="description" content="Mundo 08 do Capybara.digital: Proteger contas com senhas fortes e verificação em duas etapas. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/capybara-digital/aulas/08/">
+<meta name="theme-color" content="#f3efe4">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="../../fontes/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contas, senhas e autenticação: aula aberta de informática básica · Capybara.digital">
+<meta property="og:description" content="Mundo 08 do Capybara.digital: Proteger contas com senhas fortes e verificação em duas etapas. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/capybara-digital/aulas/08/">
+<meta property="og:image" content="https://yucavalcante.com/capybara-digital/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=13">
+<link rel="stylesheet" href="../../css/aula.css?v=3">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Contas, senhas e autenticação",
+  "description": "Mundo 08 do Capybara.digital: Proteger contas com senhas fortes e verificação em duas etapas. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.",
+  "url": "https://yucavalcante.com/capybara-digital/aulas/08/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Frase-senha",
+   "Vazamento de dados",
+   "Gerenciador de senhas",
+   "Duas etapas",
+   "Aplicativo autenticador",
+   "Código de recuperação",
+   "Sessão",
+   "Recuperação da conta",
+   "Registrato"
+  ],
+  "image": "https://yucavalcante.com/capybara-digital/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Capybara.digital · Curso de informática básica grátis",
+   "url": "https://yucavalcante.com/capybara-digital/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Capybara.digital",
+    "item": "https://yucavalcante.com/capybara-digital/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Contas, senhas e autenticação",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/08/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="../../">Capybara<b>.digital</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn couro mini" lang="en" href="../../ementa/?lang=en" aria-label="English: course syllabus">English</a><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Capybara.digital</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <img class="aula-cena" src="../../img/lugar-08.webp" alt="" width="1200" height="480">
+  <header class="aula-topo">
+    <p class="kicker">Aula aberta · Mundo 08 · Senhas</p>
+    <h1>Contas, senhas e autenticação</h1>
+    <p class="sub">Ao final, você sabe proteger contas com senhas fortes e verificação em duas etapas.</p>
+    <p><a class="btn ouro" href="../../#/mundo/8">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 08.1</p>
+      <h2 id="c0">Uma senha que ninguém adivinha</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-capybara.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Capybara, a guia</span> Chegou um e-mail de verdade do Correio Igará: a senha do Seu Tonho apareceu num vazamento de dados de outro site. Ele usa “Pipoca2020” em quase tudo, o nome da cachorra e o ano em que ela chegou. “Mas tem letra maiúscula e número!”, defendeu. A Capybara sorriu devagar: vamos fazer uma senha forte de verdade, daquelas que dá para lembrar.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Golpistas não ficam chutando uma por uma: usam programas que testam <strong>milhões</strong> de combinações por segundo, começando pelas <strong>senhas que já vazaram</strong> e por dados pessoais (nome, apelido, ano, bicho, time, cidade).</p>
+      <p>A recomendação atual do NIST, o instituto americano que serve de referência no mundo (norma SP 800-63B-4, de 2025):</p>
+      <ul class="lista-ideia"><li><strong>Comprimento</strong> vale mais que símbolo. Senha usada sozinha: <strong>15 caracteres ou mais</strong>. Uma <strong>frase-senha</strong> com 4 ou 5 palavras soltas é longa e fácil de lembrar: “jabuti pandeiro chuva no telhado”.</li><li>Os sites <strong>não</strong> deveriam obrigar símbolo nem troca a cada 90 dias. Troque quando houver suspeita ou vazamento.</li><li><strong>Uma senha diferente para cada conta.</strong> Se um site vaza, os outros não caem junto.</li><li>Nada de dado pessoal, sequência (123456, qwerty) ou senha da lista de vazadas.</li><li>Um <strong>gerenciador de senhas</strong> (o do celular ou um aplicativo) cria e lembra senhas diferentes para você. Aí só precisa decorar uma, bem forte.</li></ul>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Frase-senha</dt><dd>Senha feita de várias palavras soltas: longa e fácil de lembrar.</dd></div>
+          <div><dt>Vazamento de dados</dt><dd>Quando senhas e dados de um site caem na mão de criminosos.</dd></div>
+          <div><dt>Gerenciador de senhas</dt><dd>Programa que cria e guarda uma senha diferente para cada site.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Senha forte é <strong>longa</strong> (15 ou mais), <strong>sem dado pessoal</strong> e <strong>diferente em cada conta</strong>. Comprimento vale mais que símbolo; o gerenciador lembra por você.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">A password nobody can guess. A strong password is <strong>long</strong> (15 or more), <strong>has no personal data</strong> and is <strong>different for each account</strong>. Length beats symbols; the manager remembers for you.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 08.2</p>
+      <h2 id="c1">O código que chegou por SMS</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-tonho.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Seu Tonho, aprendiz</span> Às sete da manhã, o Seu Tonho recebeu um SMS com um código de seis números e, logo depois, uma mensagem: “Oi, sou da organização do sorteio da feira, te mandei um código por engano, pode me passar?”. Ele já ia responder quando lembrou da Jaci. Hoje vamos entender por que esse código vale tanto e ligar uma segunda tranca na conta.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>A <strong>verificação em duas etapas</strong> pede, além da senha, uma prova de que é você mesmo. Quem descobre a senha ainda fica do lado de fora. Os tipos, do mais fraco para o mais forte:</p>
+      <ul class="lista-ideia"><li><strong>Código por SMS</strong>: melhor que nada, mas o chip pode ser clonado ou transferido por golpistas.</li><li><strong>Aplicativo autenticador</strong>: o código nasce no seu celular a cada 30 segundos, sem passar pela operadora.</li><li><strong>Chave de acesso</strong> (passkey): o celular confirma que é você com o dedo ou o rosto. Ela <strong>substitui a senha</strong> e só funciona no site verdadeiro, então um site falso não consegue roubá-la.</li></ul>
+      <p>Duas regras de ouro:</p>
+      <ul class="lista-ideia"><li><strong>Código não se passa para ninguém</strong>, nem para “a empresa”, “o banco” ou um parente. Quem pede o código está tentando entrar na sua conta: é o golpe do WhatsApp clonado.</li><li>Guarde os <strong>códigos de recuperação</strong> (servem uma vez cada, se você perder o celular) num lugar fora do celular: papel guardado com os documentos ou o gerenciador de senhas.</li></ul>
+      <p>No WhatsApp, a verificação em duas etapas é um <strong>PIN</strong> de seis números que você escolhe.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Duas etapas</dt><dd>Senha mais uma prova extra (código, aplicativo ou chave) para entrar.</dd></div>
+          <div><dt>Aplicativo autenticador</dt><dd>Aplicativo que gera um código novo a cada 30 segundos.</dd></div>
+          <div><dt>Código de recuperação</dt><dd>Código de reserva que abre a conta uma vez, se você perder o celular.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Ligue as <strong>duas etapas</strong> (de preferência aplicativo ou chave de acesso), <strong>nunca passe código</strong> para ninguém e guarde os <strong>códigos de recuperação fora do celular</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The code that came by text. Turn on <strong>two-step</strong> (preferably an app or passkey), <strong>never pass on a code</strong> to anyone and keep the <strong>recovery codes off the phone</strong>.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 08.3</p>
+      <h2 id="c2">Quem mais está na conta?</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> A Jaci reparou numa coisa estranha: o e-mail do Seu Tonho marcava como lidas mensagens que ele nem tinha aberto. “Às vezes a conta está aberta em outro lugar”, ela explicou, “num computador de lan house, num WhatsApp Web esquecido, num aparelho que a gente nem lembra.” Vamos olhar onde a conta está conectada e deixar a recuperação em dia.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Quase todo serviço tem uma lista de <strong>onde a conta está conectada</strong> (sessões ou aparelhos), com o lugar e a hora. Olhe de vez em quando:</p>
+      <ul class="lista-ideia"><li>Aparelho ou cidade que você não reconhece: <strong>saia daquele aparelho</strong> e <strong>troque a senha</strong>.</li><li><strong>WhatsApp Web</strong>: em Aparelhos conectados, dá para ver e desconectar computadores. Quem deixou o WhatsApp aberto num computador do trabalho ou da lan house deixou as conversas à mostra.</li><li>Deixe o <strong>e-mail e o celular de recuperação</strong> em dia: são o caminho de volta se você esquecer a senha. Um e-mail antigo que você não usa mais é uma porta para outra pessoa.</li><li>Contas no seu nome que você não abriu: o <strong>Registrato</strong>, do Banco Central, mostra de graça as contas, empréstimos e chaves Pix ligados ao seu CPF.</li><li>Fora de casa, use janela anônima no computador público e sempre clique em <strong>Sair</strong>.</li></ul>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Sessão</dt><dd>Um aparelho onde a sua conta está aberta agora.</dd></div>
+          <div><dt>Recuperação da conta</dt><dd>E-mail e celular usados para voltar à conta se você esquecer a senha.</dd></div>
+          <div><dt>Registrato</dt><dd>Serviço grátis do Banco Central que mostra contas e empréstimos no seu CPF.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Olhe <strong>onde a conta está conectada</strong>, saia do que não reconhece, troque a senha depois e mantenha a <strong>recuperação em dia</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Who else is in the account?. Check <strong>where the account is signed in</strong>, sign out of what you don&#x27;t recognise, change the password afterwards and keep <strong>recovery up to date</strong>.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../07/">‹ Mundo 07</a> <a href="../09/">Mundo 09 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Capybara.digital faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. A vila de Igará, seus moradores, sites e endereços são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/capybara-digital/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/capybara-digital.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/capybara-digital">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

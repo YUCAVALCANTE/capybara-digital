@@ -494,7 +494,7 @@ M.append(missao("m06c", 6, L("O caixa da venda", "The stall's till"), "jaci",
     "- **Chart:** columns to **compare** categories; a line for **change over time**; pie for **parts of a whole**, with few slices.\n"
     "To know it's right, check with a **control sum**: add a piece by hand, or compare with the cash box."),
   [termo(L("Número como texto", "Number stored as text"), L("Número que a planilha tratou como palavra: a SOMA não conta.", "A number the spreadsheet treated as a word: SOMA doesn't count it.")),
-   termo("#DIV/0!", L("Erro de divisão por zero ou por célula vazia.", "Error from dividing by zero or by an empty cell.")),
+   termo(L("#DIV/0!", "#DIV/0!"), L("Erro de divisão por zero ou por célula vazia.", "Error from dividing by zero or by an empty cell.")),
    termo(L("Ordenar", "Sort"), L("Reorganizar as linhas da tabela pela ordem de uma coluna.", "Rearrange the table's rows by one column's order."))],
   [classificar(L("Qual é a causa provável de cada problema?", "What's the likely cause of each problem?"),
      [("texto", L("Número guardado como texto", "Number stored as text")), ("div", L("Divisão por célula vazia", "Division by an empty cell")), ("nome", L("Função escrita errado", "Function spelled wrong"))],

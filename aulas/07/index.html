@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Compartilhamento e permissões: aula aberta de informática básica · Capybara.digital</title>
+<meta name="description" content="Mundo 07 do Capybara.digital: Compartilhar arquivos na nuvem escolhendo quem pode ver e editar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/capybara-digital/aulas/07/">
+<meta name="theme-color" content="#f3efe4">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="../../fontes/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Compartilhamento e permissões: aula aberta de informática básica · Capybara.digital">
+<meta property="og:description" content="Mundo 07 do Capybara.digital: Compartilhar arquivos na nuvem escolhendo quem pode ver e editar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/capybara-digital/aulas/07/">
+<meta property="og:image" content="https://yucavalcante.com/capybara-digital/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=13">
+<link rel="stylesheet" href="../../css/aula.css?v=3">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Compartilhamento e permissões",
+  "description": "Mundo 07 do Capybara.digital: Compartilhar arquivos na nuvem escolhendo quem pode ver e editar. Três situações da vila de Igará, com a ideia, as palavras do caso e a regra de cada uma.",
+  "url": "https://yucavalcante.com/capybara-digital/aulas/07/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Nuvem",
+   "Sincronizar",
+   "Cópia de segurança",
+   "Leitor, comentador, editor",
+   "Acesso pelo link",
+   "Dado pessoal",
+   "LGPD",
+   "Histórico de versões"
+  ],
+  "image": "https://yucavalcante.com/capybara-digital/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Capybara.digital · Curso de informática básica grátis",
+   "url": "https://yucavalcante.com/capybara-digital/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Capybara.digital",
+    "item": "https://yucavalcante.com/capybara-digital/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Compartilhamento e permissões",
+    "item": "https://yucavalcante.com/capybara-digital/aulas/07/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="../../">Capybara<b>.digital</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn couro mini" lang="en" href="../../ementa/?lang=en" aria-label="English: course syllabus">English</a><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Capybara.digital</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <img class="aula-cena" src="../../img/lugar-07.webp" alt="" width="1200" height="480">
+  <header class="aula-topo">
+    <p class="kicker">Aula aberta · Mundo 07 · Nuvem</p>
+    <h1>Compartilhamento e permissões</h1>
+    <p class="sub">Ao final, você sabe compartilhar arquivos na nuvem escolhendo quem pode ver e editar.</p>
+    <p><a class="btn ouro" href="../../#/mundo/7">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 07.1</p>
+      <h2 id="c0">A foto que sumiu dos dois celulares</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-capybara.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Capybara, a guia</span> A Dona Rita, vizinha do Seu Tonho, apagou umas fotos do celular para liberar espaço. No dia seguinte, as mesmas fotos tinham sumido do tablet da neta. “Mas eu só apaguei no meu!”, ela disse. A Capybara puxou uma cadeira: antes de qualquer botão, vamos entender o que é essa tal de nuvem e por que ela apagou nos dois lugares.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>A <strong>nuvem</strong> não fica no céu: é o computador de uma empresa, num prédio cheio de máquinas, que guarda seus arquivos pela internet. Você entra com a sua conta de qualquer aparelho e vê as mesmas coisas.</p>
+      <ul class="lista-ideia"><li><strong>Sincronizar</strong> é manter tudo <strong>igual</strong> em todos os aparelhos ligados à conta. Mudou num, muda em todos. <strong>Apagou num, apaga em todos.</strong> Por isso sincronizar não é cópia de segurança.</li><li><strong>Cópia de segurança</strong> (backup) é uma <strong>cópia extra</strong> guardada à parte, para recuperar quando algo se perde, estraga ou é roubado. No celular, ligue o backup das fotos e das conversas (o WhatsApp tem o próprio).</li><li>Quase todo serviço de nuvem guarda o que foi apagado numa <strong>lixeira</strong> por uns dias (muitos usam 30) e guarda <strong>versões antigas</strong> dos documentos.</li><li>O espaço grátis acaba. Antes de apagar para liberar espaço, pergunte: isso está guardado em outro lugar?</li></ul>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Nuvem</dt><dd>Computadores de uma empresa que guardam seus arquivos pela internet.</dd></div>
+          <div><dt>Sincronizar</dt><dd>Deixar tudo igual em todos os aparelhos da conta, inclusive o que foi apagado.</dd></div>
+          <div><dt>Cópia de segurança</dt><dd>Cópia extra guardada à parte, para recuperar o que se perdeu.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Sincronizar deixa <strong>igual em todo lugar</strong>, inclusive o que se apaga. Cópia de segurança é uma <strong>cópia à parte</strong>. E a nuvem guarda <strong>versões</strong> e <strong>lixeira</strong> por um tempo.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The photo that vanished from both phones. Syncing makes things <strong>the same everywhere</strong>, including what gets deleted. A backup is a <strong>separate copy</strong>. And the cloud keeps <strong>versions</strong> and a <strong>bin</strong> for a while.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 07.2</p>
+      <h2 id="c1">Quem pode mexer na ata?</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> A Jaci escreveu a ata da reunião da associação de moradores e guardou na Nuvem Igará. A secretária, a Dona Ana, precisa corrigir os nomes. O Seu Tonho só quer ler e deixar um comentário sobre a ponte. E o link, que hoje qualquer um abre, foi parar no grupo do bairro inteiro. Vamos dar a cada um só o que precisa.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Ao compartilhar um arquivo na nuvem, você escolhe <strong>quem</strong> entra e <strong>o que</strong> cada um pode fazer:</p>
+      <ul class="lista-ideia"><li><strong>Leitor</strong> só vê (e às vezes baixa). Bom para quem precisa consultar.</li><li><strong>Comentador</strong> vê e deixa comentários, sem mudar o texto.</li><li><strong>Editor</strong> muda, apaga e pode até compartilhar com outros. Dê só a quem você confia para mexer.</li></ul>
+      <p>E tem o <strong>acesso geral pelo link</strong>:</p>
+      <ul class="lista-ideia"><li><strong>Restrito</strong>: só abre quem foi adicionado pelo e-mail.</li><li><strong>Qualquer pessoa com o link</strong>: quem receber o link abre, mesmo sem ser convidado. Links são encaminhados, vão parar em grupos e ficam anos guardados em conversas.</li></ul>
+      <p>Regra de bolso: o <strong>mínimo de acesso</strong> que resolve a tarefa.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Leitor, comentador, editor</dt><dd>Os papéis: só ver; ver e comentar; mudar e apagar.</dd></div>
+          <div><dt>Acesso pelo link</dt><dd>Restrito (só convidados) ou qualquer pessoa que receber o link.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Dê a cada pessoa o <strong>mínimo de acesso</strong> que resolve: leitor vê, comentador sugere, editor muda. Link aberto vai para onde ninguém controla.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Who can touch the minutes?. Give each person the <strong>least access</strong> that does the job: viewer sees, commenter suggests, editor changes. An open link goes where nobody controls it.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 07.3</p>
+      <h2 id="c2">A lista com os CPFs</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-jaci.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Jaci, a bibliotecária</span> A planilha do mutirão de vacinação tem nome, CPF, telefone e endereço de 120 moradores. Alguém compartilhou com “qualquer pessoa com o link”, e hoje cedo um e-mail desconhecido apareceu como editor e apagou metade das linhas. A Jaci respirou fundo: dados pessoais vazados são problema de verdade. Vamos fechar a porta, tirar quem não devia estar ali e recuperar o que sumiu.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Nome com CPF, telefone e endereço é <strong>dado pessoal</strong>: com ele, golpistas abrem crediário, fazem empréstimo e montam golpes convincentes (“falo do posto, confirme seu CPF…”). A <strong>LGPD</strong> (Lei Geral de Proteção de Dados, de 2018) diz que quem junta dados de outras pessoas precisa guardar com cuidado e usar só para o que foi combinado.</p>
+      <p>Quando um compartilhamento vaza:</p>
+      <ul class="lista-ideia"><li><strong>Feche o link</strong>: de “qualquer pessoa” para <strong>restrito</strong>.</li><li><strong>Tire</strong> quem não devia ter acesso e reveja quem é <strong>editor</strong>.</li><li><strong>Restaure</strong> a versão anterior ao estrago, pelo histórico de versões.</li><li>Avise os responsáveis. Se dados de muita gente vazaram, a organização deve comunicar as pessoas afetadas e a ANPD, a autoridade da LGPD.</li></ul>
+      <p>Melhor ainda: não junte o que não precisa. Para chamar para a vacina, nome e telefone bastam.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Dado pessoal</dt><dd>Informação que identifica uma pessoa: nome, CPF, telefone, endereço, foto.</dd></div>
+          <div><dt>LGPD</dt><dd>Lei Geral de Proteção de Dados: quem guarda dados de outras pessoas tem de cuidar deles.</dd></div>
+          <div><dt>Histórico de versões</dt><dd>Lista das versões antigas do arquivo, que dá para restaurar.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o caderno:</span> Vazou? <strong>Feche o link, tire quem não devia, restaure a versão e avise.</strong> E não guarde dado pessoal que a tarefa não precisa.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The list with the ID numbers. Leaked? <strong>Close the link, remove whoever shouldn&#x27;t be there, restore the version and tell people.</strong> And don&#x27;t keep personal data the task doesn&#x27;t need.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../06/">‹ Mundo 06</a> <a href="../08/">Mundo 08 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Capybara.digital faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. A vila de Igará, seus moradores, sites e endereços são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/capybara-digital/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/capybara-digital.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/capybara-digital">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
