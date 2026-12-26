@@ -20,12 +20,12 @@ M.append(missao("m01a", 1, L("O computador da biblioteca", "The library computer
   L("Todo aparelho tem um jeito de **entrar** (teclado, mouse, tela de toque, microfone), um jeito de **mostrar** (tela, alto-falante) e um lugar onde as coisas ficam **guardadas** (o armazenamento). Quando o computador liga, aparece a **área de trabalho**: o fundo com **ícones**, que são desenhinhos de pastas, arquivos e programas.\n"
     "- **Um clique** com o botão esquerdo **escolhe** (seleciona) um ícone: ele fica destacado, e nada abre.\n"
     "- **Dois cliques rápidos** (duplo clique) **abrem**. No teclado, é o mesmo que escolher e apertar **Enter**.\n"
-    "- O **botão direito** abre um **menu** com o que dá para fazer com aquele item: abrir, renomear, apagar. No teclado, é a tecla de menu ou **Shift + F10**.\n"
+    "- O **botão direito** abre um **menu** com o que dá para fazer com aquele item: abrir, renomear, apagar. No teclado, é a tecla de menu ou **Shift + F10**; no celular, **toque e segure** o item.\n"
     "O que abre aparece numa **janela**, com o nome em cima e o botão de fechar no canto.",
     "Every device has a way **in** (keyboard, mouse, touch screen, microphone), a way to **show** (screen, speaker) and a place where things are **kept** (storage). When the computer starts, the **desktop** appears: the background with **icons**, little drawings of folders, files and programs.\n"
     "- **One click** with the left button **chooses** (selects) an icon: it gets highlighted, and nothing opens.\n"
     "- **Two quick clicks** (double-click) **open**. On the keyboard, it's the same as choosing and pressing **Enter**.\n"
-    "- The **right button** opens a **menu** with what you can do with that item: open, rename, delete. On the keyboard, it's the menu key or **Shift + F10**.\n"
+    "- The **right button** opens a **menu** with what you can do with that item: open, rename, delete. On the keyboard, it's the menu key or **Shift + F10**; on a phone, **touch and hold** the item.\n"
     "What opens appears in a **window**, with its name on top and the close button in the corner."),
   [termo(L("Ícone", "Icon"), L("Desenho pequeno que representa uma pasta, um arquivo ou um programa.", "A small drawing that stands for a folder, a file or a program.")),
    termo(L("Duplo clique", "Double-click"), L("Dois cliques rápidos com o botão esquerdo: abre o item.", "Two quick clicks with the left button: opens the item.")),
@@ -40,7 +40,7 @@ M.append(missao("m01a", 1, L("O computador da biblioteca", "The library computer
    lab(L("Abra a pasta de fotos, veja o menu de um arquivo e abra a foto da festa", "Open the photos folder, see a file's menu and open the party photo"),
      "arquivos", pc_biblioteca(),
      [meta(L("Abrir uma pasta com **duplo clique** (ou escolher e apertar Enter)", "Open a folder with a **double-click** (or choose it and press Enter)"), ["usou", "abrir", ["duploClique", "enter"]]),
-      meta(L("Abrir o **menu do botão direito** de um arquivo (ou Shift + F10)", "Open a file's **right-click menu** (or Shift + F10)"), ["usou", "menu", ["botaoDireito", "teclado"]]),
+      meta(L("Abrir o **menu do botão direito** de um arquivo (ou Shift + F10; no celular, toque e segure)", "Open a file's **right-click menu** (or Shift + F10; on a phone, touch and hold)"), ["usou", "menu", ["botaoDireito", "teclado"]]),
       meta(L("Abrir a foto **festa-junina**", "Open the **festa-junina** photo"), ["abriu", "festa"])],
      [{"a": "abrir", "id": "fotos", "via": "duploClique"}, {"a": "menu", "id": "rio", "via": "botaoDireito"}, {"a": "abrir", "id": "festa", "via": "menu"}],
      L("Duplo clique (ou Enter) abre a pasta **Fotos**. O botão direito em cima de um arquivo mostra o menu dele, com Abrir, Renomear e Mover para a lixeira. Escolher **Abrir** no menu é outro caminho para abrir: o computador quase sempre oferece mais de um jeito de fazer a mesma coisa.",

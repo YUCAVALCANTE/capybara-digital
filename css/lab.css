@@ -487,3 +487,13 @@
   .lab-controles i { width: 26px; }
   .lab-url { font-size: .85rem; }
 }
+/* rodada 5: no celular, janela com título curto e sem os botões do Windows; abas quebram em linhas em vez de cortar */
+.arq-tam, .mail-item .mail-trecho, .mail-item small { color: #5b4636; }
+@media (max-width: 760px) {
+  .lab-controles, .tit-extra { display: none; }
+  .arq-lado { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .arq-lado ul { flex-wrap: wrap; width: auto; }
+  .mail-pastas ul { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .arq-ferr .lab-btn[disabled] { display: inline-flex; }
+  .arq-ferr:not(:has(.lab-btn:not([disabled]), input)) { display: flex; }
+}

@@ -130,7 +130,7 @@ function telaInicio() {
   const conq = calcularConquistas(C, st);
   // a estante do telecentro: lombadas de caderno, cada uma um atalho
   const pasta = (href, ic, rot, sub) => h('li', {}, h('a', { class: 'pasta', href }, h('span', { class: 'pasta-obj' }, h('img', { src: `img/obj-${ic}.webp`, alt: '', width: '320', height: '320', loading: 'lazy', decoding: 'async' })), h('span', { class: 'pasta-tx' }, h('b', {}, rot), h('small', {}, sub))));
-  const arquivo = h('nav', { class: 'arquivo', 'aria-label': t('gavetas') }, h('ul', {},
+  const arquivo = h('nav', { class: 'arquivo', 'aria-label': t('gavetas') }, h('img', { class: 'arquivo-jaci', src: 'img/jaci-corpo.webp', alt: '', width: 1035, height: 372, loading: 'lazy' }), h('ul', {},
     pasta('#/revisao', 'revisao', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
     pasta('#/diario', 'caderno', t('diario'), t('diarioTx', { n: totalFeitas(C) })),
     pasta('#/conquistas', 'selos', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),

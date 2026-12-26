@@ -220,10 +220,10 @@ def l02():  # sala do arquivo: gaveteiros altos em fileira, uma gaveta aberta co
 def l03():  # varanda de casa: o roteador na janela com o sinal, a rede de dormir, os vasos e o bem-te-vi
     f = ceu("#e6eee6", nuvens=False)
     # parede da casa de frente, terracota clara, com janela grande no meio e o telhado da varanda
-    f += [R(-10, 40, W + 20, 300, "#ecc9b3", None, rx=0, vol=False)]
+    f += [R(-10, 40, W + 20, 300, "#eedcc2", None, rx=0, vol=False)]
     for k in range(6):
         y = 60 + k * 44
-        f.append(T(f"M-20 {y} C300 {y-10} 700 {y+10} 1220 {y-6}", "#f3d8c6", 20, .4))
+        f.append(T(f"M-20 {y} C300 {y-10} 700 {y+10} 1220 {y-6}", "#f4e7d3", 20, .4))
     f += [P("M-20 40 L60 -6 H1140 L1220 40Z", TE, 2.8), T(" ".join(f"M{x} 40 L{x + 10} -2" for x in range(-10, 1220, 26)), TE2, 2, .7)]
     f += [R(470, 100, 260, 190, MA2, 3, rx=6), R(486, 116, 228, 158, "#dfe9df", 2.4, rx=3, vol=False),
           T("M600 116 V274 M486 195 H714", MA2, 4)]
@@ -353,7 +353,7 @@ def l08():  # chaveiro de rua: o quiosque estreito com o painel de chaves, cadea
 
 def l09():  # posto da prefeitura: guichês, o painel de senha, a fila com pedestais e o totem de senha
     f = sala("#e2ebe4", chao=320, vp=(600, 150))
-    f += [R(60, 30, 140, 70, "#4a4540", 2.8, rx=8), R(72, 42, 116, 46, "#2f2b28", None, rx=4, vol=False),
+    f += [R(60, 30, 140, 70, "#8a5a3a", 2.8, rx=8), R(72, 42, 116, 46, "#5a3a26", None, rx=4, vol=False),
           T("M88 54 h28 M88 66 h40 M138 54 h34 M138 66 h22", OC, 6)]
     for k in range(3):
         x = 300 + k * 200

@@ -153,7 +153,10 @@ function APARELHO_ARQ(e, disparar, ex, ui) {
       onclick: () => { ui.sel = n.id; ui.menu = null; disparar({ a: 'menu', id: n.id, via: 'selecionar' }, { foco: `it-${n.id}` }); },
       ondblclick: () => disparar({ a: 'abrir', id: n.id, via: 'duploClique' }),
       oncontextmenu: ev => { ev.preventDefault(); ui.sel = n.id; ui.menu = n.id; disparar({ a: 'menu', id: n.id, via: 'botaoDireito' }, { foco: 'menu0' }); },
-      onkeydown: ev => teclas(ev, n) },
+      onkeydown: ev => teclas(ev, n),
+      // no celular, tocar e segurar abre o mesmo menu do botão direito (o iPhone não dispara contextmenu)
+      onpointerdown: ev => { if (ev.pointerType !== 'touch') return; clearTimeout(ui.segura); ui.segura = setTimeout(() => { ui.sel = n.id; ui.menu = n.id; disparar({ a: 'menu', id: n.id, via: 'botaoDireito' }, { foco: 'menu0' }); }, 600); },
+      onpointerup: () => clearTimeout(ui.segura), onpointercancel: () => clearTimeout(ui.segura), onpointermove: () => clearTimeout(ui.segura) },
     ico(tipo), h('span', { class: 'arq-nome' }, nomeVisivel(e, n)), h('span', { class: 'arq-tipo' }, L(...ROT_TIPO[tipo])), h('span', { class: 'arq-tam' }, n.filhos ? `${n.filhos.length} ${n.filhos.length === 1 ? L('item', 'item') : L('itens', 'items')}` : M.tamanhoTx(n.tam || 0)));
     li.append(b);
     li.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', n.id); ev.dataTransfer.effectAllowed = 'move'; });
@@ -368,7 +371,7 @@ function APARELHO_MAIL(e, disparar, ex, ui) {
         : h('li', { class: 'lab-ajuda' }, L('Nenhuma mensagem aqui.', 'No messages here.'))),
       leitura);
   }
-  return janela(L(`E-mail · ${e.eu}`, `Email · ${e.eu}`), h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
+  return janela([L('E-mail', 'Email'), h('span', { class: 'tit-extra' }, ` · ${e.eu}`)], h('div', { class: 'mail-busca', 'aria-hidden': 'true' }, L('Pesquisar e-mail', 'Search mail')), h('div', { class: 'mail' }, lateral, centro));
 }
 
 // =================================================================== documento
@@ -497,7 +500,7 @@ function APARELHO_CONTA(e, disparar, ex, ui) {
   const metodo = (m, rot, desc) => btn(h('span', {}, h('b', {}, rot), h('small', {}, desc)), () => disparar({ a: 'duasEtapas', metodo: m }, { foco: 'codigo' }), { class: `conta-metodo${e.duasEtapas === m ? ' atual' : ''}`, 'data-k': `m-${m}`, 'aria-pressed': String(e.duasEtapas === m || e.pendente === m) });
   const cod = h('input', { type: 'text', inputmode: 'numeric', 'data-k': 'codigo', autocomplete: 'one-time-code' });
   const dominio = M.norm(tx(e.servico).replace(/\(.*?\)/g, '')).replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '') || 'conta';
-  return janela(`${L('Segurança da conta', 'Account security')} · ${tx(e.servico)}`,
+  return janela([L('Segurança da conta', 'Account security'), h('span', { class: 'tit-extra' }, ` · ${tx(e.servico)}`)],
     h('div', { class: 'lab-url', 'aria-hidden': 'true' }, h('span', { class: 'lab-cadeado' }), h('span', {}, `https://conta.${dominio}.com.br/seguranca`)),
     h('p', { class: 'conta-trilha' }, L('Conta', 'Account'), h('span', { 'aria-hidden': 'true' }, ' › '), h('b', {}, L('Segurança', 'Security'))),
     h('div', { class: 'conta-app' },

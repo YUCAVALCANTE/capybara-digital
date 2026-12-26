@@ -88,7 +88,7 @@ export function telaMissao(C, raiz, id) {
   // calmo = fala de abertura: no celular ela não cobre o aparelho; fica guardada e a Capybara mostra um sinal de recado (tocar abre)
   const dizer = (txt, calmo) => {
     base.classList.remove('sem-fala'); limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt));
-    if (calmo && empilhado.matches) { clearTimeout(recolher); base.classList.add('recolhido', 'tem-recado'); anunciar(balao.textContent); return; }
+    if (calmo === 'sempre' || (calmo && empilhado.matches)) { clearTimeout(recolher); base.classList.add('recolhido', 'tem-recado'); anunciar(balao.textContent); return; }
     base.classList.remove('tem-recado'); mostrarBalao();
   };
   const calar = () => { limpar(balao); base.classList.add('sem-fala'); };
@@ -179,7 +179,7 @@ export function telaMissao(C, raiz, id) {
       const revelar = () => { if (!certezaEl.hidden || resolvido) return; certezaEl.hidden = false; if (empilhado.matches) mostrarRetorno(certezaEl); };
       ['change', 'input', 'click'].forEach(ev => x.el.addEventListener(ev, () => setTimeout(revelar, 0)));
     }
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('Faça no aparelho, com calma. A lista “O que fazer” vai se marcando sozinha. Errou? Recomeçar zera tudo.', 'Do it on the device, calmly. The “What to do” list ticks itself. Made a slip? Start over resets everything.') : (ex.tipo === 'numero' ? L('Faça a conta no papel antes de digitar: liste os valores e conte.', 'Work it out on paper before typing: list the values and count them.') : ex.tipo === 'ordenar' ? L('Pense na ordem em que as coisas acontecem de verdade.', 'Think about the order things really happen in.') : ex.tipo === 'classificar' ? L('Um item de cada vez: em que gaveta ele cabe?', 'One item at a time: which drawer does it fit?') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.'))), true);
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('Faça no aparelho, com calma. A lista “O que fazer” vai se marcando sozinha. Errou? Recomeçar zera tudo.', 'Do it on the device, calmly. The “What to do” list ticks itself. Made a slip? Start over resets everything.') : (ex.tipo === 'numero' ? L('Faça a conta no papel antes de digitar: liste os valores e conte.', 'Work it out on paper before typing: list the values and count them.') : ex.tipo === 'ordenar' ? L('Pense na ordem em que as coisas acontecem de verdade.', 'Think about the order things really happen in.') : ex.tipo === 'classificar' ? L('Um item de cada vez: em que gaveta ele cabe?', 'One item at a time: which drawer does it fit?') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.'))), ex.tipo === 'lab' ? 'sempre' : true);
 
     const bDica = botao(t('pedirDica'), 'couro', () => {
       if (pista < npistas) {
