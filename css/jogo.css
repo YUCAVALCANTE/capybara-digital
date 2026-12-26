@@ -790,11 +790,7 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
   background: var(--grao) 0 0 / 384px, repeating-linear-gradient(transparent 0 31px, rgba(63, 107, 76, .22) 31px 33px), #fbf6ea; border: 2px solid var(--lapis); border-left: 10px solid var(--salvia-esc); border-radius: 6px 12px 8px 14px; }
 .placar-novo img { width: 36px; height: 36px; transform: rotate(-8deg); }
 .placar-novo b { color: var(--tinta); }
-/* celular: as duas etiquetas do caso lado a lado, uma linha cada */
 @media (max-width: 760px) {
-  .lab > .lab-metas:not([open]), .lab > .nota-pal.no-pe:not([open]) { flex: 1 1 calc(50% - 6px); }
-  .lab > .lab-metas:not([open]) > summary, .lab > .nota-pal.no-pe:not([open]) > summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .95rem; padding-top: 10px; padding-bottom: 10px; }
-  .lab > .nota-pal.no-pe:not([open]) .nota-jaci { display: none; }
   .faixa-lugar { display: block; height: 64px; margin: -24px -18px 14px -30px; width: calc(100% + 48px); }
 }
 .faixa-lugar { object-position: 50% 45%; }
