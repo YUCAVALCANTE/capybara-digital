@@ -142,7 +142,7 @@ nos_html = "".join(
 det_html = "".join(
     f'''
           <article class="m-det" id="mundo-{m["n"]:02d}" data-mundo="{m["n"]}" aria-labelledby="mt-{m["n"]}">
-            <img class="m-icone" src="../img/mundo-{m["n"]:02d}.svg" alt="" width="64" height="64">
+            <img class="m-icone" src="../img/mundo-{m["n"]:02d}.webp" alt="" width="64" height="64">
             <p class="m-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>
             <h3 id="mt-{m["n"]}"><span class="m-num">{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d}"))}</span> {nome_mundo(m)}</h3>
             {T(m["comp"], "p", "m-comp")}
@@ -163,7 +163,7 @@ mapa_html = f'''
         </div>
         <div class="mapa-dossie">
           <span class="md-fio" aria-hidden="true"></span>
-          <span class="md-aba" aria-hidden="true">{T(L("Dossiê", "Case file"))}</span>
+          <span class="md-aba" aria-hidden="true">{T(L("Caderno", "Notebook"))}</span>
           <p class="md-tx"><b>{T(L("Projeto final", "Final project"))}</b> {T(J["projeto"]["titulo"])}{T(L(": abre depois dos 12 mundos e vale o certificado.", ": opens after the 12 worlds and earns the certificate."))}</p>
         </div>
         <div class="placa" id="placa" aria-live="polite">

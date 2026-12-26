@@ -6,7 +6,7 @@
  "slogan": "Everyone belongs in the digital world.",
  "num": 31,
  "linha": "Code Fauna Studio",
- "versao_css": 3,
+ "versao_css": 4,
  "esquema": "light",
  "cores": {
   "fundo": "#f3efe4"
@@ -575,8 +575,8 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz quatro mundos com tutoriais em passos curtos e modo de leitura simples, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings four worlds with short-step tutorials and a plain-reading mode, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+   "pt": "São 12 mundos com passos curtos, nove aparelhos simulados para praticar sem risco, modo de leitura simples, revisão espaçada e feedback em português e inglês. Quem nunca usou um computador pode começar por estes quatro:",
+   "en": "There are 12 worlds with short steps, nine simulated devices to practise without risk, a plain-reading mode, spaced review and feedback in Portuguese and English. If you have never used a computer, start with these four:"
   },
   "mundos": [
    "Start",

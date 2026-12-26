@@ -20,7 +20,7 @@ def perguntas(c):
             if e and e.get("tipo") == "escolha":
                 yield mid, [o["texto"] for o in e["opcoes"]], [o["certa"] for o in e["opcoes"]].index(True)
     for d in c.get("projeto", {}).get("decisoes", []):
-        if "opcoes" not in d:  # decisão de bancada: não tem alternativas
+        if "opcoes" not in d:  # passo de laboratório: não tem alternativas
             continue
         pts = [o["pontos"] for o in d["opcoes"]]
         yield "projeto", [o["texto"] for o in d["opcoes"]], pts.index(max(pts))
