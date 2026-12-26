@@ -214,10 +214,12 @@ def mesa_telecentro(x, y, s=1.0):
     return f
 
 
-def tonho_aqui(dx, dy, s):
-    """Seu Tonho sentado no banquinho, com a mão no mouse (bichos.tonho('tela')), posto na cena."""
+def tonho_aqui(dx, dy, s, mouse=None):
+    """Seu Tonho sentado no banquinho, com a mão no mouse (bichos.tonho('tela')), posto na cena.
+    mouse = posição do mouse na cena; a mão dele vai até lá."""
     import bichos
-    f, _ = bichos.tonho("tela")
+    mao = ((mouse[0] - dx) / s, (mouse[1] - dy) / s) if mouse else (-176, -222)
+    f, _ = bichos.tonho("tela", mao=mao)
     out = []
     for p in f:
         g = dict(p); g["svg"] = f'<g transform="translate({dx} {dy}) scale({s})">{p["svg"]}</g>'; out.append(g)
@@ -233,7 +235,7 @@ def cena_computador():
     f += estante(1210, 330, 330, 540)
     f += tapete(900, 920, 330, 60)
     f += mesa_telecentro(150, 700, 1.0)
-    f += tonho_aqui(560, 930, .86)
+    f += tonho_aqui(640, 930, .86, mouse=(150 + 318, 700 - 30))
     return f, (0, 0, W, H)
 
 
@@ -245,5 +247,5 @@ def cena_celular():
     f += luminaria(730, -10, 110)
     f += mesa_telecentro(330, 1040, .82)
     f += tapete(290, 1310, 280, 56)
-    f += tonho_aqui(650, 1350, .78)
+    f += tonho_aqui(680, 1350, .9, mouse=(330 + 318 * .82, 1040 - 30 * .82))
     return f, (0, 0, W, H)

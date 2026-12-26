@@ -319,16 +319,20 @@ def _tonho_cabeca(feliz=False, cy=-338):
           P(f"M-56 {-384+dy} C-34 {-372+dy} 34 {-372+dy} 56 {-384+dy} C42 {-394+dy} -42 {-394+dy} -56 {-384+dy}Z", "#a6492a", 2.6, vol=False)]
     return c
 
-def tonho(pose="corpo"):
+def tonho(pose="corpo", mao=(-176, -222)):
     feliz = pose == "feliz"
     f = [sombra_chao(0, 100, 11)] + banquinho()
-    # pernas curtas: coxas no assento, canelas caindo na frente do banco, pés com três garras
+    # sentado de verdade: coxas deitadas sobre o assento, joelhos abertos na borda do banco, canelas descendo
+    # e as três garras dos pés enganchadas na travessa do banquinho
     for s in (-1, 1):
-        d = tubo([(34 * s, -150, 42), (46 * s, -128, 36), (52 * s, -96, 28), (54 * s, -70, 24)], pelo=5, seed=50 + s)
-        f.append(P(d, PELO, 2.6))
-        f.append(pelos(d, (20 * s - 30, -160, 20 * s + 50, -60), 26, 10, 95, PELO_ESC, 1.6, 20, seed=52 + s, op=.6))
-        for k, a in enumerate((-18, 0, 18)):
-            f.append(garra(54 * s + (k - 1) * 8, -62, 90 + a * s * -1 + 8 * s, 26, 3.6))
+        coxa = tubo([(26 * s, -150, 44), (58 * s, -142, 38), (84 * s, -134, 32)], pelo=5, seed=50 + s)
+        f.append(P(coxa, PELO, 2.6))
+        f.append(pelos(coxa, (20 * s - 40, -170, 20 * s + 80, -110), 22, 10, 20 * s + 90, PELO_ESC, 1.6, 20, seed=52 + s, op=.55))
+        canela = tubo([(84 * s, -132, 30), (88 * s, -100, 25), (78 * s, -66, 22)], pelo=5, seed=54 + s)
+        f.append(P(canela, PELO, 2.6))
+        f.append(pelos(canela, (60 * s - 30, -136, 60 * s + 50, -60), 14, 9, 95, PELO_ESC, 1.5, 15, seed=56 + s, op=.55))
+        for k, a in enumerate((-20, 0, 20)):
+            f.append(garra(76 * s + (k - 1) * 7 * s, -60, 90 - 30 * s + a, 22, 3.4))
     # tronco esguio e curvado (ombros caídos para a frente), pelo comprido
     tronco = [(-42, -300), (-56, -262), (-64, -210), (-64, -164), (-56, -136), (0, -126), (56, -136), (64, -164), (64, -210), (56, -262), (42, -300), (0, -312)]
     td = peludo(tronco, 9, 2, seed=61)
@@ -353,10 +357,14 @@ def tonho(pose="corpo"):
         f += [garra(128, -432, -112, 34, 5), garra(136, -436, -88, 36, 5), garra(144, -432, -64, 34, 5)]
     elif pose == "tela":
         # no telecentro: o braço comprido vai até o mouse, na mesa ao lado; o outro descansa no colo
-        bt = tubo([(-44, -294, 38), (-78, -266, 34), (-118, -240, 30), (-156, -226, 26), (-176, -222, 24)], pelo=6, seed=71)
+        hx, hy = mao
+        sx, sy = -44, -294
+        mx, my = (sx + hx) / 2, (sy + hy) / 2 + 46   # o cotovelo cede um pouco: braço comprido e pesado
+        bt = tubo([(sx, sy, 38), ((sx + mx) / 2, (sy + my) / 2 + 6, 34), (mx, my, 30), ((mx + hx) / 2, (my + hy) / 2, 27), (hx, hy, 24)], pelo=6, seed=71)
         f.append(P(bt, BRACO, 2.8))
-        f.append(pelos(bt, (-190, -300, -30, -210), 50, 13, 170, PELO_ESC, 1.6, 25, seed=72, op=.6))
-        f += [garra(-182, -230, 150, 26, 4.2), garra(-184, -222, 168, 27, 4.2), garra(-182, -214, 186, 25, 4.2)]
+        f.append(pelos(bt, (min(hx, sx) - 20, min(hy, sy) - 30, max(hx, sx) + 20, my + 30), 54, 13, 100, PELO_ESC, 1.6, 25, seed=72, op=.6))
+        ang = math.degrees(math.atan2(hy - my, hx - mx))
+        f += [garra(hx, hy - 6, ang - 30, 26, 4.2), garra(hx - 2, hy + 2, ang + 5, 27, 4.2), garra(hx, hy + 10, ang + 35, 25, 4.2)]
         bd = tubo([(44, -294, 38), (74, -252, 34), (84, -200, 30), (70, -164, 27), (36, -158, 24)], pelo=6, seed=73)
         f.append(P(bd, BRACO, 2.8))
         f.append(pelos(bd, (20, -300, 100, -150), 46, 13, 80, PELO_ESC, 1.6, 30, seed=74, op=.6))
@@ -403,13 +411,19 @@ def _jaci_cabeca(feliz=False):
     return c
 
 def _cauda():
-    """Cauda em bandeira: borda de cima lisa, pelos compridos caindo em mechas por baixo."""
-    cima = [(120, -150), (170, -180), (230, -196), (290, -190), (334, -168)]
-    mechas = [(338, -150), (326, -112), (314, -128), (300, -78), (288, -104), (270, -54), (258, -86), (238, -44), (226, -78), (206, -50), (196, -84), (174, -70), (160, -100), (140, -104), (126, -120)]
-    d = "M" + " L".join(f"{x} {y}" for x, y in _catmull_xy(cima)) + " " + " ".join(f"Q{(x + mechas[i-1][0]) / 2 + 6:.0f} {max(y, mechas[i-1][1]) + 10:.0f} {x} {y}" if i else f"L{x} {y}" for i, (x, y) in enumerate(mechas)) + "Z"
+    """Cauda em bandeira: uma silhueta só, borda de cima lisa e a de baixo com o pelo comprido caindo em franja contínua."""
+    cima = [(120, -150), (170, -178), (230, -190), (290, -186), (334, -172), (348, -154)]
+    baixo = [(348, -154), (342, -128), (322, -106), (292, -92), (258, -86), (222, -90), (190, -100), (160, -114), (136, -130)]
+    pc = _catmull_xy(cima); pb = _catmull_xy(baixo)
+    rnd = random.Random(93)
+    # franja: a borda de baixo ondula pouco, com pontas de mecha curtas e macias (nada de lóbulos)
+    pb = [(x + rnd.uniform(-2, 2), y + (5 if k % 3 == 1 else 0) + rnd.uniform(-1.5, 1.5)) for k, (x, y) in enumerate(pb)]
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pc + pb) + "Z"
     f = [P(d, JC_ESC, 3)]
-    f.append(pelos(d, (120, -210, 340, -40), 140, 30, 115, "#3f3026", 1.8, 22, seed=91, op=.8))
-    f.append(pelos(d, (140, -205, 330, -150), 40, 24, 30, "#8a7660", 1.6, 15, seed=92, op=.7))
+    # pelos compridos caindo para baixo e para trás, mais densos na franja
+    f.append(pelos(d, (120, -195, 348, -84), 130, 30, 100, "#3f3026", 1.8, 14, seed=91, op=.8))
+    f.append(pelos(d, (150, -130, 344, -84), 60, 22, 105, "#2e2219", 1.7, 10, seed=94, op=.75))
+    f.append(pelos(d, (140, -200, 330, -160), 40, 24, 20, "#8a7660", 1.6, 12, seed=92, op=.65))
     return f
 
 def _catmull_xy(pts):
