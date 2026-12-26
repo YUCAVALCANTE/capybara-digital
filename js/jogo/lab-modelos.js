@@ -130,7 +130,7 @@ const NAV = {
   criar(c) {
     const paginas = {};
     for (const [u, p] of Object.entries(c.paginas || {})) paginas[urlLimpa(u)] = p;
-    const e = { paginas, busca: c.busca || [], motor: c.motor || 'buscai.com.br', atual: null, pilha: [], baixados: [], enviados: [], log: [], termo: '', resultados: null, msg: null, info: false };
+    const e = { paginas, busca: c.busca || [], motor: c.motor || 'buscai.exemplo', atual: null, pilha: [], baixados: [], enviados: [], log: [], termo: '', resultados: null, msg: null, info: false };
     if (c.inicio) NAV.abrir(e, c.inicio);
     return e;
   },

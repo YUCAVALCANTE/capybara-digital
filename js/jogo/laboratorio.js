@@ -263,7 +263,7 @@ function APARELHO_NAV(e, disparar, ex, ui) {
   const dom = M.dominio(atual);
   const info = e.info && !naBusca ? h('div', { class: 'nav-info', role: 'note' },
     h('p', {}, L('Você está em: ', 'You are on: '), h('b', { class: 'nav-dom' }, dom)),
-    h('p', { class: 'lab-ajuda' }, L('Leia o domínio de trás para frente, a partir da primeira barra: o que manda é o final. “igara.gov.br” é do governo; “igara.gov.br.cadastro-online.site” é de quem registrou “cadastro-online.site”.', 'Read the domain backwards from the first slash: the ending is what counts. “igara.gov.br” is the government; “igara.gov.br.cadastro-online.site” belongs to whoever registered “cadastro-online.site”.')),
+    h('p', { class: 'lab-ajuda' }, L('Leia o domínio de trás para frente, a partir da primeira barra: o que manda é o final. “igara.gov.br” é do governo; “igara.gov.br.cadastro-online.exemplo” é de quem registrou “cadastro-online.exemplo”.', 'Read the domain backwards from the first slash: the ending is what counts. “igara.gov.br” is the government; “igara.gov.br.cadastro-online.exemplo” belongs to whoever registered “cadastro-online.exemplo”.')),
     pag?.info ? rico(pag.info, 'p', { class: 'lab-ajuda' }) : null) : null;
   let corpo;
   if (naBusca) {

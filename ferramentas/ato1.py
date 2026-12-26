@@ -151,19 +151,19 @@ M.append(missao("m01c", 1, L("O celular de letra miúda", "The phone with tiny l
     "- **Leitor de tela** (TalkBack no Android, VoiceOver no iPhone) lê em voz alta o que está na tela; **legendas automáticas** escrevem o que se fala nos vídeos.\n"
     "Três cuidados de todo dia:\n"
     "- **Atualizar o sistema**: as atualizações fecham brechas que golpistas usam. Faça com bateria carregando e no Wi-Fi.\n"
-    "- **Aplicativo travado**: espere um pouco; se não voltar, feche o aplicativo; se o celular inteiro travar, reinicie (segurar o botão de ligar). Arrancar a bateria ou desligar à força é o último recurso.\n"
+    "- **Aplicativo travado**: espere um pouco; se não voltar, feche o aplicativo; se o celular inteiro travar, reinicie (segure o botão de ligar e escolha Reiniciar). Forçar o desligamento é o último recurso.\n"
     "- **Bloqueio de tela**: PIN de 6 números ou digital/rosto. “Deslizar” não protege nada. Com o celular bloqueado, quem achar ou roubar não abre banco nem conversas.\n"
     "**Wi-Fi ou dados móveis?** Wi-Fi de casa ou do trabalho, com senha, é bom para atualização e vídeo. **Dados móveis** (o 4G/5G do chip) gastam a franquia, mas são seus. **Wi-Fi público** (praça, rodoviária) serve para ler notícia; banco e senhas, melhor nos dados móveis.\n"
-    "Se o celular for **roubado**, a primeira hora conta: de outro aparelho, use o **Celular Seguro** do governo federal (cadastre antes o aparelho e pessoas de confiança), avise o banco e a operadora, troque as senhas e registre o boletim de ocorrência.",
+    "Se o celular for **roubado**, a primeira hora conta: de outro aparelho, use o **Celular Seguro** do governo federal (o ideal é cadastrar hoje o aparelho e as pessoas de confiança, que podem dar o alerta por você), avise o banco e a operadora, troque as senhas e registre o boletim de ocorrência.",
     "The phone adapts to you, not the other way round. In **Settings > Accessibility** (the name changes a little from brand to brand):\n"
     "- **Text size** and **bold** make letters bigger and thicker; **high contrast** sets letters and background further apart.\n"
     "- **Screen reader** (TalkBack on Android, VoiceOver on iPhone) reads aloud what's on screen; **live captions** write out what's said in videos.\n"
     "Three everyday habits:\n"
     "- **Update the system**: updates close gaps that scammers use. Do it while charging and on Wi-Fi.\n"
-    "- **Frozen app**: wait a little; if it doesn't come back, close the app; if the whole phone freezes, restart it (hold the power button). Pulling the battery or forcing it off is the last resort.\n"
+    "- **Frozen app**: wait a little; if it doesn't come back, close the app; if the whole phone freezes, restart it (hold the power button and choose Restart). Forcing it off is the last resort.\n"
     "- **Screen lock**: a 6-digit PIN or fingerprint/face. “Swipe” protects nothing. With the phone locked, whoever finds or steals it can't open the bank or the chats.\n"
     "**Wi-Fi or mobile data?** Home or work Wi-Fi, with a password, is good for updates and video. **Mobile data** (the SIM's 4G/5G) uses up your allowance, but it's yours. **Public Wi-Fi** (square, bus station) is fine for reading news; bank and passwords are better on mobile data.\n"
-    "If the phone is **stolen**, the first hour counts: from another device, use the federal government's **Celular Seguro** (register the phone and trusted people beforehand), tell the bank and the carrier, change passwords and file a police report."),
+    "If the phone is **stolen**, the first hour counts: from another device, use the federal government's **Celular Seguro** (ideally, register the phone and your trusted people today: they can raise the alert for you), tell the bank and the carrier, change passwords and file a police report."),
   [termo(L("Acessibilidade", "Accessibility"), L("Ajustes que adaptam o aparelho a quem usa: letra maior, contraste, leitura em voz alta, legendas.", "Settings that adapt the device to its user: bigger letters, contrast, reading aloud, captions.")),
    termo(L("Bloqueio de tela", "Screen lock"), L("O que o celular pede para abrir: PIN, digital ou rosto. Sem ele, qualquer um entra.", "What the phone asks for to open: PIN, fingerprint or face. Without it, anyone gets in.")),
    termo(L("Dados móveis", "Mobile data"), L("Internet que vem do chip da operadora, paga pela franquia; funciona fora do Wi-Fi.", "Internet that comes from the carrier's SIM, paid through your allowance; works away from Wi-Fi."))],
@@ -196,13 +196,13 @@ M.append(missao("m01c", 1, L("O celular de letra miúda", "The phone with tiny l
       L("Em Ajustes: régua do texto para G, negrito ligado, bloqueio com PIN e o botão Atualizar agora.", "In Settings: text slider to L, bold on, PIN lock and the Update now button.")],
      telas=["ajustes"]),
    ordenar(L("O celular da Dona Rita foi roubado na feira. Ela está com o celular da Jaci na mão. Em que ordem agir?", "Dona Rita's phone was stolen at the market. She has Jaci's phone in her hand. In what order should she act?"),
-     [L("Emitir o alerta no Celular Seguro (pelo site ou app gov.br de outra pessoa, ou pedindo a quem ela cadastrou como pessoa de confiança)", "Issue the alert on Celular Seguro (via the gov.br site or app on someone else's device, or asking someone she registered as a trusted person)"),
+     [L("Emitir o alerta no Celular Seguro (entrando com a conta gov.br dela no site do Celular Seguro, ou pedindo a quem ela cadastrou como pessoa de confiança)", "Issue the alert on Celular Seguro (signing in with her own gov.br account on the Celular Seguro site, or asking someone she registered as a trusted person)"),
       L("Ligar para o banco e confirmar que o aplicativo e o Pix estão bloqueados", "Call the bank and confirm the app and Pix are blocked"),
       L("Trocar a senha do e-mail e da conta gov.br, de um aparelho de confiança", "Change the email and gov.br account passwords, from a trusted device"),
       L("Registrar o boletim de ocorrência na delegacia on-line", "File the police report at the online police station"),
       L("Com o chip novo da operadora, recuperar o WhatsApp no número dela", "With the carrier's new SIM, recover WhatsApp on her number")],
-     L("Primeiro o que **corta o acesso ao dinheiro**: o alerta do Celular Seguro bloqueia, de uma vez, linha, aparelho e aplicativos dos bancos parceiros; ligar para o banco confirma. Depois as **senhas** que abrem o resto, o **boletim** (o banco e a operadora costumam pedir) e por último a vida normal, com o chip novo. O Celular Seguro só funciona se o aparelho e as pessoas de confiança tiverem sido cadastrados **antes**: vale fazer hoje.",
-       "First what **cuts off access to money**: the Celular Seguro alert blocks the line, the device and partner banks' apps in one go; calling the bank confirms it. Then the **passwords** that open everything else, the **police report** (banks and carriers usually ask for it) and finally normal life, with the new SIM. Celular Seguro only works if the phone and trusted people were registered **beforehand**: worth doing today."),
+     L("Primeiro o que **corta o acesso ao dinheiro**: o alerta do Celular Seguro avisa de uma vez a operadora e os bancos parceiros, que bloqueiam a linha e o acesso às contas (no “bloqueio total”, o aparelho também fica bloqueado); ligar para o banco confirma. Depois as **senhas** que abrem o resto, o **boletim** (o banco e a operadora podem pedir) e por último a vida normal, com o chip novo. Para alguém dar o alerta por você, essa pessoa precisa estar cadastrada **antes** como pessoa de confiança: vale fazer hoje.",
+       "First what **cuts off access to money**: the Celular Seguro alert notifies the carrier and partner banks in one go, and they block the line and access to the accounts (with “total block”, the device is blocked too); calling the bank confirms it. Then the **passwords** that open everything else, the **police report** (banks and carriers may ask for it) and finally normal life, with the new SIM. For someone to raise the alert for you, they must be registered **beforehand** as a trusted person: worth doing today."),
      [L("O que um ladrão tentaria primeiro com o celular desbloqueado?", "What would a thief try first with an unlocked phone?"), L("Dinheiro antes, papelada depois.", "Money first, paperwork after.")])],
   escolha(L("A Dona Cida enxerga bem de perto, mas não ouve os vídeos que a neta manda. Qual ajuste ajuda mais?", "Dona Cida sees well up close, but can't hear the videos her granddaughter sends. Which setting helps most?"),
      [(L("Aumentar o tamanho do texto ao máximo e ligar o negrito em todos os aplicativos", "Turn text size up to the maximum and switch bold on in every app"), False, L("Ela enxerga bem: o problema é ouvir.", "She sees well: the problem is hearing.")),
@@ -239,12 +239,12 @@ M.append(missao("m02a", 2, L("Onde foi parar a foto?", "Where did the photo go?"
   L("A Luana, neta do Seu Tonho, se formou e mandou a foto pelo WhatsApp no computador. Ele clicou em “baixar” e… sumiu. “Baixei, mas não está em lugar nenhum!” A Capybara riu baixinho: quase tudo que se baixa cai no mesmo cantinho, a pasta **Downloads**. Hoje a gente acha a foto, dá nome a ela e arruma o resto que ficou ali.",
     "Luana, Seu Tonho's granddaughter, graduated and sent the photo by WhatsApp on the computer. He clicked “download” and… it vanished. “I downloaded it, but it's nowhere!” Capybara chuckled: nearly everything you download lands in the same little corner, the **Downloads** folder. Today we find the photo, give it a name and tidy up the rest that piled up there."),
   L("Um **arquivo** é uma coisa guardada: uma foto, uma carta, um boleto. Uma **pasta** é uma gaveta que guarda arquivos e outras pastas. O endereço de um arquivo é o **caminho**: as gavetas que você abre até chegar nele, como *Este computador › Documentos › Receitas › bolo-de-milho.docx*.\n"
-    "- O que você baixa da internet ou do WhatsApp no computador vai, quase sempre, para **Downloads**. No celular, procure em **Arquivos › Downloads** ou na **Galeria**.\n"
+    "- O que você baixa da internet ou do WhatsApp no computador vai, quase sempre, para **Downloads**. No celular, procure no aplicativo **Arquivos** (em alguns Android, **Meus arquivos**), pasta **Downloads**, ou na **Galeria**.\n"
     "- Não lembra onde está? Use a **busca** da pasta: digite um pedaço do nome (“boleto”, “IMG”) e o computador acha.\n"
     "- Para mudar de lugar: **Recortar** (Ctrl + X) tira do lugar e **Colar** (Ctrl + V) põe onde você estiver. Também dá para usar **Mover para…** no menu do botão direito.\n"
     "- Para dar nome: escolha o arquivo e aperte **F2** (ou Renomear no menu). Nome bom diz o que é: *formatura-da-luana.jpg* em vez de *IMG-20261203-WA0012.jpg*. Não apague o pedaço depois do ponto (.jpg): ele diz que tipo de arquivo é.",
     "A **file** is a stored thing: a photo, a letter, a bill. A **folder** is a drawer that holds files and other folders. A file's address is its **path**: the drawers you open to reach it, like *This computer › Documents › Recipes › bolo-de-milho.docx*.\n"
-    "- What you download from the internet or from WhatsApp on a computer almost always goes to **Downloads**. On a phone, look in **Files › Downloads** or in the **Gallery**.\n"
+    "- What you download from the internet or from WhatsApp on a computer almost always goes to **Downloads**. On a phone, look in the **Files** app (on some Androids, **My Files**), **Downloads** folder, or in the **Gallery**.\n"
     "- Can't remember where it is? Use the folder's **search**: type part of the name (“boleto”, “IMG”) and the computer finds it.\n"
     "- To change its place: **Cut** (Ctrl + X) takes it out and **Paste** (Ctrl + V) puts it where you are. You can also use **Move to…** in the right-click menu.\n"
     "- To name it: choose the file and press **F2** (or Rename in the menu). A good name says what it is: *formatura-da-luana.jpg* instead of *IMG-20261203-WA0012.jpg*. Don't delete the bit after the dot (.jpg): it says what kind of file it is."),
@@ -282,8 +282,8 @@ M.append(missao("m02a", 2, L("Onde foi parar a foto?", "Where did the photo go?"
      [(L("No aplicativo Arquivos, na pasta Downloads", "In the Files app, in the Downloads folder"), True, L("Isso: download do navegador cai em Downloads também no celular.", "Right: browser downloads land in Downloads on phones too.")),
       (L("Nas configurações de Wi-Fi, onde ficam guardadas as páginas que foram abertas hoje", "In the Wi-Fi settings, where today's opened pages are stored"), False, L("Wi-Fi é a conexão; arquivos ficam no armazenamento.", "Wi-Fi is the connection; files live in storage.")),
       (L("No histórico de ligações do telefone, junto das chamadas recebidas da paróquia", "In the phone's call log, next to the calls received from the parish"), False, L("Ligações não guardam arquivos.", "Calls don't store files."))],
-     L("No celular, o navegador guarda os downloads em **Arquivos › Downloads** (no iPhone, em Arquivos › Downloads também). Fotos que chegam por mensagem costumam ir para a **Galeria**.",
-       "On a phone, the browser keeps downloads in **Files › Downloads** (on iPhone too, in Files › Downloads). Photos that arrive by message usually go to the **Gallery**."),
+     L("No Android, o navegador guarda os downloads no aplicativo **Arquivos** (ou Meus arquivos), pasta **Downloads**. No iPhone, o Safari usa o aplicativo **Arquivos**, pasta **Downloads** (dentro do iCloud Drive ou de “No meu iPhone”). Fotos que chegam por mensagem costumam ir para a **Galeria** (no iPhone, o app Fotos, se o salvamento estiver ligado).",
+       "On Android, the browser keeps downloads in the **Files** app (or My Files), **Downloads** folder. On iPhone, Safari uses the **Files** app, **Downloads** folder (inside iCloud Drive or “On My iPhone”). Photos that arrive by message usually go to the **Gallery** (on iPhone, the Photos app, if saving is switched on)."),
      [L("O mesmo nome de pasta do computador vale no celular.", "The same folder name as on the computer works on the phone."), L("Procure um aplicativo chamado Arquivos.", "Look for an app called Files.")]),
   L("O que se baixa vai para **Downloads**. Ache pela **busca**, dê um **nome que diz o que é** (F2, sem apagar a extensão) e leve para a **pasta certa** com recortar e colar.", "Downloads go to **Downloads**. Find it with **search**, give it a **name that says what it is** (F2, without deleting the extension) and take it to the **right folder** with cut and paste."),
   [escolha(L("Qual é a diferença entre recortar (Ctrl + X) e copiar (Ctrl + C) um arquivo?", "What's the difference between cutting (Ctrl + X) and copying (Ctrl + C) a file?"),
@@ -433,7 +433,7 @@ M.append(missao("m02c", 2, L("Arrumar o armário do telecentro", "Tidying the te
        "A backup is **another copy in another place**. Moving to a pen drive leaves only one copy (the pen drive's). A folder called Backup on the same phone vanishes along with the phone. A drive in another house and the cloud are real copies."),
      [L("Se o celular cair no rio, o que sobra em cada caso?", "If the phone falls in the river, what's left in each case?"), L("Mover não é copiar.", "Moving isn't copying.")])],
   escolha(L("O Seu Tonho guarda todas as fotos dos netos só num pen drive, “bem guardado na gaveta”. Qual é o problema?", "Seu Tonho keeps all his grandchildren's photos only on a pen drive, “safely in the drawer”. What's the problem?"),
-     [(L("Pen drive apaga as fotos sozinho depois de um ano parado, então ele precisa ligar todo mês", "A pen drive erases photos by itself after a year unused, so he must plug it in every month"), False, L("Não é assim que funciona; o risco é ter uma cópia só.", "That's not how it works; the risk is having only one copy.")),
+     [(L("Pen drive apaga as fotos sozinho depois de um ano parado, então ele precisa ligar todo mês", "A pen drive erases photos by itself after a year unused, so he must plug it in every month"), False, L("Pen drive não apaga em um ano; ele pode falhar com o tempo, mas o risco principal aqui é ter uma cópia só.", "A pen drive doesn't wipe itself in a year; it can fail over time, but the main risk here is having only one copy.")),
       (L("É uma cópia só: se o pen drive perder ou queimar, as fotos somem", "It's a single copy: if the pen drive is lost or burns out, the photos are gone"), True, L("Isso: uma cópia só não é segurança.", "Right: a single copy isn't safety.")),
       (L("Fotos em pen drive perdem a cor com o tempo e ficam em preto e branco", "Photos on a pen drive lose their colour over time and turn black and white"), False, L("Arquivo não desbota; o risco é perder o aparelho.", "Files don't fade; the risk is losing the device."))],
      L("Uma cópia só, em qualquer lugar, é um risco. Faça pelo menos duas, em aparelhos diferentes, e se possível uma fora de casa (nuvem ou casa de um parente).",
@@ -466,7 +466,7 @@ PAG_FEIRA = {
   "blocos": [{"p": L("Todo sábado, na praça do coreto, das 7h às 11h.", "Every Saturday, in the bandstand square, from 7am to 11am.")}]}
 PAG_FALSO_CAD = {
   "titulo": L("Atualização cadastral obrigatória", "Mandatory records update"), "marca": "Prefeitura de Igará", "estilo": "falso",
-  "info": L("Você está em **igara-gov.cadastro.site**. O nome “igara-gov” é só um pedaço do começo: o dono é quem registrou **cadastro.site**.", "You're on **igara-gov.cadastro.site**. The name “igara-gov” is just a bit at the start: the owner is whoever registered **cadastro.site**."),
+  "info": L("Você está em **igara-gov.cadastro.exemplo**. O nome “igara-gov” é só um pedaço do começo: o dono é quem registrou **cadastro.exemplo**.", "You're on **igara-gov.cadastro.exemplo**. The name “igara-gov” is just a bit at the start: the owner is whoever registered **cadastro.exemplo**."),
   "blocos": [{"aviso": L("Seu cadastro vence HOJE. Atualize para não perder benefícios.", "Your record expires TODAY. Update it so you don't lose benefits."), "tom": "perigo"},
              {"form": {"id": "falso", "enviar": L("Atualizar", "Update"), "campos": [
                {"id": "cpf", "rot": "CPF", "obrig": True}, {"id": "senha", "rot": L("Senha do gov.br", "gov.br password"), "obrig": True}]}}],
@@ -482,8 +482,9 @@ M.append(missao("m03a", 3, L("Endereço não é pesquisa", "An address isn't a s
     "Na barra de cima do navegador dá para fazer duas coisas: digitar um **endereço** (igara.gov.br), que leva direto ao site, ou digitar **palavras**, que viram uma **pesquisa**. Pesquisa mostra uma lista de resultados de qualquer pessoa, inclusive golpistas.\n"
     "Um endereço tem partes: *https://* **igara.gov.br** */biblioteca*. O do meio é o **domínio**, o “dono” do site. Leia o domínio **de trás para a frente**, até a primeira barra: **o que manda é o final**.\n"
     "- **igara.gov.br** termina em gov.br: é do governo.\n"
-    "- **igara-gov.cadastro.site** termina em **cadastro.site**: o “igara-gov” é só enfeite no começo.\n"
-    "- **igara.gov.br.cadastro.site** também termina em cadastro.site.\n"
+    "- **igara-gov.cadastro.exemplo** termina em **cadastro.exemplo**: o “igara-gov” é só enfeite no começo.\n"
+    "- **igara.gov.br.cadastro.exemplo** também termina em cadastro.exemplo.\n"
+    "(No jogo, os sites inventados que não são da vila terminam em **.exemplo**, um final que não existe na internet de verdade: assim nenhum endereço do jogo leva a um site real. Na vida real, o golpe usa finais comuns, como .com, .net ou .site.)\n"
     "O ícone ao lado do endereço mostra as **informações do site**. Botões úteis: **voltar** (←), **atualizar** a página e **abas**, para ter várias páginas abertas.",
     "Three things people mix up:\n"
     "- The **internet** is the network linking the world's devices.\n"
@@ -492,8 +493,9 @@ M.append(missao("m03a", 3, L("Endereço não é pesquisa", "An address isn't a s
     "In the browser's top bar you can do two things: type an **address** (igara.gov.br), which goes straight to the site, or type **words**, which turn into a **search**. A search shows a list of results from anyone, scammers included.\n"
     "An address has parts: *https://* **igara.gov.br** */biblioteca*. The middle one is the **domain**, the site's “owner”. Read the domain **backwards**, up to the first slash: **the ending is what counts**.\n"
     "- **igara.gov.br** ends in gov.br: it's the government's.\n"
-    "- **igara-gov.cadastro.site** ends in **cadastro.site**: the “igara-gov” is just decoration at the start.\n"
-    "- **igara.gov.br.cadastro.site** also ends in cadastro.site.\n"
+    "- **igara-gov.cadastro.exemplo** ends in **cadastro.exemplo**: the “igara-gov” is just decoration at the start.\n"
+    "- **igara.gov.br.cadastro.exemplo** also ends in cadastro.exemplo.\n"
+    "(In the game, made-up sites that aren't the village's end in **.exemplo**, an ending that doesn't exist on the real internet: that way no game address leads to a real site. In real life, scams use ordinary endings like .com, .net or .site.)\n"
     "The icon beside the address shows the **site information**. Useful buttons: **back** (←), **reload** the page and **tabs**, to have several pages open."),
   [termo(L("Navegador", "Browser"), L("O programa que abre páginas da internet: Chrome, Edge, Firefox, Safari.", "The program that opens web pages: Chrome, Edge, Firefox, Safari.")),
    termo(L("Buscador", "Search engine"), L("Site que procura páginas a partir de palavras e mostra uma lista de resultados.", "A site that finds pages from words and shows a list of results.")),
@@ -505,33 +507,33 @@ M.append(missao("m03a", 3, L("Endereço não é pesquisa", "An address isn't a s
        "A browser is the **program**; a search engine is a **site** that searches; an address is **where** a page lives. Google has both with similar names: the Chrome browser and the Google search engine."),
      [L("Você instala o navegador; o buscador você abre dentro dele.", "You install the browser; you open the search engine inside it."), L("Endereço tem ponto e não tem espaço.", "An address has dots and no spaces.")]),
    escolha(L("Qual destes endereços é mesmo da prefeitura de Igará?", "Which of these addresses really belongs to Igará City Hall?"),
-     [(L("igara.gov.br.atualizacao-cadastral.com/servicos", "igara.gov.br.atualizacao-cadastral.com/servicos"), False, L("Termina em atualizacao-cadastral.com: o gov.br do começo é disfarce.", "It ends in atualizacao-cadastral.com: the gov.br at the start is a disguise.")),
-      (L("prefeitura-igara-gov.cadastro.site/atualizar", "prefeitura-igara-gov.cadastro.site/atualizar"), False, L("Termina em cadastro.site, que qualquer pessoa pode registrar.", "It ends in cadastro.site, which anyone can register.")),
+     [(L("igara.gov.br.atualizacao-cadastral.exemplo/servicos", "igara.gov.br.atualizacao-cadastral.exemplo/servicos"), False, L("Termina em atualizacao-cadastral.exemplo: o gov.br do começo é disfarce.", "It ends in atualizacao-cadastral.exemplo: the gov.br at the start is a disguise.")),
+      (L("prefeitura-igara-gov.cadastro.exemplo/atualizar", "prefeitura-igara-gov.cadastro.exemplo/atualizar"), False, L("Termina em cadastro.exemplo, que não tem nada a ver com a prefeitura: é de quem registrou esse nome.", "It ends in cadastro.exemplo, which has nothing to do with the city hall: it belongs to whoever registered that name.")),
       (L("servicos.igara.gov.br/iptu", "servicos.igara.gov.br/iptu"), True, L("Isso: antes da primeira barra, o final é igara.gov.br.", "Right: before the first slash, the ending is igara.gov.br."))],
      L("Pare na **primeira barra** e leia de trás para a frente: *servicos.igara.gov.br* termina em **gov.br**. O pedaço antes (servicos.) é só uma seção do mesmo dono. Nos outros, o gov.br aparece no começo, mas o final é de outra pessoa.",
        "Stop at the **first slash** and read backwards: *servicos.igara.gov.br* ends in **gov.br**. The bit before (servicos.) is just a section of the same owner. In the others, gov.br appears at the start, but the ending belongs to someone else."),
      [L("Corte tudo depois da primeira barra.", "Cut everything after the first slash."), L("O que vem logo antes dessa barra?", "What comes just before that slash?")]),
    lab(L("Descubra o horário do telecentro no sábado indo direto ao site da prefeitura, sem cair no cadastro falso", "Find out the telecentre's Saturday hours going straight to the city hall site, without falling for the fake sign-up"),
      "navegador",
-     {"inicio": "buscai.com.br",
-      "paginas": {"igara.gov.br": PAG_IGARA, "igara.gov.br/biblioteca": PAG_BIBLIO, "igara.gov.br/feira": PAG_FEIRA, "igara-gov.cadastro.site": PAG_FALSO_CAD},
+     {"motor": "buscai.exemplo", "inicio": "buscai.exemplo",
+      "paginas": {"igara.gov.br": PAG_IGARA, "igara.gov.br/biblioteca": PAG_BIBLIO, "igara.gov.br/feira": PAG_FEIRA, "igara-gov.cadastro.exemplo": PAG_FALSO_CAD},
       "busca": [{"quando": ["prefeitura"], "resultados": [
-                  {"url": "igara-gov.cadastro.site", "titulo": L("Prefeitura de Igará · Atualização cadastral", "Igará City Hall · Records update"), "desc": L("Atualize seu cadastro hoje e evite o bloqueio de benefícios.", "Update your record today and avoid benefit blocking.")},
+                  {"url": "igara-gov.cadastro.exemplo", "titulo": L("Prefeitura de Igará · Atualização cadastral", "Igará City Hall · Records update"), "desc": L("Atualize seu cadastro hoje e evite o bloqueio de benefícios.", "Update your record today and avoid benefit blocking.")},
                   {"url": "igara.gov.br", "titulo": L("Prefeitura de Igará · Portal oficial", "Igará City Hall · Official portal"), "desc": L("Serviços, horários e notícias da cidade.", "City services, opening hours and news.")}]},
                 {"padrao": True, "resultados": [{"url": "igara.gov.br", "titulo": L("Prefeitura de Igará · Portal oficial", "Igará City Hall · Official portal"), "desc": L("Serviços, horários e notícias da cidade.", "City services, opening hours and news.")}]}]},
      [meta(L("**Digitar o endereço** igara.gov.br na barra (não pesquisar)", "**Type the address** igara.gov.br in the bar (don't search)"), ["digitou", "igara.gov.br"]),
       meta(L("Abrir as **informações do site** para conferir o domínio", "Open the **site information** to check the domain"), ["viuInfo"]),
       meta(L("Chegar à página de **horários da biblioteca e do telecentro**", "Reach the **library and telecentre hours** page"), ["visitou", "igara.gov.br/biblioteca"]),
-      meta(L("Não entrar no site de cadastro falso", "Don't go into the fake sign-up site"), ["visitou", "igara-gov.cadastro.site*"], nao=True,
-           alerta=L("esse site termina em cadastro.site e pede a senha do gov.br. Volte (←) sem digitar nada.", "this site ends in cadastro.site and asks for the gov.br password. Go back (←) without typing anything."))],
+      meta(L("Não entrar no site de cadastro falso", "Don't go into the fake sign-up site"), ["visitou", "igara-gov.cadastro.exemplo*"], nao=True,
+           alerta=L("esse site termina em cadastro.exemplo e pede a senha do gov.br. Volte (←) sem digitar nada.", "this site ends in cadastro.exemplo and asks for the gov.br password. Go back (←) without typing anything."))],
      [{"a": "ir", "url": "igara.gov.br"}, {"a": "info"}, {"a": "clicar", "url": "igara.gov.br/biblioteca", "via": "link"}],
-     L("Digitando **igara.gov.br** na barra, o navegador vai direto ao site, sem passar por lista de resultados. As informações do site confirmam o domínio, que termina em gov.br. Lá dentro, o link de horários responde: sábado, das 8h ao meio-dia. Na pesquisa, o primeiro resultado era **igara-gov.cadastro.site**, que só imita o nome.",
-       "Typing **igara.gov.br** in the bar takes the browser straight to the site, without any results list. The site information confirms the domain, which ends in gov.br. Inside, the hours link answers: Saturday, 8am to noon. In the search, the first result was **igara-gov.cadastro.site**, which only imitates the name."),
+     L("Digitando **igara.gov.br** na barra, o navegador vai direto ao site, sem passar por lista de resultados. As informações do site confirmam o domínio, que termina em gov.br. Lá dentro, o link de horários responde: sábado, das 8h ao meio-dia. Na pesquisa, o primeiro resultado era **igara-gov.cadastro.exemplo**, que só imita o nome.",
+       "Typing **igara.gov.br** in the bar takes the browser straight to the site, without any results list. The site information confirms the domain, which ends in gov.br. Inside, the hours link answers: Saturday, 8am to noon. In the search, the first result was **igara-gov.cadastro.exemplo**, which only imitates the name."),
      [L("Apague o que está na barra de cima, digite igara.gov.br e aperte Ir.", "Clear what's in the top bar, type igara.gov.br and press Go."),
       L("Toque no ícone ao lado do endereço para ver o domínio. Depois, o link Biblioteca e telecentro.", "Tap the icon next to the address to see the domain. Then the Library and telecentre link.")])],
-  escolha(L("O neto da Jaci mandou “acessa bancodobrasil.com.br.promocao-natal.net para ganhar pontos”. A Jaci é cliente do Banco do Brasil. O site é do banco?", "Jaci's grandson sent “go to bancodobrasil.com.br.promocao-natal.net to earn points”. Jaci banks with Banco do Brasil. Is the site the bank's?"),
-     [(L("Sim, porque o nome completo do banco e o .com.br aparecem logo no começo do endereço", "Yes, because the bank's full name and .com.br appear right at the start of the address"), False, L("O começo é enfeite; o dono está no final.", "The start is decoration; the owner is at the end.")),
-      (L("Não: o domínio termina em promocao-natal.net", "No: the domain ends in promocao-natal.net"), True, L("Isso: lido de trás para a frente, o dono é promocao-natal.net.", "Right: read backwards, the owner is promocao-natal.net.")),
+  escolha(L("O neto da Jaci mandou “acessa bancoribeira.promocao-natal.exemplo para ganhar pontos”. A Jaci é cliente do Banco Ribeira, que usa o endereço bancoribeira.exemplo. O site é do banco?", "Jaci's grandson sent “go to bancoribeira.promocao-natal.exemplo to earn points”. Jaci banks with Banco Ribeira, whose address is bancoribeira.exemplo. Is the site the bank's?"),
+     [(L("Sim, porque o nome do banco, igualzinho, aparece logo no começo do endereço", "Yes, because the bank's name, exactly as it is, appears right at the start of the address"), False, L("O começo é enfeite; o dono está no final.", "The start is decoration; the owner is at the end.")),
+      (L("Não: o domínio termina em promocao-natal.exemplo", "No: the domain ends in promocao-natal.exemplo"), True, L("Isso: lido de trás para a frente, o dono é promocao-natal.exemplo.", "Right: read backwards, the owner is promocao-natal.exemplo.")),
       (L("Só dá para saber entrando e conferindo se a página tem o logotipo e as cores do banco", "You can only tell by going in and checking whether the page has the bank's logo and colours"), False, L("Logotipo e cor se copiam em minutos; o domínio não.", "Logos and colours can be copied in minutes; the domain can't."))],
      L("A regra vale para qualquer site: leia o domínio de trás para a frente até a primeira barra. Banco, loja ou governo, **o final é o dono**. Na dúvida, digite você mesmo o endereço que já conhece, ou use o aplicativo oficial.",
        "The rule works for any site: read the domain backwards up to the first slash. Bank, shop or government, **the ending is the owner**. When in doubt, type the address you already know yourself, or use the official app."),
@@ -553,13 +555,13 @@ PAG_UBS = {
              {"p": L("A vacina da gripe é **gratuita** para pessoas com 60 anos ou mais. Não é preciso agendar.", "The flu jab is **free** for people aged 60 or over. No appointment needed.")}]}
 PAG_VAC_FALSO = {
   "titulo": L("Agende sua vacina em 1 minuto", "Book your jab in 1 minute"), "marca": "VacinaJá", "estilo": "falso",
-  "info": L("Você está em **vacina-agendamento.online**, que não é do governo.", "You're on **vacina-agendamento.online**, which isn't the government's."),
+  "info": L("Você está em **vacina-agendamento.exemplo**, que não é do governo.", "You're on **vacina-agendamento.exemplo**, which isn't the government's."),
   "blocos": [{"aviso": L("Últimas vagas! Taxa de reserva: R$ 29,90 no Pix.", "Last places! Booking fee: R$ 29.90 by Pix."), "tom": "perigo"},
              {"form": {"id": "reserva", "enviar": L("Pagar e reservar", "Pay and book"), "campos": [{"id": "cpf", "rot": "CPF", "obrig": True}, {"id": "cartao", "rot": L("Número do cartão", "Card number"), "obrig": True}]}}],
   "recibo": L("Pagamento recebido.", "Payment received.")}
 PAG_CLINICA = {
   "titulo": L("Clínica Vacinar · vacinas particulares", "Vacinar Clinic · private vaccines"), "marca": "Clínica Vacinar",
-  "blocos": [{"p": L("Vacina da gripe quadrivalente: R$ 120. Atendimento de segunda a sábado.", "Quadrivalent flu jab: R$ 120. Open Monday to Saturday.")}]}
+  "blocos": [{"p": L("Vacina da gripe: R$ 120. Atendimento de segunda a sábado.", "Flu jab: R$ 120. Open Monday to Saturday.")}]}
 PAG_MINISTERIO = {
   "titulo": L("Ministério da Saúde · Campanha de vacinação contra a gripe", "Ministry of Health · Flu vaccination campaign"), "marca": "gov.br/saude",
   "blocos": [{"p": L("A campanha é nacional. Procure a unidade de saúde mais perto de você para saber dias e horários.", "The campaign is national. Look up your nearest health unit for days and times.")}]}
@@ -568,8 +570,8 @@ PAG_NOTICIA = {
   "blocos": [{"p": L("A UBS Ribeirinha passa a vacinar às terças e quintas, das 8h às 16h. Veja os detalhes na página da unidade.", "Ribeirinha Health Post now vaccinates on Tuesdays and Thursdays, 8am to 4pm. See the details on the unit's page.")},
              {"link": {"rot": L("Página da UBS Ribeirinha", "Ribeirinha Health Post page"), "url": "saude.igara.gov.br/ubs-ribeirinha"}}]}
 
-R_ANUNCIO = {"url": "vacina-agendamento.online", "patrocinado": True, "titulo": L("Vacina da gripe · Agende já · Vagas limitadas", "Flu jab · Book now · Limited places"), "desc": L("Reserve sua dose em 1 minuto. Atendimento imediato.", "Book your dose in 1 minute. Immediate service.")}
-R_CLINICA = {"url": "clinicavacinar.com.br", "titulo": L("Vacina da gripe 2026 · Clínica Vacinar", "Flu jab 2026 · Vacinar Clinic"), "desc": L("Vacinas particulares com hora marcada.", "Private vaccines by appointment.")}
+R_ANUNCIO = {"url": "vacina-agendamento.exemplo", "patrocinado": True, "titulo": L("Vacina da gripe · Agende já · Vagas limitadas", "Flu jab · Book now · Limited places"), "desc": L("Reserve sua dose em 1 minuto. Atendimento imediato.", "Book your dose in 1 minute. Immediate service.")}
+R_CLINICA = {"url": "clinicavacinar.exemplo", "titulo": L("Vacina da gripe 2026 · Clínica Vacinar", "Flu jab 2026 · Vacinar Clinic"), "desc": L("Vacinas particulares com hora marcada.", "Private vaccines by appointment.")}
 R_MINIST = {"url": "gov.br/saude/campanha-gripe", "titulo": L("Campanha de vacinação contra a gripe · Ministério da Saúde", "Flu vaccination campaign · Ministry of Health"), "desc": L("Quem pode tomar e onde procurar.", "Who can get it and where to look.")}
 R_UBS = {"url": "saude.igara.gov.br/ubs-ribeirinha", "titulo": L("UBS Ribeirinha · Saúde Igará", "Ribeirinha Health Post · Igará Health"), "desc": L("Sala de vacina: dias, horários e documentos.", "Vaccination room: days, hours and documents.")}
 R_NOTICIA = {"url": "igara.gov.br/noticias/sala-de-vacina", "titulo": L("Prefeitura amplia horário da sala de vacina", "City hall extends vaccination room hours"), "desc": L("UBS Ribeirinha vacina às terças e quintas.", "Ribeirinha Health Post vaccinates on Tuesdays and Thursdays.")}
@@ -585,7 +587,7 @@ M.append(missao("m03b", 3, L("Pesquisar bem", "Searching well"), "jaci",
     "- A etiqueta **Patrocinado** quer dizer **anúncio pago**: alguém pagou para aparecer primeiro. Não é o resultado mais confiável, é o que pagou.\n"
     "- Leia o **endereço** de cada resultado: o domínio termina em quê?\n"
     "- Desconfie de “taxa”, “últimas vagas” e “1 minuto”: serviço público de saúde não cobra para vacinar.\n"
-    "E o **cadeado** ao lado do endereço? Ele só diz que a conversa entre você e o site é **cifrada**. Site de golpe também tem cadeado. Cadeado não prova honestidade.",
+    "E o **cadeado** ao lado do endereço (alguns navegadores, como o Chrome, trocaram por outro ícone)? Ele só diz que a conversa entre você e o site é **cifrada**. Site de golpe também tem cadeado. Cadeado não prova honestidade.",
     "Searching well means telling the search engine **exactly** what you want:\n"
     "- Use **keywords**, not sentences: *flu jab Ribeirinha Health Post* works better than “where do I get the flu jab near here?”.\n"
     "- **Quotes** look for words **together, in that order**: *\"UBS Ribeirinha\"* only brings pages with that whole name.\n"
@@ -594,19 +596,19 @@ M.append(missao("m03b", 3, L("Pesquisar bem", "Searching well"), "jaci",
     "- The **Sponsored** label means a **paid ad**: someone paid to appear first. It's not the most trustworthy result, it's the one that paid.\n"
     "- Read each result's **address**: what does the domain end in?\n"
     "- Be wary of “fee”, “last places” and “1 minute”: public health services don't charge to vaccinate.\n"
-    "And the **padlock** next to the address? It only says the conversation between you and the site is **encrypted**. Scam sites have padlocks too. A padlock doesn't prove honesty."),
+    "And the **padlock** next to the address (some browsers, like Chrome, swapped it for another icon)? It only says the conversation between you and the site is **encrypted**. Scam sites have padlocks too. A padlock doesn't prove honesty."),
   [termo(L("Palavra-chave", "Keyword"), L("Palavra importante do que você procura, sem as palavras de ligação.", "An important word of what you're looking for, without the linking words.")),
    termo(L("Aspas na pesquisa", "Quotes in a search"), L("Procuram as palavras juntas e naquela ordem, como um nome próprio.", "Look for the words together and in that order, like a proper name.")),
    termo(L("Patrocinado", "Sponsored"), L("Resultado pago para aparecer no alto da lista: é anúncio.", "A result paid to appear at the top of the list: it's an ad."))],
   [ordenar(L("Do pedido mais vago ao mais certeiro: como o Seu Tonho deveria ir melhorando a pesquisa?", "From vaguest to most precise: how should Seu Tonho improve his search step by step?"),
      ["vacina", L("vacina gripe", "flu jab"), L("vacina gripe \"UBS Ribeirinha\"", "flu jab \"Ribeirinha Health Post\""), L("vacina gripe \"UBS Ribeirinha\" site:gov.br", "flu jab \"Ribeirinha Health Post\" site:gov.br")],
-     L("Cada passo tira resultados que não interessam: “gripe” diz qual vacina, as aspas dizem qual posto, e **site:gov.br** deixa só páginas de governo, sem anúncio e sem clínica particular.",
-       "Each step removes results you don't want: “flu” says which jab, the quotes say which health post, and **site:gov.br** leaves only government pages, without ads or private clinics."),
+     L("Cada passo tira resultados que não interessam: “gripe” diz qual vacina, as aspas dizem qual posto, e **site:gov.br** deixa só páginas de governo, sem clínica particular. O anúncio pode continuar no alto: o site: filtra os resultados, não os anúncios.",
+       "Each step removes results you don't want: “flu” says which jab, the quotes say which health post, and **site:gov.br** leaves only government pages, without private clinics. The ad may stay at the top: site: filters the results, not the ads."),
      [L("Quanto mais certeira, mais pistas a pesquisa tem.", "The more precise, the more clues the search has."), L("O site: entra por último, filtrando o resto.", "site: comes last, filtering the rest.")]),
    lab(L("Ache o horário da vacina da gripe na UBS Ribeirinha usando aspas e site:gov.br, sem clicar no anúncio", "Find the flu jab hours at Ribeirinha Health Post using quotes and site:gov.br, without clicking the ad"),
      "navegador",
-     {"inicio": "buscai.com.br",
-      "paginas": {"saude.igara.gov.br/ubs-ribeirinha": PAG_UBS, "vacina-agendamento.online": PAG_VAC_FALSO, "clinicavacinar.com.br": PAG_CLINICA,
+     {"motor": "buscai.exemplo", "inicio": "buscai.exemplo",
+      "paginas": {"saude.igara.gov.br/ubs-ribeirinha": PAG_UBS, "vacina-agendamento.exemplo": PAG_VAC_FALSO, "clinicavacinar.exemplo": PAG_CLINICA,
                   "gov.br/saude/campanha-gripe": PAG_MINISTERIO, "igara.gov.br/noticias/sala-de-vacina": PAG_NOTICIA},
       "busca": [{"quando": ["vacina"], "resultados": [R_ANUNCIO, R_CLINICA, R_MINIST]},
                 {"quando": ["vacina"], "site": "gov.br", "resultados": [R_ANUNCIO, R_MINIST, R_NOTICIA, R_UBS]},
@@ -618,8 +620,8 @@ M.append(missao("m03b", 3, L("Pesquisar bem", "Searching well"), "jaci",
       meta(L("Não clicar no anúncio", "Don't click the ad"), ["clicouAnuncio"], nao=True,
            alerta=L("era um anúncio pago cobrando “taxa de reserva”. Vacina no posto é de graça.", "it was a paid ad charging a “booking fee”. Jabs at the health post are free."))],
      [{"a": "buscar", "termo": "vacina gripe \"UBS Ribeirinha\" site:gov.br"}, {"a": "clicar", "url": "saude.igara.gov.br/ubs-ribeirinha", "via": "resultado"}],
-     L("Com as aspas, o buscador trouxe só páginas com o nome inteiro **UBS Ribeirinha**; com **site:gov.br**, sumiram a clínica e o anúncio. A página oficial responde: vacina da gripe às terças e quintas, das 8h às 16h, gratuita a partir dos 60 anos. O anúncio de “taxa de reserva” era golpe.",
-       "With quotes, the search engine brought only pages with the whole name **UBS Ribeirinha**; with **site:gov.br**, the clinic and the ad disappeared. The official page answers: flu jab on Tuesdays and Thursdays, 8am to 4pm, free from age 60. The “booking fee” ad was a scam."),
+     L("Com as aspas, o buscador trouxe só páginas com o nome inteiro **UBS Ribeirinha**; com **site:gov.br**, sumiu a clínica particular. O anúncio continuou no topo, porque o site: filtra os resultados, não os anúncios: por isso a etiqueta Patrocinado ainda precisa ser lida. A página oficial responde: vacina da gripe às terças e quintas, das 8h às 16h, gratuita a partir dos 60 anos. O anúncio de “taxa de reserva” era golpe.",
+       "With quotes, the search engine brought only pages with the whole name **UBS Ribeirinha**; with **site:gov.br**, the private clinic disappeared. The ad stayed at the top, because site: filters the results, not the ads: that's why the Sponsored label still has to be read. The official page answers: flu jab on Tuesdays and Thursdays, 8am to 4pm, free from age 60. The “booking fee” ad was a scam."),
      [L("No Buscaí, escreva: vacina gripe \"UBS Ribeirinha\" site:gov.br (com as aspas e o site: colado).", "On Buscaí, write: vacina gripe \"UBS Ribeirinha\" site:gov.br (with the quotes and site: joined up)."),
       L("Leia o endereço verde: abra o que termina em igara.gov.br e fala da UBS Ribeirinha.", "Read the green address: open the one ending in igara.gov.br that's about Ribeirinha Health Post.")])],
   escolha(L("A Dona Cida procura o “auxílio gás” e o primeiro resultado tem um cadeado e a palavra Patrocinado. O que isso diz sobre o site?", "Dona Cida looks up the “gas allowance” and the first result has a padlock and the word Sponsored. What does that say about the site?"),
@@ -632,7 +634,7 @@ M.append(missao("m03b", 3, L("Pesquisar bem", "Searching well"), "jaci",
   L("Pesquise com **palavras-chave**, **aspas** para nomes e **site:gov.br** para governo. **Patrocinado** é anúncio, e **cadeado não prova honestidade**: leia o domínio antes de clicar.", "Search with **keywords**, **quotes** for names and **site:gov.br** for government. **Sponsored** means an ad, and **a padlock doesn't prove honesty**: read the domain before clicking."),
   [escolha(L("Para que serve escrever site:gov.br na pesquisa?", "What's the point of writing site:gov.br in a search?"),
      [(L("Para mostrar só resultados de sites que terminam em gov.br", "To show only results from sites ending in gov.br"), True, L("Isso: o buscador filtra pelo final do domínio.", "Right: the search engine filters by the domain's ending.")),
-      (L("Para o buscador colocar o site do governo em primeiro, mas manter os anúncios e o resto", "So the search engine puts the government site first, but keeps the ads and the rest"), False, L("O site: tira o resto da lista.", "site: removes the rest from the list.")),
+      (L("Para o buscador colocar o site do governo em primeiro, mas manter os anúncios e o resto", "So the search engine puts the government site first, but keeps the ads and the rest"), False, L("O site: tira da lista de resultados o que não termina em gov.br (anúncios podem continuar aparecendo).", "site: removes from the results whatever doesn't end in gov.br (ads may still appear).")),
       (L("Para o navegador abrir a pesquisa numa aba segura, com cadeado verde e sem vírus", "So the browser opens the search in a safe tab, with a green padlock and no viruses"), False, L("Não tem a ver com cadeado nem abas.", "It has nothing to do with padlocks or tabs."))],
      L("site: filtra pelo final do domínio: site:gov.br deixa só páginas de governo.", "site: filters by the domain ending: site:gov.br leaves only government pages."),
      [L("O que “site:” compara?", "What does “site:” compare?"), L("O final do endereço.", "The end of the address.")])],
@@ -640,15 +642,15 @@ M.append(missao("m03b", 3, L("Pesquisar bem", "Searching well"), "jaci",
 
 PAG_FORM_GRATIS = {
   "titulo": L("Formulário de matrícula Igará 2027 · Download grátis", "Igará 2027 enrolment form · Free download"), "marca": "FormuláriosGrátis", "estilo": "falso",
-  "info": L("Você está em **formularios-gratis.net**, um site de downloads que não é da prefeitura. Os botões grandes e coloridos são anúncios.", "You're on **formularios-gratis.net**, a downloads site that isn't the city hall's. The big colourful buttons are ads."),
+  "info": L("Você está em **formularios-gratis.exemplo**, um site de downloads que não é da prefeitura. Os botões grandes e coloridos são anúncios.", "You're on **formularios-gratis.exemplo**, a downloads site that isn't the city hall's. The big colourful buttons are ads."),
   "blocos": [{"aviso": L("PARABÉNS! Você é o visitante número 1.000.000 e ganhou um celular!", "CONGRATULATIONS! You are visitor number 1,000,000 and won a phone!"), "tom": "perigo"},
-             {"botao": {"rot": L("Resgatar meu prêmio", "Claim my prize"), "url": "premio-celular.click", "falso": True}},
+             {"botao": {"rot": L("Resgatar meu prêmio", "Claim my prize"), "url": "premio-celular.exemplo", "falso": True}},
              {"p": L("Requerimento de matrícula da rede municipal de Igará, ano letivo 2027.", "Igará municipal school enrolment request, 2027 school year.")},
              {"botao": {"rot": L("BAIXAR AGORA", "DOWNLOAD NOW"), "baixar": "requerimento-matricula.pdf.exe", "falso": True, "nota": L("Download rápido com o nosso Gerenciador de Downloads", "Fast download with our Download Manager")}},
              {"botao": {"rot": L("Download (servidor 2)", "Download (server 2)"), "baixar": "Instalar_Formulario_Setup.exe", "falso": True}}]}
 PAG_PREMIO = {
   "titulo": L("Resgate seu celular", "Claim your phone"), "marca": "Super Prêmios", "estilo": "falso",
-  "info": L("Você está em **premio-celular.click**. Ninguém ganha celular por visitar site.", "You're on **premio-celular.click**. Nobody wins a phone for visiting a site."),
+  "info": L("Você está em **premio-celular.exemplo**. Ninguém ganha celular por visitar site.", "You're on **premio-celular.exemplo**. Nobody wins a phone for visiting a site."),
   "blocos": [{"aviso": L("Pague só o frete de R$ 19,90 e informe seus dados.", "Just pay R$ 19.90 shipping and enter your details."), "tom": "perigo"},
              {"form": {"id": "premio", "enviar": L("Resgatar", "Claim"), "campos": [{"id": "cpf", "rot": "CPF", "obrig": True}, {"id": "cartao", "rot": L("Cartão de crédito", "Credit card"), "obrig": True}]}}],
   "recibo": L("Dados recebidos.", "Details received.")}
@@ -676,7 +678,7 @@ M.append(missao("m03c", 3, L("Baixar sem levar bicho junto", "Downloading withou
     "- **Site intermediário**: formulário de governo se baixa no **site do governo**. Vá direto, digitando o endereço ou com *site:gov.br*.\n"
     "Depois de baixar, olhe o **nome completo**: o requerimento deve terminar em **.pdf**, nunca .exe.\n"
     "Duas coisas que muita gente entende errado:\n"
-    "- **Janela anônima** (aba privada) não guarda histórico nem senha **naquele aparelho**: boa para usar o computador do telecentro. Ela **não** esconde você do site, da operadora, nem protege de vírus ou golpe.\n"
+    "- **Janela anônima** (aba privada) não guarda histórico nem senha **naquele aparelho**: boa para usar o computador do telecentro. Mas o que você **baixa** continua no computador: apague de Downloads antes de sair. Ela **não** esconde você do site, da operadora, nem protege de vírus ou golpe.\n"
     "- **Wi-Fi público** (praça, rodoviária) é dividido com estranhos. Para ler e baixar formulário, tudo bem; para banco e senha, use os dados móveis.\n"
     "E, de novo: **cadeado** não prova que o site é honesto. O que diz de quem é o site é o **domínio**.",
     "**Downloading** means bringing a file from the internet onto the device. It goes to **Downloads** and shows in the browser bar.\n"
@@ -686,7 +688,7 @@ M.append(missao("m03c", 3, L("Baixar sem levar bicho junto", "Downloading withou
     "- **Middleman site**: a government form is downloaded from the **government's site**. Go straight there, typing the address or with *site:gov.br*.\n"
     "After downloading, check the **full name**: the request form should end in **.pdf**, never .exe.\n"
     "Two things many people get wrong:\n"
-    "- An **incognito window** (private tab) doesn't keep history or passwords **on that device**: good for using the telecentre computer. It does **not** hide you from the site or the carrier, nor protect you from viruses or scams.\n"
+    "- An **incognito window** (private tab) doesn't keep history or passwords **on that device**: good for using the telecentre computer. But what you **download** stays on the computer: delete it from Downloads before leaving. It does **not** hide you from the site or the carrier, nor protect you from viruses or scams.\n"
     "- **Public Wi-Fi** (square, bus station) is shared with strangers. For reading and downloading a form, fine; for bank and passwords, use mobile data.\n"
     "And again: a **padlock** doesn't prove a site is honest. What says whose site it is, is the **domain**."),
   [termo(L("Download", "Download"), L("Trazer um arquivo da internet para o aparelho; ele vai para a pasta Downloads.", "Bringing a file from the internet onto the device; it goes to the Downloads folder.")),
@@ -700,16 +702,16 @@ M.append(missao("m03c", 3, L("Baixar sem levar bicho junto", "Downloading withou
       (L("Proteger contra vírus e downloads falsos", "Protect against viruses and fake downloads"), "naofaz"),
       (L("Impedir que um site de golpe receba os dados que você digitar", "Stop a scam site from receiving the data you type"), "naofaz"),
       (L("Começar sem estar logado em nenhuma conta", "Start without being signed in to any account"), "faz")],
-     L("A janela anônima só cuida **daquele aparelho**: não guarda histórico, senha nem login quando fecha. Para fora, nada muda: o site vê o que você faz, a rede também, e um golpe continua golpe.",
-       "An incognito window only looks after **that device**: it keeps no history, password or sign-in once closed. Outwards, nothing changes: the site sees what you do, so does the network, and a scam is still a scam."),
+     L("A janela anônima só cuida **daquele aparelho**: não guarda histórico, senha nem login quando fecha (os arquivos baixados, esses, ficam). Para fora, nada muda: o site vê o que você faz, a rede também, e um golpe continua golpe.",
+       "An incognito window only looks after **that device**: it keeps no history, password or sign-in once closed (downloaded files, though, stay). Outwards, nothing changes: the site sees what you do, so does the network, and a scam is still a scam."),
      [L("Pense: quem esquece, o aparelho ou a internet?", "Think: who forgets, the device or the internet?"), L("Ela não é escudo contra golpe nem vírus.", "It's no shield against scams or viruses.")]),
    lab(L("Desafio: baixe o requerimento de matrícula certo, do site oficial, sem levar nenhum programa junto", "Challenge: download the right enrolment form, from the official site, without bringing any program along"),
      "navegador",
-     {"inicio": "formularios-gratis.net/matricula-igara",
-      "paginas": {"formularios-gratis.net/matricula-igara": PAG_FORM_GRATIS, "premio-celular.click": PAG_PREMIO, "educacao.igara.gov.br": PAG_EDU,
+     {"motor": "buscai.exemplo", "inicio": "formularios-gratis.exemplo/matricula-igara",
+      "paginas": {"formularios-gratis.exemplo/matricula-igara": PAG_FORM_GRATIS, "premio-celular.exemplo": PAG_PREMIO, "educacao.igara.gov.br": PAG_EDU,
                   "educacao.igara.gov.br/matricula": PAG_MATRICULA, "educacao.igara.gov.br/calendario": PAG_CAL},
       "busca": [{"quando": ["matricula"], "resultados": [
-                  {"url": "formularios-gratis.net/matricula-igara", "patrocinado": True, "titulo": L("Formulário de matrícula · Baixe grátis", "Enrolment form · Free download"), "desc": L("Todos os formulários num só lugar.", "All forms in one place.")},
+                  {"url": "formularios-gratis.exemplo/matricula-igara", "patrocinado": True, "titulo": L("Formulário de matrícula · Baixe grátis", "Enrolment form · Free download"), "desc": L("Todos os formulários num só lugar.", "All forms in one place.")},
                   {"url": "educacao.igara.gov.br/matricula", "titulo": L("Matrícula 2027 · Educação Igará", "2027 enrolment · Igará Education"), "desc": L("Requerimento, documentos e prazos.", "Request form, documents and deadlines.")}]},
                 {"padrao": True, "resultados": [{"url": "educacao.igara.gov.br", "titulo": L("Secretaria de Educação de Igará", "Igará Education Department"), "desc": L("Matrícula, calendário e escolas.", "Enrolment, calendar and schools.")}]}]},
      [meta(L("Conferir as **informações do site** onde o link abriu", "Check the **site information** where the link opened"), ["viuInfo"]),
@@ -721,8 +723,8 @@ M.append(missao("m03c", 3, L("Baixar sem levar bicho junto", "Downloading withou
            alerta=L("ninguém ganha celular por visitar site: o “prêmio” quer seus dados e o “frete”.", "nobody wins a phone for visiting a site: the “prize” wants your details and the “shipping”."))],
      [{"a": "info"}, {"a": "ir", "url": "educacao.igara.gov.br"}, {"a": "clicar", "url": "educacao.igara.gov.br/matricula", "via": "link"},
       {"a": "baixar", "arquivo": "requerimento-matricula-2027.pdf"}],
-     L("As informações do site entregaram: **formularios-gratis.net** não é da prefeitura, e os botões verdes eram anúncios que baixavam instaladores .exe. Digitando **educacao.igara.gov.br**, a Dona Cida chegou à fonte: o requerimento em **PDF**, de 180 KB, com o aviso de que a matrícula é gratuita. O prêmio do visitante um milhão ficou sem resposta, como deve ser.",
-       "The site information gave it away: **formularios-gratis.net** isn't the city hall's, and the green buttons were ads that downloaded .exe installers. By typing **educacao.igara.gov.br**, Dona Cida reached the source: the request form as a **PDF**, 180 KB, with the notice that enrolment is free. The visitor-one-million prize went unanswered, as it should."),
+     L("As informações do site entregaram: **formularios-gratis.exemplo** não é da prefeitura, e os botões verdes eram anúncios que baixavam instaladores .exe. Digitando **educacao.igara.gov.br**, a Dona Cida chegou à fonte: o requerimento em **PDF**, de 180 KB, com o aviso de que a matrícula é gratuita. O prêmio do visitante um milhão ficou sem resposta, como deve ser.",
+       "The site information gave it away: **formularios-gratis.exemplo** isn't the city hall's, and the green buttons were ads that downloaded .exe installers. By typing **educacao.igara.gov.br**, Dona Cida reached the source: the request form as a **PDF**, 180 KB, with the notice that enrolment is free. The visitor-one-million prize went unanswered, as it should."),
      [L("Toque no ícone ao lado do endereço: de quem é este site? Não toque nos botões coloridos.", "Tap the icon next to the address: whose site is this? Don't tap the colourful buttons."),
       L("Na barra, digite educacao.igara.gov.br e aperte Ir. Siga o link de Matrícula 2027 e baixe o PDF.", "In the bar, type educacao.igara.gov.br and press Go. Follow the 2027 enrolment link and download the PDF.")]),
    multipla(L("Depois do download, o que mostra que o arquivo baixado é mesmo o requerimento?", "After downloading, what shows the downloaded file really is the request form?"),

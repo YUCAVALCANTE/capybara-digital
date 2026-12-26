@@ -54,7 +54,7 @@ const ok = (cond, msg) => { if (!cond) erro('motor', msg); };
   const e = M.criar('navegador', { busca: [{ quando: ['posto'], resultados: [{ url: 'anuncio.com', patrocinado: true }, { url: 'saude.igara.gov.br' }, { url: 'igara-gov.site' }] }] });
   M.aplicar('navegador', e, { a: 'ir', url: 'posto de saúde site:gov.br' });
   ok(e.resultados.lista.length === 1 && e.resultados.lista[0].url === 'saude.igara.gov.br', 'site:gov.br filtra pelo final do domínio e tira anúncios');
-  ok(M.dominio('https://igara.gov.br.cadastro-online.site/beneficio') === 'igara.gov.br.cadastro-online.site', 'domínio completo');
+  ok(M.dominio('https://igara.gov.br.cadastro-online.exemplo/beneficio') === 'igara.gov.br.cadastro-online.exemplo', 'domínio completo');
 }
 
 if (falhas) { console.error(`\n${falhas} problema(s) em ${labs} laboratórios.`); process.exit(1); }

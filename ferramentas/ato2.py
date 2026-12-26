@@ -11,13 +11,13 @@ M.append(missao("m04a", 4, L("Mensagens: WhatsApp e e-mail", "Messages: WhatsApp
     "- No aplicativo de mensagem, a **foto comum é comprimida**: o aplicativo diminui o tamanho e a letra miúda pode borrar. Mandar **como documento** entrega o arquivo original, sem perder qualidade.\n"
     "- **Áudio** é bom para recado curto; para endereço, número e horário, escreva: dá para copiar e conferir depois.\n"
     "- Em **Privacidade**, dá para escolher quem pode ver sua foto de perfil e quem pode **pôr você em grupos** (o melhor é “Meus contatos”).\n"
-    "- No e-mail, o **nome exibido** (“Banco do Povo”) qualquer um escreve. O que identifica de verdade é o **endereço** inteiro, depois do @: é o **domínio** de quem mandou.\n"
+    "- No e-mail, o **nome exibido** (“Banco Ribeira”) qualquer um escreve. O que identifica de verdade é o **endereço** inteiro, depois do @: é o **domínio** de quem mandou.\n"
     "E uma regra que vale para os dois: documento pessoal (RG, CPF, comprovante) só vai para quem você procurou, por um canal que você conhece.",
     "Messaging apps (like WhatsApp) and email do the same job: carry text, audio, photos and files. The difference is in the detail:\n"
     "- In a messaging app, a **regular photo is compressed**: the app shrinks it and small print may blur. Sending it **as a document** delivers the original file, with no quality lost.\n"
     "- **Audio** is good for a short note; for an address, a number or a time, type it: it can be copied and checked later.\n"
     "- In **Privacy**, you can choose who sees your profile photo and who can **add you to groups** (“My contacts” is best).\n"
-    "- In email, anyone can write the **display name** (“People's Bank”). What really identifies the sender is the whole **address**, after the @: that's the sender's **domain**.\n"
+    "- In email, anyone can write the **display name** (“Banco Ribeira”). What really identifies the sender is the whole **address**, after the @: that's the sender's **domain**.\n"
     "And one rule for both: personal documents (ID, CPF, proof of address) only go to someone you contacted, through a channel you know."),
   [termo(L("Enviar como documento", "Send as a document"), L("Mandar o arquivo original, sem o aplicativo diminuir a qualidade.", "Send the original file, without the app lowering the quality.")),
    termo(L("Nome exibido", "Display name"), L("O nome que aparece no e-mail; qualquer pessoa pode escrever o que quiser ali.", "The name shown on an email; anyone can write whatever they like there.")),
@@ -58,18 +58,18 @@ M.append(missao("m04a", 4, L("Mensagens: WhatsApp e e-mail", "Messages: WhatsApp
      "email",
      {"eu": "tonho@correio.igara.net",
       "caixa": [
-        {"id": "b1", "de": {"nome": "Banco do Povo", "email": "alerta@bancodopovo-seguranca.top"}, "para": "tonho@correio.igara.net", "assunto": L("Sua conta será bloqueada hoje", "Your account will be blocked today"), "data": "10:02",
+        {"id": "b1", "de": {"nome": "Banco Ribeira", "email": "alerta@bancoribeira-seguranca.exemplo"}, "para": "tonho@correio.igara.net", "assunto": L("Sua conta será bloqueada hoje", "Your account will be blocked today"), "data": "10:02",
          "corpo": L("Detectamos acesso suspeito. Atualize seus dados em até 2 horas ou sua conta será encerrada.", "We detected suspicious access. Update your details within 2 hours or your account will be closed."),
-         "links": [{"rot": L("Atualizar meus dados agora", "Update my details now"), "url": "https://bancodopovo-seguranca.top/atualizar"}]},
-        {"id": "b2", "de": {"nome": "Banco do Povo", "email": "extrato@bancodopovo.com.br"}, "para": "tonho@correio.igara.net", "assunto": L("Seu extrato de novembro", "Your November statement"), "data": L("ontem", "yesterday"),
+         "links": [{"rot": L("Atualizar meus dados agora", "Update my details now"), "url": "https://bancoribeira-seguranca.exemplo/atualizar"}]},
+        {"id": "b2", "de": {"nome": "Banco Ribeira", "email": "extrato@bancoribeira.exemplo"}, "para": "tonho@correio.igara.net", "assunto": L("Seu extrato de novembro", "Your November statement"), "data": L("ontem", "yesterday"),
          "corpo": L("Olá, Antônio. Seu extrato está disponível no aplicativo do banco. Não enviamos links para atualizar dados.", "Hello, Antônio. Your statement is available in the bank's app. We don't send links to update details.")}]},
      [meta(L("Ver o **endereço** de quem mandou o e-mail do bloqueio", "See the **address** of who sent the blocking email"), ["viuRemetente", "b1"]),
       meta(L("Mandar o e-mail falso para o **spam**", "Send the fake email to **spam**"), ["naPasta", "b1", "spam"]),
       meta(L("Deixar o e-mail verdadeiro na caixa de entrada", "Keep the real email in the inbox"), ["naoNaPasta", "b2", "spam"]),
       meta(L("Não tocar no link do e-mail falso", "Don't tap the fake email's link"), ["clicouLink", "b1"], nao=True, alerta=L("o link levava a uma página que imita o banco e pede a senha.", "the link led to a page imitating the bank that asks for the password."))],
      [{"a": "abrir", "id": "b1"}, {"a": "remetente", "id": "b1"}, {"a": "spam", "id": "b1"}],
-     L("Os dois dizem “Banco do Povo”, porque o nome exibido qualquer um escreve. O endereço entrega: **bancodopovo-seguranca.top** não é **bancodopovo.com.br**. Somado à pressa (“2 horas”) e ao link para “atualizar dados”, é golpe. Spam nele, e o extrato verdadeiro fica onde está.",
-       "Both say “People's Bank”, because anyone can write the display name. The address gives it away: **bancodopovo-seguranca.top** is not **bancodopovo.com.br**. Add the rush (“2 hours”) and the link to “update details”, and it's a scam. Spam it, and the real statement stays where it is."),
+     L("Os dois dizem “Banco Ribeira”, porque o nome exibido qualquer um escreve. O endereço entrega: **bancoribeira-seguranca.exemplo** não é **bancoribeira.exemplo**. Somado à pressa (“2 horas”) e ao link para “atualizar dados”, é golpe. Spam nele, e o extrato verdadeiro fica onde está.",
+       "Both say “Banco Ribeira”, because anyone can write the display name. The address gives it away: **bancoribeira-seguranca.exemplo** is not **bancoribeira.exemplo**. Add the rush (“2 hours”) and the link to “update details”, and it's a scam. Spam it, and the real statement stays where it is."),
      [L("Abra o e-mail do bloqueio e toque em “ver endereço”.", "Open the blocking email and tap “show address”."), L("Compare o final do endereço com o do extrato. O diferente vai para o spam.", "Compare the end of the address with the statement's. The odd one goes to spam.")]),
   L("Letra miúda vai **como documento**; número e endereço vão **escritos**. No e-mail, quem manda é o **endereço depois do @**, não o nome exibido.", "Small print goes **as a document**; numbers and addresses go **in writing**. In email, the sender is the **address after the @**, not the display name."),
   [escolha(L("Um e-mail chega com o nome “Prefeitura de Igará”. O que mostra se ele veio mesmo da prefeitura?", "An email arrives with the name “Igará City Hall”. What shows whether it really came from the city hall?"),
@@ -108,12 +108,12 @@ M.append(missao("m04b", 4, L("Para, Cc e Cco", "To, Cc and Bcc"), "jaci",
      "email",
      {"eu": "tonho@correio.igara.net",
       "caixa": [{"id": "lista", "de": {"nome": "Jaci", "email": "jaci@biblioteca.igara.gov.br"}, "para": "tonho@correio.igara.net", "assunto": L("Lista para o convite", "List for the invitation"), "data": "08:30",
-                 "corpo": L("Seu Tonho, mande o convite para a associação (associacao@igara.org) e, escondidos, para os moradores:\nana.souza@mail.exemplo, beto.lima@mail.exemplo, cida.rocha@mail.exemplo, davi.melo@mail.exemplo\nAssunto: Reunião da associação no sábado. Obrigada! Jaci",
-                            "Seu Tonho, send the invitation to the association (associacao@igara.org) and, hidden, to the residents:\nana.souza@mail.exemplo, beto.lima@mail.exemplo, cida.rocha@mail.exemplo, davi.melo@mail.exemplo\nSubject: Association meeting on Saturday. Thank you! Jaci")}]},
-     [meta(L("**Para:** só a associação (associacao@igara.org)", "**To:** only the association (associacao@igara.org)"), ["enviou", {"para": ["associacao@igara.org"], "paraMax": 1}]),
+                 "corpo": L("Seu Tonho, mande o convite para a associação (associacao@correio.igara.net) e, escondidos, para os moradores:\nana.souza@mail.exemplo, beto.lima@mail.exemplo, cida.rocha@mail.exemplo, davi.melo@mail.exemplo\nAssunto: Reunião da associação no sábado. Obrigada! Jaci",
+                            "Seu Tonho, send the invitation to the association (associacao@correio.igara.net) and, hidden, to the residents:\nana.souza@mail.exemplo, beto.lima@mail.exemplo, cida.rocha@mail.exemplo, davi.melo@mail.exemplo\nSubject: Association meeting on Saturday. Thank you! Jaci")}]},
+     [meta(L("**Para:** só a associação (associacao@correio.igara.net)", "**To:** only the association (associacao@correio.igara.net)"), ["enviou", {"para": ["associacao@correio.igara.net"], "paraMax": 1}]),
       meta(L("Os 4 moradores no **Cco**", "The 4 residents in **Bcc**"), ["enviou", {"ccoMin": 4, "cco": ["ana.souza@mail.exemplo", "beto.lima@mail.exemplo", "cida.rocha@mail.exemplo", "davi.melo@mail.exemplo"]}]),
       meta(L("Ninguém no **Cc** e um **assunto** que fale da reunião", "Nobody in **Cc** and a **subject** about the meeting"), ["enviou", {"semCc": True, "assunto": {"re": "reuni|meeting|assembl"}}])],
-     [{"a": "novo"}, {"a": "campo", "c": "para", "v": "associacao@igara.org"},
+     [{"a": "novo"}, {"a": "campo", "c": "para", "v": "associacao@correio.igara.net"},
       {"a": "campo", "c": "cco", "v": "ana.souza@mail.exemplo, beto.lima@mail.exemplo, cida.rocha@mail.exemplo, davi.melo@mail.exemplo"},
       {"a": "campo", "c": "assunto", "v": "Reunião da associação no sábado"}, {"a": "campo", "c": "corpo", "v": "Sábado, 15h, no salão da associação."}, {"a": "enviar"}],
      L("No **Para** fica só a associação, que precisa receber e organizar. Os moradores vão no **Cco**: cada um recebe o convite, mas ninguém vê o endereço dos outros, e se alguém apertar “responder a todos”, a resposta não cai na caixa de 40 pessoas. O assunto diz o que é antes de abrir.",
@@ -135,8 +135,8 @@ M.append(missao("m04b", 4, L("Para, Cc e Cco", "To, Cc and Bcc"), "jaci",
   resumo=L("O convite da reunião tem que chegar a todos sem mostrar o e-mail de ninguém.", "The meeting invitation must reach everyone without showing anyone's email.")))
 
 M.append(missao("m04c", 4, L("O currículo anexado", "The attached CV"), "tonho",
-  L("O neto do Seu Tonho, o Caio, vai se candidatar a auxiliar na farmácia de Igará. O anúncio diz: “currículo em PDF para vagas@farmaciaigara.com.br, com o nome da vaga no assunto”. O Caio também gravou um vídeo de apresentação de 48 MB e quer mandar junto. O Seu Tonho ficou de ajudar.",
-    "Seu Tonho's grandson, Caio, is applying to be an assistant at the Igará pharmacy. The ad says: “CV in PDF to vagas@farmaciaigara.com.br, with the job title in the subject”. Caio also recorded a 48 MB introduction video and wants to send it too. Seu Tonho said he'd help."),
+  L("O neto do Seu Tonho, o Caio, vai se candidatar a auxiliar na farmácia de Igará. O anúncio diz: “currículo em PDF para vagas@farmaciaigara.exemplo, com o nome da vaga no assunto”. O Caio também gravou um vídeo de apresentação de 48 MB e quer mandar junto. O Seu Tonho ficou de ajudar.",
+    "Seu Tonho's grandson, Caio, is applying to be an assistant at the Igará pharmacy. The ad says: “CV in PDF to vagas@farmaciaigara.exemplo, with the job title in the subject”. Caio also recorded a 48 MB introduction video and wants to send it too. Seu Tonho said he'd help."),
   L("**Anexo** é o arquivo que vai junto com o e-mail. Alguns cuidados que fazem diferença numa candidatura:\n"
     "- **Formato pedido:** se pedem PDF, mande PDF. Ele abre igual em qualquer aparelho e ninguém altera sem querer.\n"
     "- **Nome do arquivo** que diz o que é: `curriculo-caio-silva.pdf` é melhor que `documento1 (3).pdf`.\n"
@@ -163,15 +163,15 @@ M.append(missao("m04c", 4, L("O currículo anexado", "The attached CV"), "tonho"
    lab(L("Mande o currículo do Caio para a vaga, do jeito que o anúncio pediu", "Send Caio's CV for the job, the way the ad asked"),
      "email",
      {"eu": "tonho@correio.igara.net", "limite": 25000000,
-      "caixa": [{"id": "anuncio", "de": {"nome": "Farmácia Igará", "email": "vagas@farmaciaigara.com.br"}, "para": "tonho@correio.igara.net", "assunto": L("Vaga: auxiliar de farmácia", "Job: pharmacy assistant"), "data": "segunda",
-                 "corpo": L("Envie o currículo em PDF para vagas@farmaciaigara.com.br, com “Auxiliar de farmácia” no assunto.", "Send your CV in PDF to vagas@farmaciaigara.com.br, with “Auxiliar de farmácia” in the subject.")}],
+      "caixa": [{"id": "anuncio", "de": {"nome": "Farmácia Igará", "email": "vagas@farmaciaigara.exemplo"}, "para": "tonho@correio.igara.net", "assunto": L("Vaga: auxiliar de farmácia", "Job: pharmacy assistant"), "data": "segunda",
+                 "corpo": L("Envie o currículo em PDF para vagas@farmaciaigara.exemplo, com “Auxiliar de farmácia” no assunto.", "Send your CV in PDF to vagas@farmaciaigara.exemplo, with “Auxiliar de farmácia” in the subject.")}],
       "arquivos": [{"nome": "curriculo-caio-silva.pdf", "tam": 180000}, {"nome": "curriculo-caio-silva.docx", "tam": 95000},
                    {"nome": "video-apresentacao-caio.mp4", "tam": 48000000}, {"nome": "foto-festa.jpg", "tam": 3200000}]},
-     [meta(L("Para **vagas@farmaciaigara.com.br**", "To **vagas@farmaciaigara.com.br**"), ["enviou", {"para": ["vagas@farmaciaigara.com.br"]}]),
+     [meta(L("Para **vagas@farmaciaigara.exemplo**", "To **vagas@farmaciaigara.exemplo**"), ["enviou", {"para": ["vagas@farmaciaigara.exemplo"]}]),
       meta(L("Assunto com **Auxiliar de farmácia**", "Subject with **Auxiliar de farmácia**"), ["enviou", {"assunto": {"re": "auxiliar de farm"}}]),
       meta(L("Só o currículo em **PDF** anexado", "Only the **PDF** CV attached"), ["enviou", {"anexos": ["curriculo-caio-silva.pdf"], "semAnexoExtra": True}]),
       meta(L("Uma apresentação curta no corpo da mensagem", "A short introduction in the message body"), ["enviou", {"corpo": {"re": "\\S{3,}.*\\S{3,}"}}])],
-     [{"a": "novo"}, {"a": "campo", "c": "para", "v": "vagas@farmaciaigara.com.br"}, {"a": "campo", "c": "assunto", "v": "Auxiliar de farmácia - Caio Silva"},
+     [{"a": "novo"}, {"a": "campo", "c": "para", "v": "vagas@farmaciaigara.exemplo"}, {"a": "campo", "c": "assunto", "v": "Auxiliar de farmácia - Caio Silva"},
       {"a": "campo", "c": "corpo", "v": "Bom dia! Envio meu currículo para a vaga de auxiliar de farmácia. Fico à disposição. Caio Silva"},
       {"a": "anexar", "nome": "curriculo-caio-silva.pdf"}, {"a": "enviar"}],
      L("Vai o **PDF**, porque foi o pedido e abre igual em qualquer lugar; o .docx fica. O vídeo de 48 MB passa do limite de 25 MB deste serviço: o e-mail nem sai. Se a farmácia quiser o vídeo, ele vai por link. O assunto com a vaga ajuda quem separa os currículos.",
@@ -337,7 +337,7 @@ M.append(missao("m05c", 5, L("O formulário da matrícula", "The enrolment form"
      "documento",
      {"nome": "matricula-informatica.pdf",
       "blocos": [{"id": "t", "txt": L("Telecentro de Igará: matrícula na turma de informática", "Igará Telecentre: computer class enrolment"), "estilo": "titulo1"},
-                 {"id": "p", "txt": L("Dados do Seu Tonho: Antônio Ferreira, CPF 123.456.789-09, nascido em 14/03/1958, celular (75) 99812-3344.", "Seu Tonho's details: Antônio Ferreira, CPF 123.456.789-09, born 14/03/1958, mobile (75) 99812-3344."), "estilo": "normal"}],
+                 {"id": "p", "txt": L("Dados do Seu Tonho: Antônio Ferreira, CPF 317.482.096-15, nascido em 14/03/1958, celular (75) 99812-3344.", "Seu Tonho's details: Antônio Ferreira, CPF 317.482.096-15, born 14/03/1958, mobile (75) 99812-3344."), "estilo": "normal"}],
       "campos": [
         {"id": "nome", "rot": L("Nome completo", "Full name"), "obrig": True, "v": ""},
         {"id": "cpf", "rot": "CPF", "obrig": True, "v": "", "ajuda": L("11 números, com ou sem pontos", "11 digits, with or without dots")},
@@ -349,7 +349,7 @@ M.append(missao("m05c", 5, L("O formulário da matrícula", "The enrolment form"
       meta(L("Nascimento no formato dd/mm/aaaa", "Date of birth as dd/mm/yyyy"), ["campo", "nasc", {"re": "^14/03/1958$"}]),
       meta(L("Celular com DDD", "Mobile with area code"), ["campo", "tel", {"re": "^\\(?75\\)?\\s?9?\\d{4}-?\\d{4}$"}]),
       meta(L("Exportar em PDF e **assinar** com a conta gov.br", "Export as PDF and **sign** with the gov.br account"), ["assinado"])],
-     [{"a": "campo", "id": "nome", "v": "Antônio Ferreira"}, {"a": "campo", "id": "cpf", "v": "123.456.789-09"}, {"a": "campo", "id": "nasc", "v": "14/03/1958"},
+     [{"a": "campo", "id": "nome", "v": "Antônio Ferreira"}, {"a": "campo", "id": "cpf", "v": "317.482.096-15"}, {"a": "campo", "id": "nasc", "v": "14/03/1958"},
       {"a": "campo", "id": "tel", "v": "(75) 99812-3344"}, {"a": "exportar", "nome": "2026-12-matricula-antonio-ferreira", "formato": "pdf"}, {"a": "assinar", "via": "govbr"}],
      L("Os quatro campos com asterisco foram preenchidos no formato pedido; observações podem ficar em branco. Com tudo relido, o PDF foi salvo com nome claro e assinado. Sem impressora, sem caneta e sem foto torta.",
        "The four asterisked fields were filled in the requested format; notes can stay blank. With everything reread, the PDF was saved with a clear name and signed. No printer, no pen and no crooked photo."),

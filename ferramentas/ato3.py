@@ -38,7 +38,7 @@ M.append(missao("m07a", 7, L("A foto que sumiu dos dois celulares", "The photo t
      {"aparelhos": [L("Celular da Dona Rita", "Dona Rita's phone"), L("Tablet da neta", "Granddaughter's tablet")],
       "arquivos": [
         {"id": "fotos", "nome": L("Fotos da família 2026", "Family photos 2026"), "pessoas": [], "link": {"acesso": "restrito", "papel": "leitor"}},
-        {"id": "receitas", "nome": "receitas-da-vo.xlsx", "pessoas": [{"email": "ana.neta@correioigara.com.br", "papel": "editor"}], "link": {"acesso": "restrito", "papel": "leitor"},
+        {"id": "receitas", "nome": "receitas-da-vo.xlsx", "pessoas": [{"email": "ana.neta@correio.igara.net", "papel": "editor"}], "link": {"acesso": "restrito", "papel": "leitor"},
          "versoes": [{"id": "v3", "data": L("hoje, 08:10", "today, 08:10"), "autor": L("Tablet da neta", "Granddaughter's tablet"), "desc": L("planilha quase vazia (apagou sem querer)", "spreadsheet nearly empty (deleted by accident)")},
                      {"id": "v2", "data": L("ontem, 19:40", "yesterday, 7:40 pm"), "autor": "Dona Rita", "desc": L("42 receitas", "42 recipes")},
                      {"id": "v1", "data": L("semana passada", "last week"), "autor": "Dona Rita", "desc": L("38 receitas", "38 recipes")}], "atual": "v3"}]},
@@ -100,11 +100,11 @@ M.append(missao("m07b", 7, L("Quem pode mexer na ata?", "Who can touch the minut
      "nuvem",
      {"arquivos": [{"id": "ata", "nome": "ata-reuniao-dezembro.docx", "pessoas": [], "link": {"acesso": "qualquer", "papel": "editor"},
                     "aviso": L("Hoje qualquer pessoa com o link pode EDITAR esta ata, e o link já está no grupo do bairro.", "Right now anyone with the link can EDIT these minutes, and the link is already in the neighbourhood group.")}]},
-     [meta(L("Dona Ana (**ana.secretaria@correioigara.com.br**) como **editora**", "Dona Ana (**ana.secretaria@correioigara.com.br**) as **editor**"), ["papel", "ata", "ana.secretaria@correioigara.com.br", "editor"]),
-      meta(L("Seu Tonho (**tonho.silva@correioigara.com.br**) como **comentador**", "Seu Tonho (**tonho.silva@correioigara.com.br**) as **commenter**"), ["papel", "ata", "tonho.silva@correioigara.com.br", "comentador"]),
+     [meta(L("Dona Ana (**ana.secretaria@correio.igara.net**) como **editora**", "Dona Ana (**ana.secretaria@correio.igara.net**) as **editor**"), ["papel", "ata", "ana.secretaria@correio.igara.net", "editor"]),
+      meta(L("Seu Tonho (**tonho.silva@correio.igara.net**) como **comentador**", "Seu Tonho (**tonho.silva@correio.igara.net**) as **commenter**"), ["papel", "ata", "tonho.silva@correio.igara.net", "comentador"]),
       meta(L("Acesso pelo link **restrito**: só quem foi adicionado", "Link access **restricted**: only people added"), ["link", "ata", "restrito"])],
-     [{"a": "abrir", "id": "ata"}, {"a": "convidar", "id": "ata", "email": "ana.secretaria@correioigara.com.br", "papel": "editor"},
-      {"a": "convidar", "id": "ata", "email": "tonho.silva@correioigara.com.br", "papel": "comentador"}, {"a": "link", "id": "ata", "acesso": "restrito"}],
+     [{"a": "abrir", "id": "ata"}, {"a": "convidar", "id": "ata", "email": "ana.secretaria@correio.igara.net", "papel": "editor"},
+      {"a": "convidar", "id": "ata", "email": "tonho.silva@correio.igara.net", "papel": "comentador"}, {"a": "link", "id": "ata", "acesso": "restrito"}],
      L("Agora cada um tem o mínimo que precisa: a secretária edita, o Seu Tonho comenta, e o link que estava no grupo do bairro parou de abrir para quem não foi convidado. Restringir o link **depois** de espalhado é o jeito de desfazer o vazamento.",
        "Now everyone has the least they need: the secretary edits, Seu Tonho comments, and the link that was in the neighbourhood group stopped opening for people who weren't invited. Restricting the link **after** it spread is how you undo the leak."),
      [L("Toque em Compartilhar na ata. Adicione cada e-mail escolhendo o papel antes de convidar.", "Tap Share on the minutes. Add each email, choosing the role before inviting."), L("Em Acesso geral pelo link, troque Qualquer pessoa com o link por Restrito.", "Under General access by link, change Anyone with the link to Restricted.")])],
@@ -131,14 +131,14 @@ M.append(missao("m07c", 7, L("A lista com os CPFs", "The list with the ID number
     "- **Feche o link**: de “qualquer pessoa” para **restrito**.\n"
     "- **Tire** quem não devia ter acesso e reveja quem é **editor**.\n"
     "- **Restaure** a versão anterior ao estrago, pelo histórico de versões.\n"
-    "- Avise os responsáveis. Se dados de muita gente vazaram, a organização deve comunicar as pessoas afetadas e a ANPD, a autoridade da LGPD.\n"
+    "- Avise os responsáveis. Se o vazamento puder causar risco ou dano às pessoas, a organização responsável pelos dados deve comunicar a ANPD (a autoridade da LGPD) e os afetados.\n"
     "Melhor ainda: não junte o que não precisa. Para chamar para a vacina, nome e telefone bastam.",
     "A name with CPF, phone and address is **personal data**: with it, scammers open store credit, take out loans and set up convincing scams (“this is the clinic, confirm your CPF…”). Brazil's **LGPD** (General Data Protection Law, from 2018) says whoever collects other people's data must keep it carefully and use it only for what was agreed.\n"
     "When a share leaks:\n"
     "- **Close the link**: from “anyone” to **restricted**.\n"
     "- **Remove** whoever shouldn't have access and review who is an **editor**.\n"
     "- **Restore** the version from before the damage, through the version history.\n"
-    "- Tell those in charge. If many people's data leaked, the organisation must notify the people affected and the ANPD, the LGPD authority.\n"
+    "- Tell those in charge. If the leak could cause risk or harm to people, the organisation responsible for the data must notify the ANPD (the LGPD authority) and those affected.\n"
     "Better still: don't collect what you don't need. To call people for a vaccine, name and phone are enough."),
   [termo(L("Dado pessoal", "Personal data"), L("Informação que identifica uma pessoa: nome, CPF, telefone, endereço, foto.", "Information that identifies a person: name, CPF, phone, address, photo.")),
    termo(L("LGPD", "LGPD"), L("Lei Geral de Proteção de Dados: quem guarda dados de outras pessoas tem de cuidar deles.", "Brazil's General Data Protection Law: whoever keeps other people's data must look after it.")),
@@ -155,21 +155,21 @@ M.append(missao("m07c", 7, L("A lista com os CPFs", "The list with the ID number
      "nuvem",
      {"arquivos": [{"id": "mutirao", "nome": "mutirao-vacina-moradores.xlsx", "link": {"acesso": "qualquer", "papel": "editor"},
                     "aviso": L("Esta planilha tem nome, CPF, telefone e endereço de 120 moradores.", "This spreadsheet has the name, CPF, phone and address of 120 residents."),
-                    "pessoas": [{"email": "jaci.biblioteca@correioigara.com.br", "papel": "editor", "nota": L("coordenadora", "coordinator")},
+                    "pessoas": [{"email": "jaci.biblioteca@correio.igara.net", "papel": "editor", "nota": L("coordenadora", "coordinator")},
                                 {"email": "posto.ribeirinha@saude.igara.gov.br", "papel": "editor", "nota": L("posto de saúde, só consulta", "health post, only looks things up")},
-                                {"email": "cadastro.premio2026@mailrapido.top", "papel": "editor", "nota": L("ninguém conhece", "nobody knows them")}],
-                    "versoes": [{"id": "v9", "data": L("hoje, 06:12", "today, 6:12 am"), "autor": "cadastro.premio2026@mailrapido.top", "desc": L("61 linhas apagadas", "61 rows deleted")},
+                                {"email": "cadastro.premio2026@mailrapido.exemplo", "papel": "editor", "nota": L("ninguém conhece", "nobody knows them")}],
+                    "versoes": [{"id": "v9", "data": L("hoje, 06:12", "today, 6:12 am"), "autor": "cadastro.premio2026@mailrapido.exemplo", "desc": L("61 linhas apagadas", "61 rows deleted")},
                                 {"id": "v8", "data": L("ontem, 17:30", "yesterday, 5:30 pm"), "autor": "Jaci", "desc": L("120 moradores", "120 residents")}], "atual": "v9"}]},
      [meta(L("Link **restrito**", "Link **restricted**"), ["link", "mutirao", "restrito"]),
-      meta(L("Tirar o e-mail desconhecido (**mailrapido.top**)", "Remove the unknown email (**mailrapido.top**)"), ["semAcesso", "mutirao", "cadastro.premio2026@mailrapido.top"]),
+      meta(L("Tirar o e-mail desconhecido (**mailrapido.exemplo**)", "Remove the unknown email (**mailrapido.exemplo**)"), ["semAcesso", "mutirao", "cadastro.premio2026@mailrapido.exemplo"]),
       meta(L("O posto de saúde só consulta: deixar como **leitor**", "The health post only looks things up: make it **viewer**"), ["papel", "mutirao", "posto.ribeirinha@saude.igara.gov.br", "leitor"]),
-      meta(L("Só a Jaci como **editora**", "Only Jaci as **editor**"), ["editoresSo", "mutirao", ["jaci.biblioteca@correioigara.com.br"]]),
+      meta(L("Só a Jaci como **editora**", "Only Jaci as **editor**"), ["editoresSo", "mutirao", ["jaci.biblioteca@correio.igara.net"]]),
       meta(L("Restaurar a versão de **ontem**, com os 120 moradores", "Restore **yesterday's** version, with the 120 residents"), ["versao", "mutirao", "v8"])],
-     [{"a": "abrir", "id": "mutirao"}, {"a": "link", "id": "mutirao", "acesso": "restrito"}, {"a": "remover", "id": "mutirao", "email": "cadastro.premio2026@mailrapido.top"},
+     [{"a": "abrir", "id": "mutirao"}, {"a": "link", "id": "mutirao", "acesso": "restrito"}, {"a": "remover", "id": "mutirao", "email": "cadastro.premio2026@mailrapido.exemplo"},
       {"a": "papel", "id": "mutirao", "email": "posto.ribeirinha@saude.igara.gov.br", "papel": "leitor"}, {"a": "versao", "id": "mutirao", "v": "v8"}],
      L("Com o link restrito, o endereço que circulou parou de abrir. O invasor saiu, o posto continua vendo o que precisa sem poder apagar, e a versão de ontem trouxe as 120 linhas de volta. Falta o passo de fora da tela: avisar a coordenação, porque dados de moradores foram expostos.",
        "With the link restricted, the address that went around stopped opening. The intruder is out, the health post still sees what it needs without being able to delete, and yesterday's version brought the 120 rows back. The off-screen step remains: tell the coordinators, because residents' data was exposed."),
-     [L("Comece pelo acesso geral pelo link: restrito.", "Start with general access by link: restricted."), L("Remova o e-mail do mailrapido.top, troque o posto para leitor e, no histórico de versões, restaure a de ontem.", "Remove the mailrapido.top email, switch the health post to viewer and, in the version history, restore yesterday's.")])],
+     [L("Comece pelo acesso geral pelo link: restrito.", "Start with general access by link: restricted."), L("Remova o e-mail do mailrapido.exemplo, troque o posto para leitor e, no histórico de versões, restaure a de ontem.", "Remove the mailrapido.exemplo email, switch the health post to viewer and, in the version history, restore yesterday's.")])],
   escolha(L("A escola pede, por um formulário on-line, o CPF dos pais para “cadastrar no grupo de avisos”. O que faz sentido perguntar?", "The school asks, through an online form, for parents' CPF to “register in the notices group”. What makes sense to ask?"),
      [(L("Para que o CPF é necessário, se para mandar avisos o nome e o telefone bastam", "What the CPF is needed for, if name and phone are enough to send notices"), True, L("Isso: a LGPD pede usar só os dados necessários para a finalidade.", "Right: the LGPD asks for using only the data needed for the purpose.")),
       (L("Nada: se a escola pediu, preencher tudo é obrigação e não há risco nenhum nisso", "Nothing: if the school asked, filling in everything is mandatory and there's no risk at all"), False, L("Dado demais guardado é dado demais para vazar.", "Too much data kept is too much data to leak.")),
@@ -330,15 +330,15 @@ M.append(missao("m08c", 8, L("Quem mais está na conta?", "Who else is in the ac
                   {"id": "s2", "aparelho": L("Notebook de casa", "Home laptop"), "local": "Igará", "quando": L("ontem, 21:10", "yesterday, 9:10 pm")},
                   {"id": "s3", "aparelho": "Windows · Chrome", "local": "Recife", "quando": L("hoje, 03:12", "today, 3:12 am")},
                   {"id": "s4", "aparelho": L("WhatsApp Web · computador da lan house", "WhatsApp Web · internet café computer"), "local": "Igará", "quando": L("semana passada", "last week")}],
-      "recuperacao": {"email": "tonho1999@provedorantigo.com", "tel": "(77) 99812-3344"}},
+      "recuperacao": {"email": "tonho1999@provedorantigo.exemplo", "tel": "(75) 99812-3344"}},
      [meta(L("Sair do computador de **Recife** e do **WhatsApp Web da lan house**", "Sign out of the **Recife** computer and the **internet café WhatsApp Web**"), ["sessaoEncerrada", ["s3", "s4"]]),
       meta(L("Manter o **notebook de casa** conectado", "Keep the **home laptop** signed in"), ["sessaoEncerrada", "s2"], nao=True,
            alerta=L("o notebook de casa é do Seu Tonho: não precisava sair dele.", "the home laptop is Seu Tonho's: no need to sign out of it.")),
-      meta(L("Trocar o e-mail de recuperação antigo por **tonho.silva@correioigara.com.br**", "Change the old recovery email to **tonho.silva@correioigara.com.br**"), ["recuperacao", "email", "tonho.silva@correioigara.com.br"])],
-     [{"a": "encerrar", "id": "s3"}, {"a": "encerrar", "id": "s4"}, {"a": "recuperacao", "campo": "email", "v": "tonho.silva@correioigara.com.br"}],
+      meta(L("Trocar o e-mail de recuperação antigo por **tonho.silva@correio.igara.net**", "Change the old recovery email to **tonho.silva@correio.igara.net**"), ["recuperacao", "email", "tonho.silva@correio.igara.net"])],
+     [{"a": "encerrar", "id": "s3"}, {"a": "encerrar", "id": "s4"}, {"a": "recuperacao", "campo": "email", "v": "tonho.silva@correio.igara.net"}],
      L("Recife às 3 da manhã não era o Seu Tonho, e o WhatsApp Web da lan house deixava as conversas abertas para o próximo cliente. Os dois saíram. O notebook de casa fica. O e-mail de recuperação antigo, que ele nem abre mais, foi trocado pelo atual: se um dia ele esquecer a senha, o caminho de volta chega para ele, e não para quem assumir aquele endereço velho.",
        "Recife at 3 am wasn't Seu Tonho, and the internet café's WhatsApp Web left his chats open for the next customer. Both are out. The home laptop stays. The old recovery email, which he doesn't even open any more, was swapped for the current one: if he ever forgets the password, the way back reaches him, and not whoever takes over that old address."),
-     [L("Na lista de onde a conta está conectada, use Sair deste aparelho só nas linhas que ele não reconhece ou esqueceu abertas.", "In the list of where the account is signed in, use Sign out of this device only on the lines he doesn't recognise or left open."), L("Em Recuperação da conta, apague o e-mail antigo e escreva tonho.silva@correioigara.com.br.", "Under Account recovery, delete the old email and type tonho.silva@correioigara.com.br.")])],
+     [L("Na lista de onde a conta está conectada, use Sair deste aparelho só nas linhas que ele não reconhece ou esqueceu abertas.", "In the list of where the account is signed in, use Sign out of this device only on the lines he doesn't recognise or left open."), L("Em Recuperação da conta, apague o e-mail antigo e escreva tonho.silva@correio.igara.net.", "Under Account recovery, delete the old email and type tonho.silva@correio.igara.net.")])],
   escolha(L("A Dona Rita recebeu cobrança de um empréstimo que nunca pediu. Por onde ela começa a investigar?", "Dona Rita got a bill for a loan she never took out. Where does she start investigating?"),
      [(L("Respondendo à mensagem da cobrança com o CPF, para a financeira localizar o erro rápido", "Replying to the billing message with her CPF, so the lender can find the mistake quickly"), False, L("Mandar CPF para quem cobra por mensagem pode alimentar o golpe.", "Sending a CPF to whoever bills by message can feed the scam.")),
       (L("Consultando no Registrato os empréstimos e contas que estão no CPF dela", "Checking Registrato for the loans and accounts under her CPF"), True, L("Isso: o Registrato mostra de graça o que está no nome dela.", "Right: Registrato shows for free what's in her name.")),
@@ -362,8 +362,8 @@ PAG_CONTA = {
   "info": L("Site oficial da prefeitura (simulado). O domínio termina em gov.br.", "The city hall's official site (simulated). The domain ends in gov.br."),
   "blocos": [
     {"p": L("A Conta Cidadã é **gratuita**. Como na conta gov.br de verdade, ela tem três níveis: **bronze** (cadastro básico), **prata** e **ouro**. Serviços mais sensíveis pedem prata ou ouro.", "The Citizen Account is **free**. Like the real gov.br account, it has three levels: **bronze** (basic sign-up), **silver** and **gold**. More sensitive services require silver or gold.")},
-    {"lista": [L("**Prata**: reconhecimento facial no aplicativo, ou validação pelo internet banking de um banco credenciado.", "**Silver**: facial recognition in the app, or validation through an accredited bank's internet banking."),
-               L("**Ouro**: reconhecimento facial com a foto da CNH ou da Carteira de Identidade nova, ou certificado digital.", "**Gold**: facial recognition with the photo from the driving licence or the new ID card, or a digital certificate.")]},
+    {"lista": [L("**Prata**: reconhecimento facial no aplicativo (comparado com a foto da CNH), ou validação pelo internet banking de um banco credenciado.", "**Silver**: facial recognition in the app (matched to the driving licence photo), or validation through an accredited bank's internet banking."),
+               L("**Ouro**: reconhecimento facial comparado com a biometria da Justiça Eleitoral, QR Code da Carteira de Identidade nova lido no aplicativo, ou certificado digital.", "**Gold**: facial recognition matched to the Electoral Court's biometrics, the new ID card's QR code scanned in the app, or a digital certificate.")]},
     {"aviso": L("Ninguém precisa pagar para subir de nível. Não passe sua senha para despachante.", "Nobody needs to pay to go up a level. Don't give your password to a fixer."), "tom": "ok"},
     {"link": {"rot": L("Subir o nível da minha conta", "Raise my account level"), "url": "igara.gov.br/conta/subir-nivel"}}]}
 PAG_SUBIR = {
@@ -376,7 +376,7 @@ PAG_SUBIR = {
                  {"v": "certificado", "rot": L("Certificado digital", "Digital certificate")}]}]}}],
   "recibo": L("Pedido iniciado. Siga as instruções no seu aplicativo ou no banco. Nenhum valor é cobrado.", "Request started. Follow the instructions in your app or bank. No fee is charged.")}
 PAG_DESPACHANTE = {
-  "titulo": L("Conta prata em 1 hora! Fazemos tudo por você", "Silver account in 1 hour! We do everything for you"), "marca": "contaprata-rapida.com",
+  "titulo": L("Conta prata em 1 hora! Fazemos tudo por você", "Silver account in 1 hour! We do everything for you"), "marca": "contaprata-rapida.exemplo",
   "blocos": [{"p": L("Mande sua senha e seu CPF pelo WhatsApp e pague R$ 89,90 no Pix. Sua conta fica prata hoje mesmo.", "Send your password and CPF over WhatsApp and pay R$ 89.90 via Pix. Your account goes silver today.")},
              {"form": {"id": "despachante", "enviar": L("Quero agora", "I want it now"), "campos": [
                {"id": "cpf", "rot": "CPF", "obrig": True, "tipo": "cpf"}, {"id": "senha", "rot": L("Senha da conta", "Account password"), "obrig": True}]}}]}
@@ -386,15 +386,15 @@ M.append(missao("m09a", 9, L("A conta prata sem despachante", "The silver accoun
     "Seu Tonho tried to request a copy of a document and the site warned: “this service requires a silver-level account”. In the neighbourhood group, someone offered: “I'll make your account silver in an hour, only R$ 89.90”. Capybara shook her head very slowly: the account is free, and raising the level is something you can do yourself. Let's find the official way."),
   L("A **conta gov.br** é a porta de entrada única para centenas de serviços públicos federais (e muitos estaduais e municipais): INSS, carteira de trabalho digital, CNH, imposto de renda, Registrato. Ela é **gratuita** e tem três níveis:\n"
     "- **Bronze**: cadastro básico, com CPF e dados pessoais. Abre poucos serviços.\n"
-    "- **Prata**: reconhecimento facial pelo aplicativo gov.br ou validação pelo internet banking de um banco credenciado.\n"
-    "- **Ouro**: reconhecimento facial com a foto da CNH ou da Carteira de Identidade Nacional, ou certificado digital.\n"
-    "Cada vez mais serviços exigem prata ou ouro. Desde 2026, o reconhecimento facial é pedido para **subir de nível** e em serviços sensíveis, não a cada entrada.\n"
+    "- **Prata**: reconhecimento facial no aplicativo gov.br, comparado com a foto da CNH, ou validação pelo internet banking de um banco credenciado.\n"
+    "- **Ouro**: reconhecimento facial no aplicativo comparado com a biometria da Justiça Eleitoral, leitura do QR Code da Carteira de Identidade Nacional pelo aplicativo, ou certificado digital.\n"
+    "Cada vez mais serviços exigem prata ou ouro. O reconhecimento facial é pedido para **subir de nível** e em alguns serviços sensíveis, não a cada entrada.\n"
     "Cuidados: o endereço oficial **termina em gov.br**; serviço do governo não cobra para você usar a própria conta; e **ninguém precisa da sua senha** para te ajudar. Quem pede senha e Pix para “fazer a conta” está pedindo a chave da sua vida digital.",
     "The **gov.br account** is the single entry point to hundreds of federal public services (and many state and city ones): INSS pensions, the digital work card, driving licence, income tax, Registrato. It's **free** and has three levels:\n"
     "- **Bronze**: basic sign-up, with CPF and personal details. Opens few services.\n"
-    "- **Silver**: facial recognition through the gov.br app or validation through an accredited bank's internet banking.\n"
-    "- **Gold**: facial recognition with the photo from the driving licence or the National ID Card, or a digital certificate.\n"
-    "More and more services require silver or gold. Since 2026, facial recognition is asked for to **raise the level** and for sensitive services, not at every sign-in.\n"
+    "- **Silver**: facial recognition in the gov.br app, matched to the driving licence photo, or validation through an accredited bank's internet banking.\n"
+    "- **Gold**: facial recognition in the app matched to the Electoral Court's biometric records, scanning the National ID Card's QR code with the app, or a digital certificate.\n"
+    "More and more services require silver or gold. Facial recognition is asked for to **raise the level** and for some sensitive services, not at every sign-in.\n"
     "Watch out: the official address **ends in gov.br**; government services don't charge you to use your own account; and **nobody needs your password** to help you. Whoever asks for your password and a Pix to “make the account” is asking for the key to your digital life."),
   [termo(L("Conta gov.br", "gov.br account"), L("Conta única e gratuita para entrar nos serviços públicos digitais.", "A single, free account to access digital public services.")),
    termo(L("Nível prata e ouro", "Silver and gold level"), L("Níveis mais confiáveis da conta, conseguidos por reconhecimento facial, banco ou certificado.", "The account's more trusted levels, reached through facial recognition, a bank or a certificate."))],
@@ -403,19 +403,19 @@ M.append(missao("m09a", 9, L("A conta prata sem despachante", "The silver accoun
      [(L("Validação pelo internet banking de um banco credenciado", "Validation through an accredited bank's internet banking"), "prata"),
       (L("Só CPF e dados pessoais no cadastro", "Only CPF and personal details at sign-up"), "bronze"),
       (L("Certificado digital", "Digital certificate"), "ouro"),
-      (L("Reconhecimento facial com a foto da Carteira de Identidade Nacional", "Facial recognition with the National ID Card photo"), "ouro"),
-      (L("Reconhecimento facial no aplicativo, com a base do governo", "Facial recognition in the app, against the government's database"), "prata")],
-     L("Cadastro simples é **bronze**. Banco credenciado ou facial pelo aplicativo levam a **prata**. Certificado digital ou facial comparado com a foto da CNH ou da Carteira de Identidade Nacional levam a **ouro**. Tudo feito por você, sem pagar nada.",
-       "A simple sign-up is **bronze**. An accredited bank or facial recognition in the app take you to **silver**. A digital certificate or facial recognition matched to the driving licence or National ID Card photo take you to **gold**. All done by you, paying nothing."),
-     [L("Quanto mais forte a prova de que é você, mais alto o nível.", "The stronger the proof it's you, the higher the level."), L("Foto de documento com chip ou certificado dão ouro.", "A chip document photo or a certificate gives gold.")]),
+      (L("Leitura do QR Code da Carteira de Identidade Nacional no aplicativo", "Scanning the National ID Card's QR code in the app"), "ouro"),
+      (L("Reconhecimento facial no aplicativo, comparado com a foto da CNH", "Facial recognition in the app, matched to the driving licence photo"), "prata")],
+     L("Cadastro simples é **bronze**. Banco credenciado ou facial comparado com a foto da CNH levam a **prata**. Certificado digital, QR Code da Carteira de Identidade Nacional ou facial comparado com a biometria da Justiça Eleitoral levam a **ouro**. Tudo feito por você, sem pagar nada.",
+       "A simple sign-up is **bronze**. An accredited bank or facial recognition matched to the driving licence photo take you to **silver**. A digital certificate, the National ID Card's QR code or facial recognition matched to the Electoral Court's biometrics take you to **gold**. All done by you, paying nothing."),
+     [L("Quanto mais forte a prova de que é você, mais alto o nível.", "The stronger the proof it's you, the higher the level."), L("Certificado digital e a identidade nova (com QR Code) dão ouro.", "A digital certificate and the new ID card (with QR code) give gold.")]),
    lab(L("Chegue pelo caminho oficial e comece a subir o nível da conta, sem despachante", "Reach the official path and start raising the account level, without a fixer"),
      "navegador",
-     {"inicio": "buscai.com.br",
-      "paginas": {"igara.gov.br/conta": PAG_CONTA, "igara.gov.br/conta/subir-nivel": PAG_SUBIR, "contaprata-rapida.com": PAG_DESPACHANTE},
+     {"motor": "buscai.exemplo", "inicio": "buscai.exemplo",
+      "paginas": {"igara.gov.br/conta": PAG_CONTA, "igara.gov.br/conta/subir-nivel": PAG_SUBIR, "contaprata-rapida.exemplo": PAG_DESPACHANTE},
       "busca": [{"quando": ["conta", "prata"], "resultados": [
-                  {"url": "contaprata-rapida.com", "patrocinado": True, "titulo": L("Conta Prata em 1 hora · Sem fila", "Silver Account in 1 hour · No queue"), "desc": L("Fazemos tudo por você. Atendimento pelo WhatsApp. R$ 89,90.", "We do everything for you. WhatsApp support. R$ 89.90.")},
+                  {"url": "contaprata-rapida.exemplo", "patrocinado": True, "titulo": L("Conta Prata em 1 hora · Sem fila", "Silver Account in 1 hour · No queue"), "desc": L("Fazemos tudo por você. Atendimento pelo WhatsApp. R$ 89,90.", "We do everything for you. WhatsApp support. R$ 89.90.")},
                   {"url": "igara.gov.br/conta", "titulo": L("Conta Cidadã: níveis da conta · Prefeitura de Igará", "Citizen Account: account levels · Igará City Hall"), "desc": L("Saiba como subir sua conta para prata ou ouro, de graça.", "Find out how to raise your account to silver or gold, for free.")},
-                  {"url": "contacidada-igara.com.br/prata", "titulo": L("Conta Cidadã Igará · Libere o nível prata", "Igará Citizen Account · Unlock silver level"), "desc": L("Cadastro rápido com CPF e senha.", "Quick sign-up with CPF and password.")}]},
+                  {"url": "contacidada-igara.exemplo/prata", "titulo": L("Conta Cidadã Igará · Libere o nível prata", "Igará Citizen Account · Unlock silver level"), "desc": L("Cadastro rápido com CPF e senha.", "Quick sign-up with CPF and password.")}]},
                 {"padrao": True, "resultados": [{"url": "igara.gov.br/conta", "titulo": L("Conta Cidadã · Prefeitura de Igará", "Citizen Account · Igará City Hall"), "desc": L("Serviços digitais da prefeitura.", "The city hall's digital services.")}]}]},
      [meta(L("Não abrir o **anúncio** do despachante", "Don't open the fixer's **ad**"), ["clicouAnuncio"], nao=True, alerta=L("o anúncio era do despachante que cobra e pede a senha.", "the ad was the fixer who charges and asks for the password.")),
       meta(L("Chegar à página oficial **igara.gov.br/conta**", "Reach the official page **igara.gov.br/conta**"), ["visitou", "igara.gov.br/conta"]),
@@ -423,12 +423,12 @@ M.append(missao("m09a", 9, L("A conta prata sem despachante", "The silver accoun
       meta(L("Não mandar CPF e senha no formulário do despachante", "Don't send CPF and password in the fixer's form"), ["enviouForm", "despachante"], nao=True, alerta=L("CPF e senha foram para o despachante. Na vida real: troque a senha do gov.br na hora.", "CPF and password went to the fixer. In real life: change the gov.br password at once."))],
      [{"a": "buscar", "termo": "conta prata"}, {"a": "clicar", "url": "igara.gov.br/conta", "via": "resultado"}, {"a": "clicar", "url": "igara.gov.br/conta/subir-nivel", "via": "link"},
       {"a": "enviar", "form": "nivel", "dados": {"metodo": "banco"}}],
-     L("O primeiro resultado tinha a etiqueta **Patrocinado**: era o despachante, que pede senha e Pix. O terceiro imitava o nome, mas o domínio era contacidada-igara.com.br, que não termina em gov.br. A página oficial explica os níveis e deixa subir sozinho, de graça, pelo banco, pelo rosto ou com certificado.",
-       "The first result had the **Sponsored** label: it was the fixer, who asks for a password and a Pix. The third copied the name, but the domain was contacidada-igara.com.br, which doesn't end in gov.br. The official page explains the levels and lets you go up yourself, for free, through your bank, your face or a certificate."),
+     L("O primeiro resultado tinha a etiqueta **Patrocinado**: era o despachante, que pede senha e Pix. O terceiro imitava o nome, mas o domínio era contacidada-igara.exemplo, que não termina em gov.br. A página oficial explica os níveis e deixa subir sozinho, de graça, pelo banco, pelo rosto ou com certificado.",
+       "The first result had the **Sponsored** label: it was the fixer, who asks for a password and a Pix. The third copied the name, but the domain was contacidada-igara.exemplo, which doesn't end in gov.br. The official page explains the levels and lets you go up yourself, for free, through your bank, your face or a certificate."),
      [L("Pesquise “conta prata” e leia o endereço verde de cada resultado antes de clicar: qual termina em gov.br?", "Search “conta prata” and read each result's green address before clicking: which ends in gov.br?"), L("Na página oficial, toque em Subir o nível da minha conta, escolha um jeito e continue.", "On the official page, tap Raise my account level, choose a way and continue.")])],
-  escolha(L("No grupo da família, um primo diz: “passa sua senha da conta gov que eu faço a prova de vida do INSS para você”. Qual é a melhor resposta?", "In the family group, a cousin says: “give me your gov account password and I'll do your INSS proof of life for you”. What's the best answer?"),
+  escolha(L("No grupo da família, um primo diz: “passa sua senha da conta gov que eu tiro o extrato do seu benefício no Meu INSS para você”. Qual é a melhor resposta?", "In the family group, a cousin says: “give me your gov account password and I'll get your pension statement from Meu INSS for you”. What's the best answer?"),
      [(L("Agradecer e fazer junto com ele, mas no seu celular, com você digitando a senha", "Thank him and do it together, but on your phone, with you typing the password"), True, L("Isso: ajuda sem entregar a chave.", "Right: help without handing over the key.")),
-      (L("Mandar a senha, já que é da família e a prova de vida tem prazo para acabar", "Send the password, since he's family and the proof of life has a deadline"), False, L("A senha abre INSS, impostos, empréstimos: não se entrega a ninguém.", "The password opens pensions, taxes, loans: it's handed to nobody.")),
+      (L("Mandar a senha, já que é da família e o extrato é só para consultar, sem mexer em nada", "Send the password, since he's family and the statement is just for looking, without changing anything"), False, L("A senha abre INSS, impostos, empréstimos: não se entrega a ninguém.", "The password opens pensions, taxes, loans: it's handed to nobody.")),
       (L("Mandar uma foto do documento e o código que chegar por SMS, em vez da senha", "Send a photo of the ID and the code that arrives by text, instead of the password"), False, L("Foto de documento e código também dão acesso à conta.", "An ID photo and a code also give access to the account."))],
      L("Ajuda boa é **ao lado**: a pessoa mostra o caminho e você digita. Senha, código e foto do documento não saem da sua mão, nem para parente bem-intencionado (o celular dele também pode ser roubado ou clonado).",
        "Good help is **side by side**: the person shows the way and you type. Password, code and ID photo don't leave your hands, not even for a well-meaning relative (his phone can be stolen or cloned too)."),
@@ -455,7 +455,7 @@ PAG_CONSULTA = {
                  {"v": "centro", "rot": L("UBS Centro", "Centre Health Post")}, {"v": "morro", "rot": L("UBS Morro Verde", "Morro Verde Health Post")}]},
                {"id": "tipo", "rot": L("Tipo de atendimento", "Type of appointment"), "obrig": True, "opcoes": [
                  {"v": "clinico", "rot": L("Clínico geral", "General practitioner")}, {"v": "dentista", "rot": L("Dentista", "Dentist")}, {"v": "vacina", "rot": L("Vacina", "Vaccine")}]},
-               {"id": "tel", "rot": L("Celular para aviso", "Mobile for reminders"), "obrig": True, "tipo": "tel", "ex": "(77) 90000-0000"}]}}],
+               {"id": "tel", "rot": L("Celular para aviso", "Mobile for reminders"), "obrig": True, "tipo": "tel", "ex": "(75) 90000-0000"}]}}],
   "recibo": L("**Consulta agendada.** Protocolo **2026-UBS-48213**, UBS Ribeirinha. Guarde este número: tire um print ou salve a página em PDF.", "**Appointment booked.** Protocol **2026-UBS-48213**, Ribeirinha Health Post. Keep this number: take a screenshot or save the page as PDF.")}
 
 M.append(missao("m09b", 9, L("Marcar consulta sem dormir na fila", "Booking an appointment without queueing overnight"), "jaci",
@@ -487,15 +487,15 @@ M.append(missao("m09b", 9, L("Marcar consulta sem dormir na fila", "Booking an a
      [L("O que precisa acontecer antes de apertar Agendar?", "What has to happen before pressing Book?"), L("Conferir vem logo antes de enviar.", "Checking comes right before sending.")]),
    lab(L("Agende a consulta do Seu Tonho com o clínico, na UBS Ribeirinha", "Book Seu Tonho's GP appointment at the Ribeirinha Health Post"),
      "navegador",
-     {"inicio": "saude.igara.gov.br/agendar", "paginas": {"saude.igara.gov.br/agendar": PAG_CONSULTA}},
+     {"motor": "buscai.exemplo", "inicio": "saude.igara.gov.br/agendar", "paginas": {"saude.igara.gov.br/agendar": PAG_CONSULTA}},
      [meta(L("Preencher todos os campos obrigatórios e enviar", "Fill in every required field and send"), ["enviou", "consulta"]),
       meta(L("CPF do Seu Tonho certinho: **317.482.096-15**", "Seu Tonho's CPF exactly: **317.482.096-15**"), ["enviou", "consulta", {"cpf": {"re": "^317\\.?482\\.?096-?15$"}}]),
       meta(L("Unidade **UBS Ribeirinha** e atendimento **clínico geral**", "Unit **Ribeirinha Health Post** and **general practitioner**"), ["enviou", "consulta", {"unidade": "ribeirinha", "tipo": "clinico"}])],
-     [{"a": "enviar", "form": "consulta", "dados": {"nome": "Antonio Pereira da Silva", "cpf": "317.482.096-15", "unidade": "ribeirinha", "tipo": "clinico", "tel": "(77) 99812-3344"}}],
+     [{"a": "enviar", "form": "consulta", "dados": {"nome": "Antônio Ferreira", "cpf": "317.482.096-15", "unidade": "ribeirinha", "tipo": "clinico", "tel": "(75) 99812-3344"}}],
      L("Com os campos obrigatórios preenchidos, o CPF conferido número por número e a unidade certa escolhida na lista, o site devolve o protocolo. O Cartão SUS era opcional: em branco, tudo bem. O próximo passo, fora da tela, é guardar o protocolo.",
        "With the required fields filled in, the CPF checked digit by digit and the right unit chosen from the list, the site returns the protocol. The SUS card was optional: blank is fine. The next step, off screen, is keeping the protocol."),
-     [L("Os dados do Seu Tonho: Antonio Pereira da Silva, CPF 317.482.096-15, celular (77) 99812-3344.", "Seu Tonho's details: Antonio Pereira da Silva, CPF 317.482.096-15, mobile (77) 99812-3344."), L("Na lista de unidades, escolha UBS Ribeirinha; no tipo, Clínico geral. O Cartão SUS pode ficar em branco.", "In the unit list, choose Ribeirinha Health Post; for type, General practitioner. The SUS card can stay blank.")],
-     apoio=L("Dados do Seu Tonho: **Antonio Pereira da Silva**, CPF **317.482.096-15**, celular **(77) 99812-3344**.", "Seu Tonho's details: **Antonio Pereira da Silva**, CPF **317.482.096-15**, mobile **(77) 99812-3344**."))],
+     [L("Os dados do Seu Tonho: Antônio Ferreira, CPF 317.482.096-15, celular (75) 99812-3344.", "Seu Tonho's details: Antônio Ferreira, CPF 317.482.096-15, mobile (75) 99812-3344."), L("Na lista de unidades, escolha UBS Ribeirinha; no tipo, Clínico geral. O Cartão SUS pode ficar em branco.", "In the unit list, choose Ribeirinha Health Post; for type, General practitioner. The SUS card can stay blank.")],
+     apoio=L("Dados do Seu Tonho: **Antônio Ferreira**, CPF **317.482.096-15**, celular **(75) 99812-3344**.", "Seu Tonho's details: **Antônio Ferreira**, CPF **317.482.096-15**, mobile **(75) 99812-3344**."))],
   escolha(L("Depois de agendar a vacina, chega um SMS: “Para confirmar seu horário, pague a taxa de R$ 15 neste link”. O que fazer?", "After booking the vaccine, a text arrives: “To confirm your slot, pay the R$ 15 fee at this link”. What should you do?"),
      [(L("Pagar, porque a taxa é baixa e perder o horário da vacina seria muito pior", "Pay, because the fee is small and losing the vaccine slot would be much worse"), False, L("Agendamento público é gratuito: a taxa é a isca.", "Public booking is free: the fee is the bait.")),
       (L("Ignorar o link e conferir o agendamento pelo protocolo, no site oficial", "Ignore the link and check the booking by protocol, on the official site"), True, L("Isso: o serviço é gratuito e o protocolo está com você.", "Right: the service is free and you have the protocol.")),

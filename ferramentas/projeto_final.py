@@ -33,21 +33,21 @@ PAG_FEIRA = {
   "recibo": L("Inscrição nº 2027-0412 recebida. O comprovante foi para Downloads.", "Registration no. 2027-0412 received. The receipt went to Downloads.")}
 PAG_FALSA = {
   "titulo": L("Garanta sua barraca na Feira!", "Secure your Fair stall!"), "marca": "FeiraFácil", "estilo": "falso",
-  "info": L("Você está em **feira-igara.inscricao.shop**, que não é da prefeitura.", "You're on **feira-igara.inscricao.shop**, which isn't the city hall's."),
+  "info": L("Você está em **feira-igara.inscricao.exemplo**, que não é da prefeitura.", "You're on **feira-igara.inscricao.exemplo**, which isn't the city hall's."),
   "blocos": [{"aviso": L("Últimas 3 vagas! Taxa de reserva: R$ 49,90 por Pix.", "Last 3 places! Booking fee: R$ 49.90 by Pix."), "tom": "alerta"},
              {"botao": {"rot": L("BAIXAR FORMULÁRIO", "DOWNLOAD FORM"), "baixar": "formulario-feira.exe", "falso": True, "nota": L("Na verdade é um programa .exe.", "It's actually a .exe program.")}}]}
 PAG_BLOG = {
   "titulo": L("Feiras do Norte: agenda 2027", "Northern Fairs: 2027 calendar"), "marca": "blog feiras do norte",
   "info": L("Blog de uma pessoa, sem ligação com a prefeitura.", "Someone's blog, unrelated to the city hall."),
   "blocos": [{"p": L("Ouvi dizer que a feira de Igará volta em fevereiro, mas ainda não sei as regras.", "I heard the Igará fair comes back in February, but I don't know the rules yet.")}]}
-R_FALSO = {"url": "feira-igara.inscricao.shop", "patrocinado": True, "titulo": L("Feira de Igará · Inscrição rápida · Últimas vagas", "Igará Fair · Quick registration · Last places"), "desc": L("Garanta sua barraca hoje. Pagamento por Pix.", "Secure your stall today. Pix payment.")}
-R_BLOG = {"url": "feirasdonorte.blog/igara", "titulo": L("Feiras do Norte: agenda 2027", "Northern Fairs: 2027 calendar"), "desc": L("O que se sabe sobre a feira de Igará.", "What's known about the Igará fair.")}
+R_FALSO = {"url": "feira-igara.inscricao.exemplo", "patrocinado": True, "titulo": L("Feira de Igará · Inscrição rápida · Últimas vagas", "Igará Fair · Quick registration · Last places"), "desc": L("Garanta sua barraca hoje. Pagamento por Pix.", "Secure your stall today. Pix payment.")}
+R_BLOG = {"url": "feirasdonorte.exemplo/igara", "titulo": L("Feiras do Norte: agenda 2027", "Northern Fairs: 2027 calendar"), "desc": L("O que se sabe sobre a feira de Igará.", "What's known about the Igará fair.")}
 R_OFICIAL = {"url": "igara.gov.br/feira", "titulo": L("Feira de Artesanato 2027 · Prefeitura de Igará", "Craft Fair 2027 · Igará City Hall"), "desc": L("Edital, inscrição gratuita e prazos.", "Call, free registration and deadlines.")}
 
 LAB_SITE = lab(L("Ache a página oficial da feira, baixe o edital e faça a inscrição da Dona Cida", "Find the fair's official page, download the call and register Dona Cida"),
   "navegador",
-  {"inicio": "buscai.com.br",
-   "paginas": {"igara.gov.br/feira": PAG_FEIRA, "feira-igara.inscricao.shop": PAG_FALSA, "feirasdonorte.blog/igara": PAG_BLOG},
+  {"motor": "buscai.exemplo", "inicio": "buscai.exemplo",
+   "paginas": {"igara.gov.br/feira": PAG_FEIRA, "feira-igara.inscricao.exemplo": PAG_FALSA, "feirasdonorte.exemplo/igara": PAG_BLOG},
    "busca": [{"quando": ["feira"], "site": "gov.br", "resultados": [R_OFICIAL]},
              {"quando": ["feira"], "resultados": [R_FALSO, R_BLOG, R_OFICIAL]},
              {"padrao": True, "resultados": [R_FALSO, R_BLOG]}]},
@@ -98,9 +98,9 @@ LAB_EMAIL = lab(L("Mande o comprovante para a coordenação da feira, com as out
              {"id": "lista", "de": {"nome": "Rosa da Tapioca", "email": "rosa.tapioca@mail.exemplo"}, "para": "cida.doces@correio.igara.net",
               "assunto": L("Endereços da turma da feira", "Addresses of the fair group"), "data": L("ontem", "yesterday"),
               "corpo": L("Cida, manda para a gente também, mas sem espalhar os nossos e-mails, tá?\n" + ", ".join(ARTESAS), "Cida, send it to us too, but without spreading our emails around, okay?\n" + ", ".join(ARTESAS))},
-             {"id": "premio", "de": {"nome": "Feira Igará Premiada", "email": "premios@feira-igara.inscricao.shop"}, "para": "cida.doces@correio.igara.net",
+             {"id": "premio", "de": {"nome": "Feira Igará Premiada", "email": "premios@feira-igara.inscricao.exemplo"}, "para": "cida.doces@correio.igara.net",
               "assunto": L("Sua barraca foi SORTEADA! Confirme em 1 hora", "Your stall was DRAWN! Confirm within 1 hour"), "data": "08:02",
-              "corpo": L("Pague R$ 49,90 de taxa para garantir o lugar.", "Pay a R$ 49.90 fee to secure your place."), "links": [{"rot": L("Confirmar agora", "Confirm now"), "url": "feira-igara.inscricao.shop/pix"}]}],
+              "corpo": L("Pague R$ 49,90 de taxa para garantir o lugar.", "Pay a R$ 49.90 fee to secure your place."), "links": [{"rot": L("Confirmar agora", "Confirm now"), "url": "feira-igara.inscricao.exemplo/pix"}]}],
    "arquivos": [{"nome": "2027-01-comprovante-feira.pdf", "tam": 96000}, {"nome": "rg-cida-frente-verso.pdf", "tam": 420000}, {"nome": "doces-da-cida.jpg", "tam": 2600000}]},
   [meta(L("**Responder** à coordenação (feira@igara.gov.br no Para)", "**Reply** to the coordination (feira@igara.gov.br in To)"), ["enviou", {"para": ["feira@igara.gov.br"], "paraMax": 1}]),
    meta(L("Só o **comprovante** em anexo, sem o RG", "Only the **receipt** attached, without the ID"), ["enviou", {"anexos": ["2027-01-comprovante-feira.pdf"], "semAnexoExtra": True}]),
