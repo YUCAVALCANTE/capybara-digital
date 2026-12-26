@@ -1,4 +1,4 @@
-// Ajudante dos testes: responde cada tipo de exercício pela interface, usando a resposta certa do conteúdo.
+// Ajudante dos testes do Capybara.digital: responde cada tipo de exercício pela interface, usando a resposta certa do conteúdo.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -30,31 +30,37 @@ export async function responder(p, ex, certo = true) {
         await corpo.locator('.ord-item').nth(onde).locator('.ord-btn').first().click();
       }
     }
-  } else if (ex.tipo === 'bancada') {
-    // escreve a solução do conteúdo no caderno, roda os testes e espera o laudo
-    await corpo.locator('.banc-editor').fill(ex.solucao);
-    await p.locator('.banc-rodar').click();
-    await corpo.locator('.banc-veredito').waitFor({ timeout: 20000 });
+  } else if (ex.tipo === 'lab') {
+    // aplica no aparelho simulado a solução escrita no conteúdo (a mesma que testes/laboratorio.mjs confere sem navegador),
+    // pelo mesmo caminho dos cliques; com todas as metas cumpridas o laboratório se confere sozinho
+    await aplicarLab(corpo, ex.solucao);
   } else if (ex.tipo === 'numero') {
     await corpo.locator('input.num-campo').fill(String(ex.resposta).replace('.', ','));
   } else throw new Error('tipo ' + ex.tipo);
 }
 
+export async function aplicarLab(onde, solucao) {
+  const lab = onde.locator('.lab').first();
+  await lab.waitFor();
+  await lab.evaluate((el, sol) => { for (const a of sol) el.aplicarAcao(a); }, solucao);
+}
+
+export const CHAVE = 'capybara-digital:v1';
 export const botao = (p, nome) => p.locator('.piso-botoes .btn', { hasText: nome });
 
 // Joga uma missão inteira; devolve a página na tela de fim
 export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
   const mi = C.missoes[id];
   // começa do início da missão (sem retomar de onde parou) e recarrega a página
-  await p.evaluate(m => { try { const e = JSON.parse(localStorage.getItem('gecko-test:v1')); if (e?.missoes?.[m]) { e.missoes[m].passo = 0; localStorage.setItem('gecko-test:v1', JSON.stringify(e)); } } catch { /* nada */ } }, id).catch(() => {});
+  await p.evaluate(([m, k]) => { try { const e = JSON.parse(localStorage.getItem(k)); if (e?.missoes?.[m]) { e.missoes[m].passo = 0; localStorage.setItem(k, JSON.stringify(e)); } } catch { /* nada */ } }, [id, CHAVE]).catch(() => {});
   await p.goto(`${base}?m=${id}#/missao/${id}`);
   await botao(p, 'Começar a missão').click();
   for (const [k, ex] of [...mi.etapas, mi.transf].entries()) {
     await p.locator('.foco-corpo h1').waitFor();
     if (aoExercicio) await aoExercicio(ex, k);
     await responder(p, ex);
-    // na bancada, rodar os testes já confere: com a meta cumprida a ficha é carimbada sozinha
-    if (ex.tipo !== 'bancada') await botao(p, 'Verificar').click();
+    // no laboratório, cumprir todas as metas já confere sozinho
+    if (ex.tipo !== 'lab') await botao(p, 'Verificar').click();
     await p.locator('.retorno.ok').waitFor({ timeout: 3000 }).catch(async () => {
       throw new Error(`${id} exercício ${k + 1} (${ex.tipo}) não ficou certo: ${await p.locator('.retorno').textContent().catch(() => '')}`);
     });
@@ -66,13 +72,12 @@ export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
 
 export async function fazerProjeto(p, base) {
   await p.goto(`${base}#/projeto`);
-  await botao(p, 'Começar o relatório').click();
+  await botao(p, 'Começar').click();
   for (const d of C.projeto.decisoes) {
-    if (d.bancada) {
-      await p.locator('.foco-corpo .banc-editor').fill(d.bancada.solucao);
-      await p.locator('.foco-corpo .banc-rodar').click();
-      await p.locator('.foco-corpo .banc-veredito.bom').waitFor({ timeout: 20000 });
-      await botao(p, 'Registrar a suíte').click();
+    await p.locator('.foco-corpo h1').waitFor();
+    if (d.lab) {
+      await aplicarLab(p.locator('.foco-corpo'), d.lab.solucao);
+      await botao(p, 'Registrar o que fiz').click();
       continue;
     }
     const melhor = d.opcoes.reduce((m, o, i) => o.pontos > d.opcoes[m].pontos ? i : m, 0);

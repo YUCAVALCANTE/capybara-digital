@@ -86,7 +86,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .topo-in { max-width: var(--largura); margin: 0 auto; padding: 10px 28px; display: flex; align-items: center; gap: 16px; }
 .voltar-cf { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 14px; border: 2px solid var(--lapis); border-radius: 999px; background: var(--creme); color: var(--tinta); font: 700 .92rem var(--sans); text-decoration: none; flex: none; }
 .voltar-cf:hover { background: var(--ocre-cl); color: var(--tinta); }
-.marca { font: 800 1.25rem var(--titulo); color: var(--tinta); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.marca { font: 800 1.25rem var(--titulo); color: var(--tinta); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: 32px; }
 .marca b { color: var(--terra-esc); font-weight: 800; }
 .topo-acoes { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .lang { display: inline-flex; border: 2px solid var(--lapis); border-radius: 999px; overflow: hidden; background: var(--creme); }
@@ -794,3 +794,15 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
   .faixa-lugar { display: block; height: 64px; margin: -24px -18px 14px -30px; width: calc(100% + 48px); }
 }
 .faixa-lugar { object-position: 50% 45%; }
+/* celular e tablet: a caixa da Capybara (balão + bicho) não pode engolir o toque nos botões da barra ao lado */
+@media (max-width: 1020px) {
+  .lado-base { pointer-events: none; }
+  .lado-base > * { pointer-events: auto; }
+}
+/* telas estreitas no laboratório: três botões não cabem ao lado da Capybara; "Recomeçar" vira só o símbolo (o nome
+   continua no botão para o leitor de tela), para a Dica não ficar escondida atrás dela */
+@media (max-width: 400px) {
+  .piso-botoes .lab-recomecar { flex: 0 0 48px; min-width: 48px; padding: 0; font-size: 0; }
+  .piso-botoes .lab-recomecar::before { content: "↺"; font-size: 1.5rem; line-height: 1; }
+  .piso-botoes .btn { padding: 0 10px; }
+}

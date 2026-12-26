@@ -19,6 +19,9 @@
 .lab-recado:empty { display: none; }
 .lab.travado .lab-aparelho { opacity: .85; }
 .lab-aparelho { min-width: 0; }
+/* os títulos de dentro dos aparelhos são h2 (a pergunta é o h1), com o mesmo desenho de antes */
+.lab-aparelho h2 { font-size: 1.08rem; color: var(--tinta); margin: 0 0 .5em; }
+.lab-aparelho h3 { font: 700 1rem/normal var(--sans); letter-spacing: normal; color: inherit; margin: 1.33em 0; }
 .lab-ajuda { margin: 4px 0 0; font-size: .9rem; color: var(--suave); }
 .lab-erro { margin: 4px 0 0; font-size: .9rem; color: var(--erro); font-weight: 700; }
 .lab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1.5px solid #8a7462; border-radius: 10px; background: #fffdf8; color: #2f2620;
@@ -56,6 +59,7 @@
 .lab-fone, .lab-fone-moldura { width: min(380px, 100%); margin: 0 auto; padding: 12px 10px 16px; border: 2px solid var(--lapis); border-radius: 38px; background: #4a3426; box-shadow: var(--sombra); }
 .lab-fone-topo { display: flex; justify-content: space-between; align-items: center; padding: 2px 18px 8px; color: #f3e9da; font: 700 .9rem var(--sans); }
 .lab-fone-camera { width: 70px; height: 18px; border-radius: 999px; background: #22160f; }
+.lab-fone-tela:focus-visible, .arq-caminho:focus-visible, .plan-rolagem:focus-visible { outline: 3px solid var(--terra-txt); outline-offset: 2px; }
 .lab-fone-tela { min-height: 520px; max-height: 640px; overflow-y: auto; border-radius: 26px; background: var(--grao) 0 0 / 384px, #fbf6ea; color: #2f2620; padding: 12px 14px 16px; }
 
 /* ícones: arquivos são folhinhas com o tipo escrito; os outros são desenhos de traço (máscara) */
@@ -140,7 +144,7 @@
 .nav-info p { margin: 0 0 4px; }
 .nav-dom { font-family: var(--mono); font-size: 1.05rem; background: var(--grao) 0 0 / 384px, #fdf9ef; padding: 0 6px; border-radius: 4px; }
 .nav-pagina { padding: 18px 20px 20px; min-height: 240px; }
-.nav-pagina h3 { font: 700 1.1rem var(--sans); margin: 14px 0 6px; }
+.nav-pagina h2 { font: 700 1.1rem var(--sans); margin: 14px 0 6px; }
 .nav-pagina ul { padding-left: 20px; }
 .nav-marca { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 6px; background: #e3eef0; color: #1f4f61; font: 700 .9rem var(--sans); }
 .nav-titulo { font: 800 1.35rem var(--titulo); margin: 0 0 10px; }
@@ -251,7 +255,7 @@
 /* ---------- conta e senha ---------- */
 .conta-sec { margin: 0 12px 12px; padding: 12px 14px; border: 1.5px solid #e6dccb; border-radius: 12px; background: var(--grao) 0 0 / 384px, #fdf9ef; }
 .conta-sec:first-of-type { margin-top: 12px; }
-.conta-sec h3, .conta-sec h4 { margin: 0 0 8px; font: 700 1.02rem var(--sans); }
+.conta-sec h2, .conta-sec h3 { margin: 0 0 8px; font: 700 1.02rem var(--sans); }
 .conta-medidor { height: 10px; margin: 4px 0; border-radius: 999px; background: #eee5d4; overflow: hidden; }
 .conta-medidor i { display: block; height: 100%; background: var(--terra); }
 .conta-medidor.forte i { background: var(--salvia-esc); }
@@ -266,8 +270,8 @@
 
 /* ---------- celular por dentro ---------- */
 .cel-cab { display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; }
-.cel-cab h3 { margin: 0; font: 700 1.1rem var(--sans); }
-.cel-cab h3 small { font: 400 .9rem var(--sans); color: var(--suave); }
+.cel-cab h2 { margin: 0; font: 700 1.1rem var(--sans); }
+.cel-cab h2 small { font: 400 .9rem var(--sans); color: var(--suave); }
 .cel-voltar { min-height: 40px; padding: 0 10px; }
 .cel-apps { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
 .cel-app { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none; font: 700 .9rem var(--sans); color: #2f2620; cursor: pointer; }
@@ -299,7 +303,7 @@
 .cel-acoes { display: grid; gap: 8px; }
 .cel-acoes .lab-btn { width: 100%; justify-content: flex-start; }
 .cel-envio { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.cel-ajustes h4, .cel-banco h4, .cel-app-perm h4 { margin: 14px 0 6px; font: 700 1rem var(--sans); }
+.cel-ajustes h3, .cel-banco h3, .cel-app-perm h3 { margin: 14px 0 6px; font: 700 1rem var(--sans); }
 .cel-sw { display: flex; justify-content: space-between; width: 100%; flex-direction: row-reverse; padding: 4px 0; border-bottom: 1px solid #eee5d4; }
 .cel-esc-1 { font-size: .9rem; } .cel-esc-2 { font-size: 1.05rem; } .cel-esc-3 { font-size: 1.2rem; } .cel-esc-4 { font-size: 1.38rem; }
 .cel-negrito { font-weight: 700; }

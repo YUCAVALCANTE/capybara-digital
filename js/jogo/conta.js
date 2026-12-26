@@ -17,7 +17,7 @@ const NUVEM = {
   chave: 'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR',
   provedores: ['google', 'github', 'azure'],
 };
-const TABELA = 'progresso_test';
+const TABELA = 'progresso_digital';
 // Mesma chave de sessão dos outros jogos (mesmo domínio): quem entrou lá já chega conectado aqui.
 const CHAVE_SESSAO = 'sb-mssudkzjvzbbdnlwnxso-auth-token';
 

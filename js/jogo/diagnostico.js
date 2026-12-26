@@ -5,7 +5,7 @@ import { h, rico, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio } from './exercicios.js';
-import { capyVivo } from './mascote.js';
+import { capyVivo, baseCapy } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 
@@ -13,7 +13,7 @@ export function telaDiagnostico(C, raiz, ato) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o teste', 'Close the test') });
   const vivo = capyVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
+  F.lado.append(baseCapy(balao, vivo));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
   if (!ato) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('jaSei')), h('h1', { tabindex: '-1' }, L('Por qual parte você quer começar?', 'Which part do you want to start from?')),

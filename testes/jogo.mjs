@@ -1,8 +1,8 @@
-// Joga o Gecko.test inteiro pela interface, no Chromium: as 24 missões em ordem (com cada tipo de exercício, inclusive
-// as bancadas em que os testes rodam de verdade), erra de propósito para ver o retorno, usa as dicas, confere o mural de mundos, diário, carimbos, revisão, "Já sei um pouco",
-// projeto final e certificado; também PT/EN e celular. Uso: node testes/jogo.mjs http://localhost:8765/
+// Joga o Capybara.digital inteiro pela interface, no Chromium: as 36 missões em ordem (com cada tipo de exercício; os
+// laboratórios de aparelhos simulados recebem a solução do conteúdo), erra de propósito para ver o retorno, usa as dicas,
+// confere o mapa da vila, o caderno, os selos, a revisão, o "Já sei um pouco", o projeto final e o certificado; também PT/EN e celular. Uso: node testes/jogo.mjs http://localhost:8765/
 import { createRequire } from 'module';
-import { C, jogarMissao, fazerProjeto, responder, botao } from './ajudante.mjs';
+import { C, CHAVE, jogarMissao, fazerProjeto, responder, botao } from './ajudante.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 let falhas = 0, oks = 0;
@@ -18,12 +18,12 @@ p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR
 // início
 await p.goto(BASE);
 await p.locator('.entrada h1').waitFor();
-ok(await p.locator('.ficha-mural[data-mundo]').count() === 12, 'mural com 12 fichas');
-ok(await p.locator('.ficha-mural.fita[data-mundo]').count() === 11, 'só o primeiro mundo aberto no começo');
-ok(await p.locator('.dossie.travado').count() === 1, 'projeto final no mural, fechado');
+ok(await p.locator('.mapa-lugares .lugar[data-mundo]').count() === 12, 'mapa com 12 lugares');
+ok(await p.locator('.mapa-lugares .lugar.fechado').count() === 11, 'só o primeiro lugar aberto no começo');
+ok(await p.locator('.feira.travado').count() === 1, 'projeto final (a feira) no mapa, fechado');
 await p.goto(`${BASE}#/projeto`);
-await p.locator('.dossie-grande h1').waitFor();
-ok((await p.locator('.dossie-falta').textContent()).includes('24'), 'o dossiê fechado diz quanto falta');
+await p.locator('.feira-grande h1').waitFor();
+ok((await p.locator('.feira-falta').textContent()).includes('36'), 'a feira fechada diz quanto falta');
 await p.goto(`${BASE}#/`);
 await p.locator('.entrada h1').waitFor();
 ok(await p.locator('.voltar-cf[href="/code-fauna/"]').count() === 1, 'botão de voltar à Code Fauna no topo');
@@ -38,7 +38,7 @@ ok(await p.locator('.retorno.aviso').count() === 1, 'verificar sem escolher avis
 await responder(p, m1.etapas[0], false);
 await botao(p, 'Verificar').click();
 ok(await p.locator('.retorno.nao').count() === 1, 'resposta errada mostra o retorno de erro');
-ok((await p.locator('.balao').textContent()).length > 10, 'a Gecko dá a primeira dica sozinha depois do erro');
+ok((await p.locator('.balao').textContent()).length > 10, 'a Capybara dá a primeira dica sozinha depois do erro');
 await p.locator('.piso-botoes .btn').first().click();
 await p.locator('.piso-botoes .btn').first().click();
 ok(await p.locator('.balao .balao-tit').count() === 1, 'a última dica mostra o raciocínio');
@@ -54,20 +54,22 @@ for (const id of C.ordem) {
   await jogarMissao(p, BASE, id, { aoExercicio: ex => tipos.add(ex.tipo) });
   ok(await p.locator('.fim h1').textContent() === 'Missão concluída', `${id} concluída`);
 }
-ok(['escolha', 'multipla', 'classificar', 'ordenar', 'bancada', 'numero'].every(t => tipos.has(t)), `todos os tipos jogados (${[...tipos].join(', ')})`);
-const st = await p.evaluate(() => JSON.parse(localStorage.getItem('gecko-test:v1')));
-ok(C.ordem.every(id => st.missoes[id]?.concluida), 'progresso salvo com as 24 missões');
+ok(['escolha', 'multipla', 'classificar', 'ordenar', 'lab', 'numero'].every(t => tipos.has(t)), `todos os tipos jogados (${[...tipos].join(', ')})`);
+const st = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), CHAVE);
+ok(C.ordem.length === 36 && C.ordem.every(id => st.missoes[id]?.concluida), 'progresso salvo com as 36 missões');
 ok(st.xp > 1000, `XP acumulado (${st.xp})`);
 
-// estante completa, volume, diário, selos
+// mapa aceso, mundo, caderno
 await p.goto(BASE);
 await p.locator('.entrada h1').waitFor();
-ok(await p.locator('.ficha-mural.carimbo-ok[data-mundo]').count() === 12, 'as 12 fichas carimbadas');
-ok(await p.locator('.dossie:not(.travado) a.btn.ouro[href="#/projeto"]').count() === 1, 'projeto final aberto');
+ok(await p.locator('.mapa-lugares .lugar.aceso').count() === 12, 'os 12 lugares acesos');
+ok(await p.locator('.feira:not(.travado) a.btn.ouro[href="#/projeto"]').count() === 1, 'projeto final aberto');
 await p.goto(`${BASE}#/mundo/5`);
-ok(await p.locator('.cap.concluida').count() === 2, 'mundo 5 com as 2 missões concluídas');
+await p.locator('.cap').first().waitFor();
+ok(await p.locator('.cap.concluida').count() === 3, 'mundo 5 com as 3 missões concluídas');
 await p.goto(`${BASE}#/diario`);
-ok(await p.locator('.diario li').count() === 24, 'diário com 24 regras');
+await p.locator('.placas').waitFor();
+ok(await p.locator('.placas .placa').count() === 12 && await p.locator('.placas li').count() === 36, 'caderno com 12 páginas e 36 regras');
 
 // projeto final e certificado
 await fazerProjeto(p, BASE);
@@ -76,10 +78,10 @@ await p.goto(`${BASE}#/conquistas`);
 ok(await p.locator('.selos li.ganho').count() >= 6, 'selos ganhos');
 await p.goto(`${BASE}#/certificado`);
 await p.locator('.certificado').waitFor();
-ok((await p.locator('.cert-texto').textContent()).includes('24 missões'), 'certificado com as 24 missões');
+ok((await p.locator('.cert-texto').textContent()).includes('36 missões'), 'certificado com as 36 missões');
 
 // revisão (fichas vencidas: volta a data de conclusão em 2 dias)
-await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('gecko-test:v1')); for (const m of Object.values(e.missoes)) m.concluidaEm -= 2 * 86400000; localStorage.setItem('gecko-test:v1', JSON.stringify(e)); });
+await p.evaluate(k => { const e = JSON.parse(localStorage.getItem(k)); for (const m of Object.values(e.missoes)) if (m.concluidaEm) m.concluidaEm -= 2 * 86400000; localStorage.setItem(k, JSON.stringify(e)); }, CHAVE);
 await p.goto(`${BASE}#/revisao`); await p.reload();
 await p.locator('.foco-corpo h1').waitFor();
 ok(await p.locator('.foco-corpo .fichas label').count() >= 3, 'revisão mostra uma ficha');
@@ -97,7 +99,7 @@ for (const id of [0, 1, 2, 3].map(k => ato2[k % ato2.length].missoes[(k + Math.f
 }
 await q.goto(BASE);
 await q.locator('.entrada h1').waitFor();
-ok(await q.locator('a[href="#/mundo/5"]').count() === 1, 'diagnóstico liberou o ato 2');
+ok(await q.locator('.lugar[data-mundo="4"] a[href="#/mundo/4"]').count() === 1, 'diagnóstico liberou o ato 2');
 ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'celular sem rolagem lateral');
 
 // inglês

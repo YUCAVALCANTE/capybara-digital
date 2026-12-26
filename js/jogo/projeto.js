@@ -7,7 +7,7 @@ import { h, rico, fala, anunciar, limpar, rodape } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { contexto, montarExercicio } from './exercicios.js';
-import { capyVivo } from './mascote.js';
+import { capyVivo, baseCapy } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { totalFeitas, feita, proximaMissao } from './progresso.js';
@@ -19,7 +19,7 @@ export function telaProjeto(C, raiz) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
   const vivo = capyVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
+  F.lado.append(baseCapy(balao, vivo));
   const dizer = txt => limpar(balao).append(rico(txt));
   const escolhas = [];
   const antes = idsGanhas(C, E.estado());
