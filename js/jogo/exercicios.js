@@ -54,8 +54,12 @@ function fichas(tipo, opcoes, nome, rotulo) {
     lista.append(h('label', { class: `ficha ficha-${tipo}`, for: id }, inp, h('span', { class: 'l', 'aria-hidden': 'true' }, 'ABCDEFG'[i]), rico(o.texto, 'span', { class: 'ft' }), h('span', { class: 'marc', 'aria-hidden': 'true' })));
     return inp;
   });
+  // a marcação só vira certa (sálvia, ✓) ou errada (terracota, ✕) depois de verificar; mexeu de novo, volta a ser só marcada
+  lista.addEventListener('change', () => limparVeredito(lista));
   return { lista, inputs };
 }
+const fichaDe = inp => inp.closest('.ficha');
+function limparVeredito(lista) { lista.querySelectorAll('.ficha').forEach(f => f.classList.remove('certa', 'errada')); }
 
 // ---------- tipos ----------
 const TIPOS = {
@@ -67,6 +71,7 @@ const TIPOS = {
         const i = inputs.findIndex(x => x.checked);
         if (i < 0) return { vazio: t('escolhaUma') };
         const o = ex.opcoes[i];
+        limparVeredito(lista); fichaDe(inputs[i]).classList.add(o.certa ? 'certa' : 'errada');
         return { ok: !!o.certa, porque: o.porque, detalhe: `opcao ${'ABCDEFG'[i]}` };
       },
       travar() { inputs.forEach(x => { x.disabled = true; }); },
@@ -81,7 +86,9 @@ const TIPOS = {
         if (!marc.some(Boolean)) return { vazio: t('escolhaAlgo') };
         const faltam = ex.opcoes.filter((o, i) => o.certa && !marc[i]).length;
         const sobram = ex.opcoes.filter((o, i) => !o.certa && marc[i]).length;
-        if (!faltam && !sobram) return { ok: true };
+        limparVeredito(lista);
+        if (!faltam && !sobram) { inputs.forEach(x => { if (x.checked) fichaDe(x).classList.add('certa'); }); return { ok: true }; }
+        inputs.forEach((x, i) => { if (x.checked && !ex.opcoes[i].certa) fichaDe(x).classList.add('errada'); });
         const msg = [faltam ? L(`Falta marcar ${faltam}.`, `${faltam} still unmarked.`) : '', sobram ? L(`${sobram} marcada${sobram > 1 ? 's' : ''} não vale${sobram > 1 ? 'm' : ''}.`, `${sobram} marked one${sobram > 1 ? 's don\'t' : ' doesn\'t'} apply.`) : ''].join(' ').trim();
         return { ok: false, quase: faltam + sobram === 1, msg, detalhe: `faltam ${faltam} sobram ${sobram}` };
       },

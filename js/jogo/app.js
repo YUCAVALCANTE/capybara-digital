@@ -266,9 +266,17 @@ function telaConquistas() {
         h('div', {}, h('h1', { tabindex: '-1' }, t('conquistas')),
           h('p', { class: 'sub' }, L('Selos por coisas que o jogo consegue ver você fazer. Não liberam nada: só marcam o papel.', 'Badges for things the game can see you do. They unlock nothing: they just mark the paper.'))),
         h('p', { class: 'selos-conta' }, h('b', {}, `${n}/${lista.length}`), h('span', {}, L('selos ganhos', 'badges earned')))),
-      h('ul', { class: 'selos' }, lista.map(c => h('li', { class: `folha${c.ganha ? ' ganho' : ''}` }, selo(c, c.ganha),
-        h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small' }, L(c.desc.pt, c.desc.en)),
-        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`))))),
+      // a caderneta aberta: cada selo ganho é um carimbo meio torto na página; o que falta é só o contorno a lápis
+      (() => {
+        const item = c => h('li', { class: `cad-selo${c.ganha ? ' ganho' : ' falta'}` },
+          h('span', { class: 'cad-carimbo' }, selo(c, c.ganha)),
+          h('span', { class: 'cad-tx' }, h('b', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('small', {}, L(c.desc.pt, c.desc.en)),
+            h('small', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : L(`Até agora: ${c.a} de ${c.b}`, `So far: ${c.a} of ${c.b}`))));
+        const meio = Math.ceil(lista.length / 2);
+        return h('div', { class: 'caderneta' },
+          h('ul', { class: 'cad-folha' }, lista.slice(0, meio).map(item)),
+          h('ul', { class: 'cad-folha' }, lista.slice(meio).map(item)));
+      })()),
     rodape()));
   raiz.querySelector('h1').focus();
 }
