@@ -62,7 +62,7 @@ const T = {
     quemJaci: 'Jaci, bibliotecária do telecentro',
     rodape: 'Capybara.digital faz parte da Code Fauna. Gratuito e de código aberto.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
-    nivelNome1: 'Capivara no capim', nivelNome2: 'Capivara na beira do rio', nivelNome3: 'Capivara da praça', nivelNome4: 'Capivara do telecentro', nivelNome5: 'Capivara da feira', nivelNome6: 'Capivara monitora', nivelNome7: 'Capivara de Igará',
+    nivelNome1: 'Capivara no capim', nivelNome2: 'Capivara na beira do rio', nivelNome3: 'Capivara da praça', nivelNome4: 'Capivara do telecentro', nivelNome5: 'Capivara da feira', nivelNome6: 'Capivara monitora', nivelNome7: 'Capivara de Igará', nivelNome8: 'Capivara da vila toda', nivelNome9: 'Capivara conselheira', nivelNome10: 'Lenda de Igará',
   },
   en: {
     titulo: 'Free basic computer skills course, as a game · Capybara.digital',
@@ -93,7 +93,7 @@ const T = {
     quemJaci: 'Jaci, telecentre librarian',
     rodape: 'Capybara.digital is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'Could not open the game. Try reloading the page.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
-    nivelNome1: 'Capybara in the grass', nivelNome2: 'Capybara by the river', nivelNome3: 'Square capybara', nivelNome4: 'Telecentre capybara', nivelNome5: 'Market capybara', nivelNome6: 'Monitor capybara', nivelNome7: 'Capybara of Igará',
+    nivelNome1: 'Capybara in the grass', nivelNome2: 'Capybara by the river', nivelNome3: 'Square capybara', nivelNome4: 'Telecentre capybara', nivelNome5: 'Market capybara', nivelNome6: 'Monitor capybara', nivelNome7: 'Capybara of Igará', nivelNome8: 'Capybara of the whole village', nivelNome9: 'Adviser capybara', nivelNome10: 'Legend of Igará',
   },
 };
 
