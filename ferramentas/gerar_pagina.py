@@ -8,7 +8,7 @@ NOMES = ["Começar", "Arquivos", "Internet", "E-mail", "Documentos", "Planilhas"
 e = lambda s: html.escape(str(s), quote=False)
 URL = "https://yucavalcante.com/capybara-digital/"
 DESC = ("Jogue o Capybara.digital: curso de informática básica grátis, do zero, para quem nunca usou ou tem medo de errar: "
-        "mouse e teclado, arquivos e pastas, internet e pesquisa, e-mail e anexo, PDF, planilha, nuvem, senhas, gov.br e Pix, golpes, checagem de notícias e IA, em aparelhos simulados. Sem instalar nada e sem conta.")
+        "mouse e teclado, arquivos e pastas, internet e pesquisa, e-mail e anexo, PDF, planilha, nuvem, senhas, gov.br e Pix, golpes, checagem de notícias e IA, em aparelhos simulados. Sem instalar nada e com a primeira missão sem conta.")
 ld = {"@context": "https://schema.org", "@type": "Course", "name": "Capybara.digital · Curso de informática básica grátis",
       "description": "Informática básica e vida digital segura do zero, jogando, em computador e celular simulados: mouse, toque e teclado, arquivos e pastas, navegador e pesquisa, e-mail e anexos, documentos e PDF, planilhas, nuvem e compartilhamento, senhas e verificação em duas etapas, serviços públicos digitais e Pix, golpes digitais, checagem de informação e uso responsável de IA. Gratuito, em português e inglês.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg", "educationalLevel": "Iniciante",

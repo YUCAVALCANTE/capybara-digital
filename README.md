@@ -88,7 +88,7 @@ O Capybara.digital é um jogo grátis, no navegador e bilíngue (português e in
 - Outros tipos de exercício: escolha única e múltipla, classificar em grupos, ordenar passos e resposta numérica. Todos com dicas, explicação de cada alternativa e uma regra que vai para o caderno.
 - **Projeto final** "Um dia digital em Igará": quatro laboratórios e seis decisões, com nota da Jaci (mínimo 80 de 100; os laboratórios são essenciais).
 - Revisão espaçada, diagnóstico "Já sei um pouco" por parte, selos, caderno, texto maior, contraste alto, menos movimento e uso completo pelo teclado.
-- **Conta opcional** (a mesma conta da Code Fauna): guarda o progresso na nuvem e emite o certificado com código de validação (`CF-CAP-…`), conferido no servidor.
+- **Conta grátis** (a mesma conta da Code Fauna): guarda o progresso na nuvem e emite o certificado com código de validação (`CF-CAP-…`), conferido no servidor.
 
 ### Rodar no computador
 
@@ -122,7 +122,7 @@ Rode a mesma sequência da seção em inglês (`gerar_conteudo.py`, `conferir_re
 Com o site servido na raiz (`python3 -m http.server 8765`) e `playwright` e `axe-core` instalados:
 
 - `node testes/jogo.mjs http://localhost:8765/`: joga as 36 missões e o projeto final pela interface (os laboratórios recebem a solução escrita no conteúdo) e confere XP, selos, caderno, revisão, diagnóstico e certificado.
-- `node testes/conta.mjs http://localhost:8765/`: conta opcional com o Supabase simulado.
+- `node testes/conta.mjs http://localhost:8765/`: conta com o Supabase simulado.
 - `node testes/acessibilidade.mjs http://localhost:8765/`: axe em todas as telas e nos nove aparelhos, no computador, no iPhone e em 320 px. O jogo só entra com zero problemas.
 - `node testes/ementa.mjs http://localhost:8765/ementa/`: ementa com axe, PT/EN e nenhum arquivo faltando.
 
