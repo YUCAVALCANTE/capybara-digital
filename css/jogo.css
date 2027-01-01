@@ -967,3 +967,10 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
 /* no celular, só a cena cede altura: o botão de começar aparece inteiro na primeira tela */
 @media (max-width: 760px) { .entrada-cena img { aspect-ratio: auto; height: clamp(200px, calc(100svh - 470px), 100vw); } }
+
+/* a Capybara vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.capy-vivo { cursor: pointer; }
+.lugar:has(> .marco-anda) { z-index: 4; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; left: 50%; margin-left: -36px; top: calc(100% - 4px); width: 72px; filter: drop-shadow(0 0 2px #fff8e6) drop-shadow(0 0 1px #fff8e6); } .marco-anda img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) { .marco-anda { margin-left: -27px; top: calc(100% - 2px); width: 54px; } }
+.entrada > .capy-vivo { pointer-events: auto; }
