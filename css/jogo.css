@@ -974,3 +974,11 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 .marco-anda { position: absolute; z-index: 5; pointer-events: none; left: 50%; margin-left: -36px; top: calc(100% - 4px); width: 72px; filter: drop-shadow(0 0 2px #fff8e6) drop-shadow(0 0 1px #fff8e6); } .marco-anda img { display: block; width: 100%; height: auto; }
 @media (max-width: 720px) { .marco-anda { margin-left: -27px; top: calc(100% - 2px); width: 54px; } }
 .entrada > .capy-vivo { pointer-events: auto; }
+
+/* conquista nova: o carimbo cai na caderneta sem pressa, aperta devagar e descansa torto antes de assentar; uma vez só */
+.novas li > :first-child { animation: caderneta-carimba 1.1s ease-in-out 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes caderneta-carimba { 0% { opacity: 0; transform: translateY(-30px) scale(1.5) rotate(12deg); } 50% { opacity: 1; transform: scale(.9) rotate(-5deg); } 72% { transform: scale(.9) rotate(-5deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
