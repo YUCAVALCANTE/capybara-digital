@@ -1,5 +1,6 @@
 // Capybara.digital: abertura do jogo, rotas e telas da vila de Igará (início no telecentro, mapa da vila, mundo, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo } from './i18n.js';
 import { h, rico, anunciar, limpar, rodape, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -209,7 +210,7 @@ function mapaVila() {
 // ---------- um mundo: o lugar da vila, com as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) aindaFechada(); location.replace('#/'); return; }
   const ato = C.atos[m.ato - 1];
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
